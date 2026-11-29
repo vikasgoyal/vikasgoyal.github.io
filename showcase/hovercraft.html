@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hovercraft | Vikas Goyal</title>
+<meta name="description" content="A Science Olympiad 2027 Division B hovercraft in 3D. Take it apart part by part, race it down the track against a target time, and follow a guided tour of how a bag skirt and air cushion lift it.">
+<link rel="canonical" href="https://vikasgoyal.github.io/showcase/hovercraft.html">
+<link rel="icon" href="../favicon.ico">
+<meta name="theme-color" content="#faf7f0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vikas Goyal">
+<meta property="og:title" content="Hovercraft: a Science Olympiad build in 3D">
+<meta property="og:description" content="A Science Olympiad 2027 Division B hovercraft in 3D. Take it apart part by part, race it down the track against a target time, and follow a guided tour of how a bag skirt and air cushion lift it.">
+<meta property="og:url" content="https://vikasgoyal.github.io/showcase/hovercraft.html">
+<meta property="og:image" content="https://vikasgoyal.github.io/showcase/cards/hover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="520">
+<meta property="og:image:alt" content="Hovercraft, written on a notebook page and floating just above the ruled line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hovercraft: a Science Olympiad build in 3D">
+<meta name="twitter:description" content="A Science Olympiad 2027 Division B hovercraft in 3D. Take it apart part by part, race it down the track against a target time, and follow a guided tour of how a bag skirt and air cushion lift it.">
+<meta name="twitter:image" content="https://vikasgoyal.github.io/showcase/cards/hover.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Hovercraft",
+ "alternateName": "Science Olympiad 2027 Division B hovercraft, in 3D",
+ "url": "https://vikasgoyal.github.io/showcase/hovercraft.html",
+ "image": "https://vikasgoyal.github.io/showcase/cards/hover.jpg",
+ "description": "A Science Olympiad 2027 Division B hovercraft in 3D. Take it apart part by part, race it down the track against a target time, and follow a guided tour of how a bag skirt and air cushion lift it.",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript and WebGL",
+ "isAccessibleForFree": true,
+ "inLanguage": "en",
+ "educationalLevel": "Middle school",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "author": { "@type": "Person", "name": "Vikas Goyal", "url": "https://vikasgoyal.github.io/" },
+ "isPartOf": { "@type": "CollectionPage", "name": "Showcase", "url": "https://vikasgoyal.github.io/showcase/" },
+ "about": [
+  { "@type": "Thing", "name": "Hovercraft", "sameAs": "https://en.wikipedia.org/wiki/Hovercraft" },
+  { "@type": "Thing", "name": "Science Olympiad", "sameAs": "https://en.wikipedia.org/wiki/Science_Olympiad" }
+ ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBXY60BLWE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZBXY60BLWE');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Lab notebook: cream ruled paper, navy ink, a red-pencil accent. One light look, like the showcase index. */
+:root{
+  --bg:#f3efe6; --panel:#faf7f0; --panel2:#f5f0e5; --text:#1d2433; --muted:#6b6658; --soft:#958d7a;
+  --line:#e2dbca; --rule:#dfe6ee; --accent:#c8402e; --accent-ink:#fff; --ink:#1d2433; --good:#2f7a4a; --warn:#b4531c;
+  --chip:#ece6d8; --shadow:0 10px 30px -14px rgba(60,45,20,.35); --label-bg:rgba(250,247,240,.96);
+  --serif:Fraunces,Georgia,serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:14.5px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--ink);color:var(--bg)}
+#bar{position:fixed;inset:0 0 auto 0;height:62px;display:flex;align-items:center;gap:16px;
+  padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line);z-index:20}
+.back{color:var(--muted);text-decoration:none;font-size:14px;padding-right:16px;border-right:1px solid var(--line)}
+.back:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.brand{display:flex;align-items:baseline;gap:12px;min-width:0;white-space:nowrap}
+.brand b{font:600 24px/1 var(--serif);letter-spacing:-.01em}
+.brand .sub{color:var(--muted);font-size:13.5px}
+#modes{display:flex;gap:24px;margin-left:auto}
+#modes button{border:0;background:none;padding:8px 0;cursor:pointer;color:var(--muted);font-weight:500;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+#modes button:hover{color:var(--text)}
+#modes button.on{color:var(--text);border-color:var(--accent)}
+#drawerBtn{display:none;border:1px solid var(--line);background:var(--panel2);border-radius:4px;
+  width:38px;height:36px;cursor:pointer}
+#stage{position:fixed;top:62px;left:0;right:400px;bottom:0}
+#stage canvas{display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.plabel{pointer-events:auto;cursor:pointer;background:var(--label-bg);border:1px solid var(--line);
+  color:var(--text);padding:2px 8px;border-radius:3px;font-size:11.5px;font-weight:500;white-space:nowrap;
+  box-shadow:0 2px 6px -2px rgba(60,45,20,.25);transform:translateY(-14px)}
+.plabel:hover{border-color:var(--soft)}
+.plabel.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hidelabels .plabel{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the panel is a notebook page: faint blue rules and a red margin line */
+#panel{position:fixed;top:62px;right:0;bottom:0;width:400px;background-color:var(--panel);
+  background-image:linear-gradient(90deg,transparent 30px,rgba(200,64,46,.5) 30px,rgba(200,64,46,.5) 31px,transparent 31px),
+  linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 100%,100% 28px;background-attachment:local;
+  border-left:1px solid var(--line);overflow-y:auto;z-index:15;padding:18px 20px 32px 46px}
+.grip{display:none}
+#panel h2{font:600 28px/1.15 var(--serif);letter-spacing:-.01em;margin:4px 0 18px}
+#panel h3{font:italic 400 18px/1.3 var(--serif);margin:22px 0 10px;color:var(--text)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:12px 0;
+  box-shadow:0 1px 0 rgba(60,45,20,.04)}
+.card h4{margin:0 0 6px;font:600 19px/1.25 var(--serif)}
+.card p{margin:6px 0}
+.card .spec{font-size:13px;color:var(--muted)}
+.card .k{font-weight:600;color:var(--text)}
+.muted{color:var(--muted)}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:9px 11px;border:1px solid var(--line);border-radius:4px;
+  background:var(--panel);cursor:pointer;user-select:none}
+.tg:hover{border-color:var(--soft)}
+.tg input{accent-color:var(--accent);width:16px;height:16px}
+.parts{display:flex;flex-wrap:wrap;gap:6px}
+.parts button{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:4px 10px;
+  cursor:pointer;font-size:13px}
+.parts button:hover{border-color:var(--soft)}
+.parts button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{display:flex;align-items:center;gap:10px;margin:12px 0}
+.row label{flex:1}
+.rocker{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border-radius:4px;
+  border:1px solid var(--line);background:var(--panel);cursor:pointer;text-align:left}
+.rocker:hover:not([disabled]){border-color:var(--soft)}
+.rocker .sw{width:40px;height:22px;border-radius:4px;background:#2b2f36;position:relative;flex:none}
+.rocker .sw::after{content:"O";position:absolute;inset:2px 18px 2px 2px;border-radius:3px;background:#555b65;
+  color:#ddd;font-size:11px;display:grid;place-items:center;font-weight:700;transition:.15s}
+.rocker[aria-pressed=true] .sw::after{content:"I";inset:2px 2px 2px 20px;background:var(--accent);color:#fff}
+.rocker[disabled]{opacity:.5;cursor:not-allowed}
+.rocker b{flex:1;font-weight:500}
+.rocker small{color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 8px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:7px 14px;cursor:pointer;font-weight:500}
+.btn:hover:not(:disabled){border-color:var(--soft)}
+.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.calib{border-left:3px solid var(--accent)}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:10px}
+.score div{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:7px 2px}
+.score small{display:block;color:var(--muted);font-size:11.5px}
+.score b{font:600 18px var(--serif);font-variant-numeric:tabular-nums}
+.score .tot{border-color:var(--accent)}.score .tot b{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;background:var(--panel)}
+th,td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+#hud{position:absolute;left:16px;top:16px;display:none;gap:8px;flex-wrap:wrap;pointer-events:none}
+#hud.on{display:flex}
+.hb{background:var(--label-bg);border:1px solid var(--line);border-radius:4px;padding:7px 14px;box-shadow:var(--shadow)}
+.hb small{display:block;color:var(--muted);font-size:12px}
+.hb b{font:600 22px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+#hudTime b{font-size:30px;color:var(--accent)}
+#status{font-size:13.5px}
+.steps{display:flex;gap:5px;margin:8px 0}
+.steps i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:italic 400 20px var(--serif)}
+.note{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){ .brand .sub{display:none} }
+@media (max-width:720px){
+  #bar{padding:0 14px;gap:12px}
+  .back{padding-right:12px}
+  #modes{gap:14px}
+  #modes button{font-size:13.5px}
+  #drawerBtn{display:block}
+  #stage{right:0}
+  #panel{top:auto;left:0;width:auto;height:58vh;border-left:0;border-top:1px solid var(--line);
+    border-radius:12px 12px 0 0;transform:translateY(calc(100% - 46px));transition:transform .25s ease;
+    box-shadow:var(--shadow);padding:0 18px 24px 40px;background-size:100% 100%,100% 28px}
+  #panel.open{transform:none}
+  .grip{display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:0;height:46px;
+    background:var(--panel);cursor:pointer;z-index:2;font-weight:500;color:var(--muted);margin:0 -18px 0 -40px}
+  .grip::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--line)}
+  #hud{top:10px;left:10px}
+  .hb b{font-size:17px} #hudTime b{font-size:22px}
+}
+@media (max-width:480px){ .back,#drawerBtn{display:none} .brand b{font-size:21px} #modes{gap:12px} #modes button{font-size:13px} }
+@media (max-width:340px){ .brand b{font-size:18px} #modes{gap:8px} }
+@media (prefers-reduced-motion:reduce){ #panel,#modes button,.rocker .sw::after{transition:none} }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<section class="sr" aria-labelledby="about-title">
+  <h1 id="about-title">Hovercraft: a Science Olympiad 2027 Division B build in 3D</h1>
+  <p>An interactive 3D model of a battery-powered hovercraft built for the Science Olympiad Division B Hovercraft event. A 12 V centrifugal lift blower inflates a donut-shaped plastic bag skirt under a 36 cm foam-board deck; eight 7 mm feed holes bleed air into a centre pocket, and about 150 Pa of cushion pressure lifts the roughly 2 kg craft. An axial thrust fan, set with a rheostat, drives it down a 185 cm track between laser timing beams, broken by a wooden dowel on the front.</p>
+  <ul>
+    <li>Explore: orbit the craft, open an exploded view or cutaway, and read what each of 16 parts is, its spec and why it is built that way.</li>
+    <li>Execution: switch on lift and thrust, set the rheostat for a target time, and run the craft with a live timer and the event's scoring for distance, time and mass.</li>
+    <li>Explainer: a step-by-step guided tour of how the skirt, air cushion and thrust work together.</li>
+  </ul>
+  <p>Part of the <a href="./">Showcase</a> by Vikas Goyal.</p>
+</section>
+<noscript><p style="position:fixed;inset:62px 0 auto;padding:20px;text-align:center;z-index:30">The hovercraft model needs JavaScript and WebGL to run.</p></noscript>
+<header id="bar">
+  <a class="back" href="./">Showcase</a>
+  <div class="brand"><b>Hovercraft</b><span class="sub">A Science Olympiad build, 2027 Division B</span></div>
+  <nav id="modes" role="tablist">
+    <button data-mode="explore" class="on" role="tab">Explore</button>
+    <button data-mode="exec" role="tab">Execution</button>
+    <button data-mode="explain" role="tab">Explainer</button>
+  </nav>
+  <button id="drawerBtn" aria-label="Toggle panel">☰</button>
+</header>
+
+<main id="stage">
+  <div id="loading">Unfolding the workbench…</div>
+  <div id="labels"></div>
+  <div id="hud">
+    <div class="hb" id="hudTime"><small>Run time</small><b id="hTime">0.00 s</b></div>
+    <div class="hb"><small>Speed</small><b id="hSpeed">0.0</b> <small style="display:inline">cm/s</small></div>
+    <div class="hb"><small>Hover gap</small><b id="hGap">1.0</b> <small style="display:inline">cm</small></div>
+  </div>
+</main>
+
+<aside id="panel">
+  <div class="grip" id="grip">Panel</div>
+
+  <section id="p-explore">
+    <h2>Explore the craft</h2>
+    <div class="toggles">
+      <label class="tg"><input type="checkbox" id="tLabels" checked> Labels</label>
+      <label class="tg"><input type="checkbox" id="tExplode"> Exploded view</label>
+      <label class="tg"><input type="checkbox" id="tCut"> Cutaway</label>
+      <label class="tg"><input type="checkbox" id="tXray"> X-ray skirt</label>
+    </div>
+    <div class="card" id="partInfo">
+      <h4>Click any part</h4>
+      <p class="muted">Drag to orbit, scroll or pinch to zoom, right-drag to pan. Click a part (or a label) to see what it is, its spec and why it’s built that way.</p>
+    </div>
+    <h3>Parts</h3>
+    <div class="parts" id="partList"></div>
+  </section>
+
+  <section id="p-exec" hidden>
+    <h2>Simulated run</h2>
+    <button class="rocker" id="swLift" aria-pressed="false"><span class="sw"></span><b>Lift blower</b><small id="liftNote">off</small></button>
+    <div style="height:8px"></div>
+    <button class="rocker" id="swThrust" aria-pressed="false"><span class="sw"></span><b>Thrust fan</b><small id="thrustNote">needs lift</small></button>
+    <div class="row" style="margin-top:14px"><label for="rheo">Rheostat (thrust only)</label><b id="rheoVal">31.0%</b></div>
+    <input type="range" id="rheo" min="0" max="100" step="0.1" value="31">
+    <div class="row"><label for="tt">Target time</label><select id="tt"></select></div>
+    <label class="tg"><input type="checkbox" id="load" checked> Carry full nickel load (4½ rolls + 20 nickels)</label>
+    <div class="card calib">
+      <h4>Calibration helper</h4>
+      <p id="calibText" class="spec"></p>
+      <button class="btn" id="calibApply">Set rheostat</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="reset">Reset</button>
+      <label class="tg" style="flex:1"><input type="checkbox" id="follow" checked> Follow camera</label>
+    </div>
+    <p id="status" class="muted">Turn the lift on, then the thrust.</p>
+    <div class="card" id="result" hidden></div>
+    <h3>Run history</h3>
+    <table><thead><tr><th>#</th><th>TT</th><th>Rheo</th><th>Load</th><th>Time</th><th>TS</th><th>MS</th><th>Score</th></tr></thead>
+    <tbody id="hist"><tr><td colspan="8" class="muted" style="text-align:left">No runs yet.</td></tr></tbody></table>
+    <p class="note">Score = Distance (40) + Time (40·(1−|t−TT|/TT)) + Mass (4R + 0.1N, max 20).</p>
+  </section>
+
+  <section id="p-explain" hidden>
+    <h2>Guided tour</h2>
+    <div class="steps" id="stepDots"></div>
+    <div class="card" id="stepCard"></div>
+    <div class="row">
+      <button class="btn" id="prev">‹ Prev</button>
+      <span class="muted" id="stepNum" style="flex:1;text-align:center"></span>
+      <button class="btn primary" id="next">Next ›</button>
+    </div>
+  </section>
+</aside>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ---------- constants (1 unit = 1 cm) ----------
+const TRACK = { len: 260, gap: 45, startX: 45, finishX: 230, cushionX: 236, beamY: 17 };
+const DECK = { half: 18, corner: 8, thick: 0.5 };
+const DOWEL_X = DECK.half - 1.5;          // 1.5 cm behind front edge
+const START_CX = 20;                      // craft centre x at rest (dowel 8.5 cm behind start)
+const STOP_CX = TRACK.cushionX - 19.2;     // inflated skirt bulge touches cushion
+const H_OFF = 1, H_ON = 3.5;
+const SLOT = { x: -9, lenX: 6.3, widZ: 3.0 };
+const PATH = { half: 14, r: 7 };          // skirt tube centre-line (rounded square)
+const TAU = Math.PI * 2;
+
+// ---------- renderer / scene ----------
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.localClippingEnabled = true;
+stage.prepend(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer({ element: document.getElementById('labels') });
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 4000);
+camera.position.set(START_CX + 42, 48, 58);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(START_CX - 2, 3, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 12;
+controls.maxDistance = 700;
+
+// lights
+const hemi = new THREE.HemisphereLight(0xfffaf0, 0xa89c86, 0.9);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(60, 160, 90);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.02;
+key.shadow.radius = 4;
+const sc = key.shadow.camera;
+sc.left = -60; sc.right = 60; sc.top = 60; sc.bottom = -60; sc.near = 20; sc.far = 400;
+scene.add(key, key.target);
+const fill = new THREE.DirectionalLight(0xdde8ff, 0.6);
+fill.position.set(-80, 60, -60);
+scene.add(fill);
+
+// ---------- canvas textures ----------
+function canvasTex(w, h, draw, repeat) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); }
+  return t;
+}
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const woodTex = canvasTex(512, 64, (g, w, h) => {
+  const r = rng(7); g.fillStyle = '#d6b27c'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 70; i++) {
+    g.strokeStyle = `rgba(${120 + r() * 40},${80 + r() * 30},${40 + r() * 20},${0.12 + r() * 0.2})`;
+    g.lineWidth = 0.5 + r() * 1.8; g.beginPath();
+    const y = r() * h; g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 3 + (r() - 0.5) * 2);
+    g.stroke();
+  }
+}, [1, 1]);
+const paperTex = canvasTex(512, 128, (g, w, h) => {
+  g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#2f5fae';
+  g.fillRect(0, 10, w, 12); g.fillRect(0, h - 22, w, 12);
+  g.font = 'bold 34px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let i = 0; i < 2; i++) g.fillText('NICKELS  $2.00', w * (0.25 + i * 0.5), h / 2);
+  const r = rng(3);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(90,70,40,${r() * 0.08})`; g.fillRect(r() * w, 0, 2 + r() * 6, h); }
+});
+const coinEndTex = canvasTex(128, 128, (g, w) => {
+  const grd = g.createRadialGradient(64, 64, 10, 64, 64, 64);
+  grd.addColorStop(0, '#d9dadc'); grd.addColorStop(0.8, '#b9bbbe'); grd.addColorStop(0.81, '#8e9094'); grd.addColorStop(1, '#c9b99a');
+  g.fillStyle = grd; g.fillRect(0, 0, w, w);
+  g.strokeStyle = 'rgba(80,80,80,.5)'; g.lineWidth = 3; g.beginPath(); g.arc(64, 64, 40, 0, TAU); g.stroke();
+});
+const meshTex = canvasTex(128, 128, (g, w) => {
+  g.clearRect(0, 0, w, w); g.strokeStyle = '#2a2c30'; g.lineWidth = 3;
+  for (let i = 0; i <= w; i += 12) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, w); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
+}, [3, 3]);
+const battLabelTex = canvasTex(512, 200, (g, w, h) => {
+  g.fillStyle = '#f5f7f2'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#1f7a3a'; g.fillRect(0, 0, w, 46);
+  g.fillStyle = '#fff'; g.font = 'bold 32px Arial'; g.textAlign = 'center'; g.fillText('Ni-MH RECHARGEABLE', w / 2, 34);
+  g.fillStyle = '#111'; g.font = 'bold 64px Arial'; g.fillText('12.0V', w / 2, 118);
+  g.font = 'bold 34px Arial'; g.fillText('2000 mAh  ·  10 × AA', w / 2, 170);
+});
+function textTex(txt, color) {
+  return canvasTex(512, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.fillStyle = color; g.font = 'bold 72px system-ui,Arial';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, h / 2);
+  });
+}
+const dotTex = canvasTex(64, 64, (g) => {
+  const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.45, 'rgba(255,255,255,.75)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+});
+
+// ---------- materials (shared) ----------
+const craftMats = [];
+function cm(m) { craftMats.push(m); return m; }
+const M = {
+  floor: new THREE.MeshStandardMaterial({ color: 0xd9dcd8, roughness: 0.95 }),
+  rail: new THREE.MeshStandardMaterial({ color: 0xffffff, map: woodTex, roughness: 0.8 }),
+  tapeStart: new THREE.MeshStandardMaterial({ color: 0x1f6fe0, roughness: 0.6 }),
+  tapeFinish: new THREE.MeshStandardMaterial({ color: 0xe0453a, roughness: 0.6 }),
+  post: new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.5, metalness: 0.3 }),
+  beam: new THREE.MeshBasicMaterial({ color: 0xff2020, transparent: true, opacity: 0.85 }),
+  cushion: new THREE.MeshStandardMaterial({ color: 0xf2a65a, roughness: 1 }),
+  deck: cm(new THREE.MeshStandardMaterial({ color: 0xc3cad3, roughness: 0.85 })),
+  foam: cm(new THREE.MeshStandardMaterial({ color: 0xeeebe3, roughness: 0.95 })),
+  skirt: cm(new THREE.MeshPhysicalMaterial({ color: 0x6fb0f0, roughness: 0.12, metalness: 0, transparent: true,
+    opacity: 0.5, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.1 })),
+  disc: cm(new THREE.MeshStandardMaterial({ color: 0xf3f4f6, roughness: 0.5 })),
+  hole: cm(new THREE.MeshBasicMaterial({ color: 0x0e1116, side: THREE.DoubleSide })),
+  pocket: cm(new THREE.MeshBasicMaterial({ color: 0x46a8ff, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide })),
+  dowel: cm(new THREE.MeshStandardMaterial({ color: 0xffffff, map: woodTex, roughness: 0.7 })),
+  black: cm(new THREE.MeshStandardMaterial({ color: 0x1b1d21, roughness: 0.55 })),
+  black2: cm(new THREE.MeshStandardMaterial({ color: 0x2b2e33, roughness: 0.45 })),
+  grill: cm(new THREE.MeshStandardMaterial({ color: 0xa7adb4, roughness: 0.35, metalness: 0.85 })),
+  guard: cm(new THREE.MeshStandardMaterial({ color: 0xffffff, map: meshTex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.6 })),
+  dark: cm(new THREE.MeshBasicMaterial({ color: 0x07080a })),
+  battery: cm(new THREE.MeshPhysicalMaterial({ color: 0x2c9a4b, roughness: 0.28, clearcoat: 0.8 })),
+  battLabel: cm(new THREE.MeshStandardMaterial({ map: battLabelTex, roughness: 0.6 })),
+  red: cm(new THREE.MeshStandardMaterial({ color: 0xd22a26, roughness: 0.45 })),
+  wireBlack: cm(new THREE.MeshStandardMaterial({ color: 0x222326, roughness: 0.5 })),
+  metal: cm(new THREE.MeshStandardMaterial({ color: 0xc9cbcf, roughness: 0.3, metalness: 1 })),
+  paper: cm(new THREE.MeshStandardMaterial({ map: paperTex, roughness: 0.85 })),
+  coinEnd: cm(new THREE.MeshStandardMaterial({ map: coinEndTex, roughness: 0.4, metalness: 0.6 })),
+  cup: cm(new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide })),
+  lid: cm(new THREE.MeshStandardMaterial({ color: 0x2d6fd0, roughness: 0.5 })),
+  ceramic: cm(new THREE.MeshStandardMaterial({ color: 0xe8e2d2, roughness: 0.7 })),
+};
+const shadowy = (o) => { o.traverse(m => { if (m.isMesh && !m.material.transparent) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+function mesh(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; }
+
+function roundedRectShape(hw, hh, r) {
+  const s = new THREE.Shape();
+  s.moveTo(-hw + r, -hh); s.lineTo(hw - r, -hh); s.quadraticCurveTo(hw, -hh, hw, -hh + r);
+  s.lineTo(hw, hh - r); s.quadraticCurveTo(hw, hh, hw - r, hh); s.lineTo(-hw + r, hh);
+  s.quadraticCurveTo(-hw, hh, -hw, hh - r); s.lineTo(-hw, -hh + r); s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+  return s;
+}
+function roundedRectPath(hw, hh, r, cx = 0, cy = 0) { // as a hole/path
+  const p = new THREE.Path(); const S = roundedRectShape(hw, hh, r);
+  S.getPoints(12).forEach((pt, i) => i ? p.lineTo(pt.x + cx, pt.y + cy) : p.moveTo(pt.x + cx, pt.y + cy));
+  return p;
+}
+// horizontal slab from a 2D shape (shape x -> world x, shape y -> world -z), y from 0..depth
+function slab(shape, depth, mat, curveSegs = 10) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: curveSegs });
+  g.rotateX(-Math.PI / 2);
+  return new THREE.Mesh(g, mat);
+}
+
+// ---------- track ----------
+const track = new THREE.Group(); scene.add(track);
+const floorGeo = new THREE.PlaneGeometry(1200, 700); floorGeo.rotateX(-Math.PI / 2);
+const floor = mesh(floorGeo, M.floor, 130, 0, 0); track.add(floor);
+// shadows go on a separate catcher so they can only darken the mat, never wash it out
+const shadowCatcher = mesh(floorGeo, new THREE.ShadowMaterial({ color: 0x1f2a22, opacity: 0.3 }), 130, 0.02, 0);
+shadowCatcher.receiveShadow = true; track.add(shadowCatcher);
+const grid = new THREE.GridHelper(800, 80, 0xe4ece4, 0xc9d8cc);
+grid.position.set(130, 0.03, 0); grid.material.transparent = true; grid.material.opacity = 0.28; grid.material.depthWrite = false;
+track.add(grid);
+const railGeo = new THREE.BoxGeometry(TRACK.len, 8.9, 3.8);
+let nearRail;
+for (const s of [-1, 1]) {
+  const r = mesh(railGeo, M.rail, TRACK.len / 2, 4.45, s * (TRACK.gap / 2 + 1.9));
+  r.castShadow = r.receiveShadow = true; track.add(r); if (s > 0) nearRail = r;
+}
+const tapeGeo = new THREE.PlaneGeometry(1.5, TRACK.gap); tapeGeo.rotateX(-Math.PI / 2);
+track.add(mesh(tapeGeo, M.tapeStart, TRACK.startX, 0.06, 0), mesh(tapeGeo, M.tapeFinish, TRACK.finishX, 0.06, 0));
+function floorText(txt, color, x, z, w = 26) {
+  const g = new THREE.PlaneGeometry(w, w / 4); g.rotateX(-Math.PI / 2);
+  const m = mesh(g, new THREE.MeshBasicMaterial({ map: textTex(txt, color), transparent: true, depthWrite: false }), x, 0.07, z);
+  track.add(m); return m;
+}
+floorText('START', '#1f6fe0', TRACK.startX, 36);
+floorText('FINISH', '#e0453a', TRACK.finishX, 36);
+floorText('← 185 cm →', '#7a828c', (TRACK.startX + TRACK.finishX) / 2, 36, 34);
+// laser beams + posts
+const beams = [];
+const postGeo = new THREE.CylinderGeometry(0.6, 0.6, 10.6, 12);
+const emitGeo = new RoundedBoxGeometry(2.2, 2.2, 1.6, 2, 0.3);
+const beamGeo = new THREE.CylinderGeometry(0.09, 0.09, TRACK.gap + 3.6, 6); beamGeo.rotateX(Math.PI / 2);
+const glowGeo = new THREE.CylinderGeometry(0.35, 0.35, TRACK.gap + 3.6, 10, 1, true); glowGeo.rotateX(Math.PI / 2);
+for (const x of [TRACK.startX, TRACK.finishX]) {
+  for (const s of [-1, 1]) {
+    const z = s * (TRACK.gap / 2 + 1.9);
+    track.add(shadowy(mesh(postGeo, M.post, x, 8.9 + 5.3, z)));
+    track.add(shadowy(mesh(emitGeo, M.post, x, TRACK.beamY, z - s * 0.6)));
+  }
+  const mat = M.beam.clone();
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xff3030, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
+  const b = mesh(beamGeo, mat, x, TRACK.beamY, 0), gl = mesh(glowGeo, glowMat, x, TRACK.beamY, 0);
+  track.add(b, gl);
+  beams.push({ x, mat, glowMat, glow: gl, flash: 0 });
+}
+// cushion barrier
+const cushion = new THREE.Group(); track.add(cushion);
+const cushionMesh = mesh(new RoundedBoxGeometry(8, 11, TRACK.gap - 0.4, 4, 2.2), M.cushion, 4, 5.5, 0);
+cushionMesh.castShadow = cushionMesh.receiveShadow = true;
+cushion.add(cushionMesh);
+cushion.add(shadowy(mesh(new THREE.BoxGeometry(1.8, 14, TRACK.gap + 7.6), M.rail, 9, 7, 0)));
+cushion.position.x = TRACK.cushionX;
+
+// ---------- craft ----------
+const craft = new THREE.Group();
+// soft contact shadow on the mat: follows the craft and spreads out as it lifts, so the hover gap reads
+const contactTex = canvasTex(128, 128, (g, w, h) => {
+  const r = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+  r.addColorStop(0, 'rgba(18,28,22,1)'); r.addColorStop(0.55, 'rgba(18,28,22,.55)'); r.addColorStop(1, 'rgba(18,28,22,0)');
+  g.fillStyle = r; g.fillRect(0, 0, w, h);
+});
+const contactGeo = new THREE.PlaneGeometry(46, 46); contactGeo.rotateX(-Math.PI / 2);
+const contact = mesh(contactGeo, new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity: 0.42, depthWrite: false }), START_CX, 0.05, 0);
+contact.renderOrder = 1; scene.add(contact);
+craft.position.set(START_CX, H_OFF, 0);
+scene.add(craft);
+const parts = {};
+function part(id, explode) {
+  const g = new THREE.Group(); g.userData.part = id; craft.add(g);
+  parts[id] = { id, group: g, explode, label: null }; return g;
+}
+
+// deck (foam board) with blower slot
+{
+  const g = part('deck', 7);
+  const s = roundedRectShape(DECK.half, DECK.half, DECK.corner);
+  s.holes.push(roundedRectPath(SLOT.lenX / 2, SLOT.widZ / 2, 0.3, SLOT.x, 0));
+  const d = slab(s, DECK.thick, M.deck, 16); d.castShadow = d.receiveShadow = true; g.add(d);
+}
+
+// rounded-square centre line helpers
+function sdRR(x, z, hw, r) {
+  const qx = Math.abs(x) - (hw - r), qz = Math.abs(z) - (hw - r);
+  return Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - r;
+}
+function rrDist(phi, hw = PATH.half, r = PATH.r) { // centre -> boundary along angle phi (x,z plane)
+  let lo = 0, hi = 40; const c = Math.cos(phi), s = Math.sin(phi);
+  for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (sdRR(c * m, s * m, hw, r) < 0) lo = m; else hi = m; }
+  return lo;
+}
+function rrSamples(n, hw, r) {
+  const segs = [], L = 2 * (hw - r), A = Math.PI * r / 2;
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2, nx = Math.cos(a), nz = Math.sin(a), tx = -nz, tz = nx;
+    segs.push({ len: L, f: (u) => { const s = -(hw - r) + u * L; return [nx * hw + tx * s, nz * hw + tz * s, nx, nz]; } });
+    const cx = nx * (hw - r) + tx * (hw - r), cz = nz * (hw - r) + tz * (hw - r);
+    segs.push({ len: A, f: (u) => { const t = a + u * Math.PI / 2; return [cx + r * Math.cos(t), cz + r * Math.sin(t), Math.cos(t), Math.sin(t)]; } });
+  }
+  const per = 4 * (L + A), out = [];
+  for (let i = 0; i < n; i++) {
+    let d = i / n * per;
+    for (const sg of segs) { if (d <= sg.len + 1e-9) { out.push(sg.f(d / sg.len)); break; } d -= sg.len; }
+  }
+  return out;
+}
+
+// bag skirt: donut tube + inner sheet to the centre disc + wrap band over the deck edge
+const SK = { np: 160, ns: 28, nr: 6 };
+const skPath = rrSamples(SK.np, PATH.half, PATH.r);
+function skParams(k) {
+  const l = (a, b) => a + (b - a) * k;
+  return { cy: l(-0.45, -1.2), bt: l(0.55, 1.8), bb: l(0.55, 2.25), ao: l(4.4, 5.2), ai: l(5.4, 6.0) };
+}
+const skirtGeo = new THREE.BufferGeometry();
+const sheetGeo = new THREE.BufferGeometry();
+{
+  const idx = [];
+  for (let i = 0; i < SK.np; i++) for (let j = 0; j < SK.ns; j++) {
+    const a = i * SK.ns + j, b = ((i + 1) % SK.np) * SK.ns + j, c = ((i + 1) % SK.np) * SK.ns + (j + 1) % SK.ns, d = i * SK.ns + (j + 1) % SK.ns;
+    idx.push(a, b, d, b, c, d);
+  }
+  skirtGeo.setIndex(idx);
+  skirtGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SK.np * SK.ns * 3), 3));
+  const idx2 = [];
+  for (let i = 0; i < SK.np; i++) for (let j = 0; j < SK.nr - 1; j++) {
+    const a = i * SK.nr + j, b = ((i + 1) % SK.np) * SK.nr + j;
+    idx2.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  sheetGeo.setIndex(idx2);
+  sheetGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SK.np * SK.nr * 3), 3));
+}
+const holeMeshes = [];
+const pocketMesh = (() => {
+  const g = new THREE.ExtrudeGeometry(roundedRectShape(7.9, 7.9, 2.6), { depth: 1, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2);
+  return new THREE.Mesh(g, M.pocket);
+})();
+function updateSkirt(k) {
+  const p = skParams(k), pos = skirtGeo.attributes.position.array;
+  for (let i = 0; i < SK.np; i++) {
+    const [px, pz, nx, nz] = skPath[i];
+    const wr = (1 - k) * 0.12 * Math.sin(i * 0.9);
+    for (let j = 0; j < SK.ns; j++) {
+      const t = j / SK.ns * TAU, c = Math.cos(t), s = Math.sin(t);
+      const rel = c * (c > 0 ? p.ao : p.ai), y = p.cy + s * (s > 0 ? p.bt : p.bb) + wr * Math.sin(t * 3);
+      const o = (i * SK.ns + j) * 3;
+      pos[o] = px + nx * rel; pos[o + 1] = y; pos[o + 2] = pz + nz * rel;
+    }
+  }
+  skirtGeo.attributes.position.needsUpdate = true; skirtGeo.computeVertexNormals(); skirtGeo.computeBoundingSphere();
+  const sp = sheetGeo.attributes.position.array;
+  for (let i = 0; i < SK.np; i++) {
+    const [px, pz, nx, nz] = skPath[i];
+    const qx = px - nx * p.ai * 0.92, qz = pz - nz * p.ai * 0.92, ql = Math.hypot(qx, qz);
+    const dx = qx / ql * 5, dz = qz / ql * 5;
+    for (let j = 0; j < SK.nr; j++) {
+      const t = j / (SK.nr - 1), o = (i * SK.nr + j) * 3;
+      sp[o] = dx + (qx - dx) * t; sp[o + 2] = dz + (qz - dz) * t;
+      sp[o + 1] = -0.32 + (p.cy - 0.1 + 0.32) * Math.pow(t, 1.6);
+    }
+  }
+  sheetGeo.attributes.position.needsUpdate = true; sheetGeo.computeVertexNormals(); sheetGeo.computeBoundingSphere();
+  holeMeshes.forEach((h) => {
+    const phi = h.userData.phi, c = Math.cos(phi), s = Math.sin(phi);
+    const rel = 10 - rrDist(phi), q = Math.max(0, 1 - (rel / p.ai) ** 2);
+    const y = p.cy - p.bb * Math.sqrt(q);
+    const n = new THREE.Vector3(c * rel / p.ai ** 2, (y - p.cy) / p.bb ** 2, s * rel / p.ai ** 2).normalize();
+    h.position.set(c * 10, y, s * 10).addScaledVector(n, 0.04);
+    h.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+  });
+  M.pocket.opacity = 0.22 * k;
+  pocketMesh.visible = k > 0.03;
+  pocketMesh.position.y = -3.45;
+  pocketMesh.scale.y = Math.max(0.01, (3.45 - 0.7) * k);
+}
+{
+  const g = part('skirt', 0);
+  const tube = new THREE.Mesh(skirtGeo, M.skirt); tube.renderOrder = 2;
+  const sheet = new THREE.Mesh(sheetGeo, M.skirt); sheet.renderOrder = 2;
+  // plastic wrapped up and over the deck edge, taped on top
+  const ring = (ow, iw, or_, ir) => { const s = roundedRectShape(ow, ow, or_); s.holes.push(roundedRectPath(iw, iw, ir)); return s; };
+  const band = slab(ring(DECK.half + 0.12, DECK.half + 0.02, DECK.corner + 0.12, DECK.corner + 0.02), 0.75, M.skirt, 16);
+  band.position.y = -0.15;
+  const tape = slab(ring(DECK.half + 0.12, DECK.half - 1.6, DECK.corner + 0.12, DECK.corner - 1.6), 0.04, M.skirt, 16);
+  tape.position.y = DECK.thick + 0.01;
+  g.add(tube, sheet, band, tape);
+}
+{
+  const g = part('holes', 0);
+  const hg = new THREE.CircleGeometry(0.35, 16);
+  for (let j = 0; j < 8; j++) {
+    const h = new THREE.Mesh(hg, M.hole); h.userData.phi = (22.5 + j * 45) * Math.PI / 180;
+    holeMeshes.push(h); g.add(h);
+  }
+}
+{
+  const g = part('disc', 0);
+  const d = mesh(new THREE.CylinderGeometry(5, 5, 0.22, 48), M.disc, 0, -0.27, 0); g.add(d);
+}
+{
+  const g = part('pocket', 0); g.add(pocketMesh);
+}
+updateSkirt(0);
+
+// dowel
+{
+  const g = part('dowel', 24);
+  const top = H_ON + 0 /* deck underside when levitating */;
+  const len = 24 - top - DECK.thick; // top 24 cm above floor while hovering
+  const d = mesh(new THREE.CylinderGeometry(0.3175, 0.3175, len, 16), M.dowel, DOWEL_X, DECK.thick + len / 2, 0);
+  d.castShadow = true; g.add(d);
+  g.add(shadowy(mesh(new RoundedBoxGeometry(1.8, 1.2, 1.8, 2, 0.25), M.foam, DOWEL_X, DECK.thick + 0.6, 0)));
+}
+
+// ---------- lift blower (centrifugal, upright) ----------
+const BLOWER = { x: SLOT.x + 3.25, cy: 6.13, r0: 5.0, r1: 6.3, depth: 3.2 };
+let impeller, rotor;
+{
+  const g = part('blower', 16);
+  g.position.set(BLOWER.x, DECK.thick, 0);
+  const { cy, r0, r1, depth } = BLOWER;
+  const scroll = (withHole) => {
+    const s = new THREE.Shape();
+    s.moveTo(-r1, 0); s.lineTo(-0.2, 0); s.lineTo(-0.2, 0.7); s.lineTo(0, cy - r0);
+    const N = 60;
+    for (let i = 1; i <= N; i++) {
+      const u = i / N, th = -Math.PI / 2 + u * 1.5 * Math.PI, r = r0 + (r1 - r0) * u;
+      s.lineTo(r * Math.cos(th), cy + r * Math.sin(th));
+    }
+    s.lineTo(-r1, 0);
+    if (withHole) { const h = new THREE.Path(); h.absarc(0, cy, 3.2, 0, TAU, true); s.holes.push(h); }
+    return s;
+  };
+  const hg = new THREE.ExtrudeGeometry(scroll(true), { depth, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 2, curveSegments: 40 });
+  hg.translate(0, 0, -depth / 2);
+  const housing = new THREE.Mesh(hg, M.black); housing.castShadow = housing.receiveShadow = true; g.add(housing);
+  const bg = new THREE.ExtrudeGeometry(scroll(false), { depth: 0.2, bevelEnabled: false, curveSegments: 40 });
+  bg.translate(0, 0, -depth / 2 + 0.1); g.add(new THREE.Mesh(bg, M.black2));
+  // outlet throat dropping into the deck slot
+  g.add(mesh(new THREE.BoxGeometry(6.1, 0.55, 2.6), M.dark, -3.25, -0.27, 0));
+  // impeller (forward-curved blades)
+  impeller = new THREE.Group(); impeller.position.set(0, cy, 0); g.add(impeller);
+  const hub = new THREE.CylinderGeometry(1.25, 1.25, 2.7, 24); hub.rotateX(Math.PI / 2);
+  impeller.add(new THREE.Mesh(hub, M.black2));
+  const blades = [];
+  for (let i = 0; i < 30; i++) {
+    const b = new THREE.BoxGeometry(0.1, 1.5, 2.7); b.translate(0, 2.3, 0);
+    b.applyMatrix4(new THREE.Matrix4().makeRotationZ(i / 30 * TAU));
+    const tilt = new THREE.Matrix4().makeRotationZ(0); b.applyMatrix4(tilt);
+    blades.push(b);
+  }
+  const bm = new THREE.Mesh(mergeGeometries(blades), M.black2); impeller.add(bm);
+  const ring = new THREE.TorusGeometry(3.05, 0.08, 6, 48); ring.translate(0, 0, 1.3);
+  impeller.add(new THREE.Mesh(ring, M.black2));
+  // mesh guard over the round intake (faces craft's right, +z)
+  const guard = mesh(new THREE.CircleGeometry(3.3, 40), M.guard, 0, cy, depth / 2 + 0.16);
+  g.add(guard);
+  const gr = new THREE.TorusGeometry(3.3, 0.14, 8, 48);
+  g.add(mesh(gr, M.grill, 0, cy, depth / 2 + 0.16));
+  // small screw bosses
+  const boss = new THREE.CylinderGeometry(0.35, 0.35, 0.2, 12); boss.rotateX(Math.PI / 2);
+  for (const [x, y] of [[-4.6, 1.4], [4.3, 2.2], [-4.2, 10.4]]) g.add(mesh(boss, M.grill, x, y, depth / 2 + 0.2));
+}
+// foam braces holding the blower upright
+{
+  const g = part('braces', 16);
+  const tri = new THREE.Shape(); tri.moveTo(0, 0); tri.lineTo(2.6, 0); tri.lineTo(0, 3.6); tri.lineTo(0, 0);
+  const geoR = new THREE.ExtrudeGeometry(tri, { depth: 0.8, bevelEnabled: false }); geoR.translate(0, 0, -0.4); geoR.rotateY(-Math.PI / 2);
+  const geoL = new THREE.ExtrudeGeometry(tri, { depth: 0.8, bevelEnabled: false }); geoL.translate(0, 0, -0.4); geoL.rotateY(Math.PI / 2);
+  for (const x of [BLOWER.x - 5.6, BLOWER.x + 4.6]) {
+    g.add(shadowy(mesh(geoR, M.foam, x, DECK.thick, BLOWER.depth / 2)));
+    g.add(shadowy(mesh(geoL, M.foam, x, DECK.thick, -BLOWER.depth / 2)));
+  }
+}
+
+// ---------- thrust fan (axial 92 mm, vertical at rear edge) ----------
+const FAN = { x: -DECK.half + 1.9, y: DECK.thick + 4.6 };
+{
+  const g = part('fan', 13);
+  g.position.set(FAN.x, FAN.y, 0);
+  const s = roundedRectShape(4.6, 4.6, 0.6);
+  const bore = new THREE.Path(); bore.absarc(0, 0, 4.35, 0, TAU, true); s.holes.push(bore);
+  for (const [x, y] of [[3.9, 3.9], [-3.9, 3.9], [3.9, -3.9], [-3.9, -3.9]]) {
+    const h = new THREE.Path(); h.absarc(x, y, 0.22, 0, TAU, true); s.holes.push(h);
+  }
+  const fg = new THREE.ExtrudeGeometry(s, { depth: 3.8, bevelEnabled: false, curveSegments: 32 });
+  fg.translate(0, 0, -1.9); fg.rotateY(Math.PI / 2);
+  const frame = new THREE.Mesh(fg, M.black); frame.castShadow = frame.receiveShadow = true; g.add(frame);
+  // motor support struts on the downstream face
+  for (let i = 0; i < 3; i++) {
+    const st = new THREE.BoxGeometry(0.35, 4.0, 0.35); st.translate(0, 2.4, 0);
+    st.applyMatrix4(new THREE.Matrix4().makeRotationX(i / 3 * TAU + 0.5));
+    g.add(mesh(st, M.black, -1.7, 0, 0));
+  }
+  rotor = new THREE.Group(); g.add(rotor);
+  const hub = new THREE.CylinderGeometry(1.7, 1.7, 2.8, 28); hub.rotateZ(Math.PI / 2);
+  rotor.add(new THREE.Mesh(hub, M.black2));
+  const bs = new THREE.Shape();
+  bs.moveTo(-0.8, 1.55); bs.quadraticCurveTo(0.1, 1.45, 1.0, 1.55); bs.quadraticCurveTo(2.0, 3.0, 1.7, 4.2);
+  bs.quadraticCurveTo(0.3, 4.4, -0.9, 4.1); bs.quadraticCurveTo(-0.6, 2.8, -0.8, 1.55);
+  const bl = [];
+  for (let i = 0; i < 7; i++) {
+    const b = new THREE.ExtrudeGeometry(bs, { depth: 0.14, bevelEnabled: false, curveSegments: 8 });
+    b.translate(0, 0, -0.07); b.rotateY(Math.PI / 2); b.rotateY(0.55);
+    b.applyMatrix4(new THREE.Matrix4().makeRotationX(i / 7 * TAU));
+    bl.push(b);
+  }
+  const bm = new THREE.Mesh(mergeGeometries(bl), M.black2); bm.castShadow = true; rotor.add(bm);
+  const cap = new THREE.CircleGeometry(1.2, 24); cap.rotateY(Math.PI / 2);
+  rotor.add(mesh(cap, M.grill, 1.42, 0, 0));
+  // wire grills on both faces
+  const gparts = [];
+  for (const r of [1.3, 2.4, 3.5, 4.45]) { const t = new THREE.TorusGeometry(r, 0.06, 5, 48); t.rotateY(Math.PI / 2); gparts.push(t); }
+  for (let i = 0; i < 4; i++) {
+    const c = new THREE.CylinderGeometry(0.06, 0.06, 9.0, 5);
+    c.applyMatrix4(new THREE.Matrix4().makeRotationX(i / 4 * Math.PI + Math.PI / 4)); gparts.push(c);
+  }
+  const grillGeo = mergeGeometries(gparts);
+  g.add(mesh(grillGeo, M.grill, 1.98, 0, 0), mesh(grillGeo, M.grill, -1.98, 0, 0));
+}
+
+// ---------- nickel cradle, rolls, cup ----------
+const CR = { x0: 3.4, x1: 12.1, cx: 7.75, zHalf: 6.3, rollY: DECK.thick + 0.8 + 1.05 };
+const nickelParts = [];
+{
+  const g = part('cradle', 9);
+  g.add(shadowy(mesh(new RoundedBoxGeometry(CR.x1 - CR.x0, 0.8, 2 * CR.zHalf, 2, 0.2), M.foam, CR.cx, DECK.thick + 0.4, 0)));
+  const wall = new THREE.BoxGeometry(CR.x1 - CR.x0, 1.7, 0.35);
+  for (let i = 0; i < 6; i++) g.add(shadowy(mesh(wall, M.foam, CR.cx, DECK.thick + 0.8 + 0.85, -CR.zHalf + 0.175 + i * 2.45)));
+  const end = new THREE.BoxGeometry(0.4, 1.3, 2 * CR.zHalf);
+  g.add(shadowy(mesh(end, M.foam, CR.x0 + 0.2, DECK.thick + 0.8 + 0.65, 0)), shadowy(mesh(end, M.foam, CR.x1 - 0.2, DECK.thick + 0.8 + 0.65, 0)));
+  // foam spacer filling the other half of the half-roll slot
+  g.add(shadowy(mesh(new THREE.BoxGeometry(3.85, 2.0, 2.05), M.foam, CR.cx + 1.95, CR.rollY - 0.05, 0)));
+  // cup holder ring
+  const holder = new THREE.CylinderGeometry(2.0, 2.0, 1.0, 28);
+  g.add(shadowy(mesh(holder, M.foam, CR.cx, DECK.thick + 0.5, -9.6)));
+}
+{
+  const g = part('rolls', 20);
+  const full = new THREE.CylinderGeometry(1.05, 1.05, 7.8, 32); full.rotateZ(Math.PI / 2);
+  const half = new THREE.CylinderGeometry(1.05, 1.05, 3.9, 32); half.rotateZ(Math.PI / 2);
+  const mats = [M.paper, M.coinEnd, M.coinEnd];
+  for (const z of [-4.9, -2.45, 2.45, 4.9]) g.add(shadowy(mesh(full, mats, CR.cx, CR.rollY, z)));
+  g.add(shadowy(mesh(half, mats, CR.cx - 1.95, CR.rollY, 0)));
+  nickelParts.push(g);
+}
+{
+  const g = part('cup', 18);
+  const cz = -9.6, base = DECK.thick + 0.1;
+  const wall = new THREE.CylinderGeometry(1.45, 1.35, 4.4, 28, 1, true);
+  const c = mesh(wall, M.cup, CR.cx, base + 2.2, cz); c.renderOrder = 3; g.add(c);
+  g.add(mesh(new THREE.CylinderGeometry(1.55, 1.55, 0.35, 28), M.lid, CR.cx, base + 4.55, cz));
+  const coin = new THREE.CylinderGeometry(1.06, 1.06, 0.19, 24);
+  const coins = new THREE.InstancedMesh(coin, M.metal, 20);
+  const r = rng(11), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  for (let i = 0; i < 20; i++) {
+    e.set((r() - 0.5) * 0.08, r() * 3, (r() - 0.5) * 0.08); q.setFromEuler(e);
+    m4.compose(new THREE.Vector3(CR.cx + (r() - 0.5) * 0.18, base + 0.12 + i * 0.198, cz + (r() - 0.5) * 0.18), q, new THREE.Vector3(1, 1, 1));
+    coins.setMatrixAt(i, m4);
+  }
+  coins.castShadow = true; g.add(coins);
+  nickelParts.push(coins);
+}
+
+// ---------- battery ----------
+const BAT = { x: 1.65, w: 2.9, h: 5, l: 7.25 };
+{
+  const g = part('battery', 11);
+  g.add(shadowy(mesh(new RoundedBoxGeometry(BAT.w, BAT.h, BAT.l, 3, 0.35), M.battery, BAT.x, DECK.thick + BAT.h / 2, 0)));
+  const lg = new THREE.PlaneGeometry(BAT.l - 0.5, BAT.w - 0.5); lg.rotateX(-Math.PI / 2); lg.rotateY(Math.PI / 2);
+  g.add(mesh(lg, M.battLabel, BAT.x, DECK.thick + BAT.h + 0.012, 0));
+}
+
+// ---------- switches + rheostat ----------
+const rockers = [];
+const SW = { x: -14, zs: [7.6, 9.9] };
+{
+  const g = part('switches', 11);
+  g.add(shadowy(mesh(new RoundedBoxGeometry(3, 1.5, 4.8, 2, 0.3), M.foam, SW.x, DECK.thick + 0.75, 8.75)));
+  for (const z of SW.zs) {
+    g.add(shadowy(mesh(new THREE.BoxGeometry(1.5, 0.6, 2.1), M.black, SW.x, 2.3, z)));
+    const piv = new THREE.Group(); piv.position.set(SW.x, 2.6, z); g.add(piv);
+    const rk = mesh(new RoundedBoxGeometry(1.15, 0.55, 1.7, 2, 0.15), M.black2, 0, 0.12, 0); rk.castShadow = true;
+    piv.add(rk); piv.rotation.x = 0.18; rockers.push({ piv, rk });
+  }
+}
+let knob;
+const RH = { x: -14, z: 13.6 };
+{
+  const g = part('rheostat', 11);
+  g.add(shadowy(mesh(new RoundedBoxGeometry(3.4, 1.0, 3.4, 2, 0.25), M.foam, RH.x, DECK.thick + 0.5, RH.z)));
+  g.add(shadowy(mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.8, 32), M.ceramic, RH.x, 1.9, RH.z)));
+  g.add(mesh(new THREE.TorusGeometry(1.45, 0.08, 6, 32).rotateX(Math.PI / 2), M.metal, RH.x, 2.3, RH.z));
+  g.add(mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.6, 12), M.metal, RH.x, 2.55, RH.z));
+  for (let i = 0; i < 3; i++) g.add(mesh(new THREE.BoxGeometry(0.5, 0.5, 0.08), M.metal, RH.x + 1.2 + i * 0.0, 1.8, RH.z - 0.6 + i * 0.6));
+  knob = new THREE.Group(); knob.position.set(RH.x, 3.1, RH.z); g.add(knob);
+  knob.add(shadowy(mesh(new THREE.CylinderGeometry(0.85, 0.95, 1.0, 28), M.black2, 0, 0, 0)));
+  knob.add(mesh(new THREE.BoxGeometry(0.75, 0.05, 0.12), M.ceramic, 0.38, 0.51, 0));
+}
+
+// ---------- wiring (red = +, black = -) ----------
+{
+  const g = part('wires', 11);
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const bt = DECK.thick + BAT.h + 0.1;
+  const BR = V(BAT.x, bt, 2.6), BB = V(BAT.x, bt, -2.6);
+  const LIN = V(-13.25, 2.3, 7.25), LOUT = V(-13.25, 2.3, 7.95), TIN = V(-13.25, 2.3, 9.55), TOUT = V(-13.25, 2.3, 10.25);
+  const RIN = V(-12.6, 1.8, 13.0), ROUT = V(-12.6, 1.8, 14.2);
+  const BL = V(-0.8, 1.6, 1.75), BLB = V(-0.8, 1.6, -1.75), FR = V(-14.1, 1.8, 3.6), FB = V(-14.1, 1.8, -3.6);
+  const runs = [
+    ['r', [BR, V(2.3, bt + 0.5, 3.6), V(1.0, 0.75, 5.3), V(-6, 0.7, 6.6), V(-11.8, 0.8, 7.0), LIN]],
+    ['r', [LOUT, V(-12.4, 0.8, 6.2), V(-5, 0.7, 4.6), V(-1.0, 0.8, 2.8), BL]],
+    ['r', [BR, V(2.7, bt + 0.4, 3.4), V(2.2, 0.7, 6.4), V(-6, 0.7, 9.1), V(-11.8, 0.8, 9.6), TIN]],
+    ['r', [TOUT, V(-12.6, 0.8, 11.0), V(-12.1, 0.8, 12.3), RIN]],
+    ['r', [ROUT, V(-12.4, 0.8, 15.2), V(-15.6, 0.7, 13.5), V(-15.8, 0.7, 7.0), V(-14.8, 1.0, 4.6), FR]],
+    ['b', [BB, V(2.3, bt + 0.5, -3.4), V(1.0, 0.75, -4.4), V(-0.6, 0.8, -2.8), BLB]],
+    ['b', [BB, V(2.7, bt + 0.4, -3.6), V(2.0, 0.7, -6.3), V(-8, 0.7, -6.3), V(-13.4, 0.8, -5.4), FB]],
+  ];
+  for (const [c, pts] of runs) {
+    const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 56, 0.11, 6);
+    const m = new THREE.Mesh(tg, c === 'r' ? M.red : M.wireBlack); m.castShadow = true; g.add(m);
+  }
+}
+// record base positions for explode animation
+for (const p of Object.values(parts)) p.base = p.group.position.clone();
+
+// ---------- part information ----------
+const INFO = {
+  deck: { name: 'Deck', at: [13, 0.6, -15],
+    what: 'The foam-board platform everything mounts to.',
+    spec: '36 × 36 × 0.5 cm foam board, 8 cm corner radius, 63 × 30 mm blower slot 9 cm behind centre.',
+    why: 'Foam board is stiff yet very light, so nearly all the lift budget goes to payload. 36 cm leaves room for the skirt bulge inside the 40 cm cube limit and clears the 45 cm-wide track rails. Rounded corners let the bag skirt wrap without creases that leak air.' },
+  skirt: { name: 'Bag skirt (donut)', at: [0, -1.6, 19.6],
+    what: 'A thin plastic sheet wrapped around the deck edges and pinned at the centre, so it inflates as a donut-shaped ring.',
+    spec: 'Thin translucent polyethylene; ring ≈ 11 cm wide, hangs ≈ 3.5 cm below the deck when inflated.',
+    why: 'The inflated ring is a flexible seal: it conforms to the floor and tolerates bumps, while the small gap under its lowest edge meters the escaping air. It also cushions contact with the rails.' },
+  holes: { name: 'Feed holes (8)', at: [9.24, -2.6, 3.83],
+    what: 'Eight 7 mm holes on the underside of the donut that bleed air from the bag into the centre pocket.',
+    spec: '8 × 7 mm, evenly spaced on a 10 cm radius ring, rotated 22.5° so none sits under the blower slot.',
+    why: 'Placed on the inner half of the ring so air goes into the cushion instead of straight out the side. Offsetting them from the slot prevents a jet blowing straight through one hole. Lift is tuned by adding holes or taping some over.' },
+  disc: { name: 'Centre disc', at: [2, -0.5, 1],
+    what: 'A 10 cm disc that pins the middle of the plastic sheet to the deck.',
+    spec: '10 cm diameter plastic disc, glued/screwed through the sheet to the deck.',
+    why: 'Without it, the whole sheet balloons into a dome that touches the floor and drags. Pinning the centre forces a donut: the ring seals and the centre becomes an air cushion.' },
+  pocket: { name: 'Air cushion (pocket)', at: [-6, -3, -7],
+    what: 'The pressurised air pocket under the centre of the craft, enclosed by the donut ring.',
+    spec: 'Roughly 16 × 16 cm footprint; about 1.5 cmH₂O (≈ 150 Pa) supports a ~2 kg craft on this deck.',
+    why: 'Pressure × area is the lift. Using the whole underside as a cushion means low pressure suffices, and the air escaping under the skirt forms the thin film the craft rides on.' },
+  dowel: { name: 'Timing dowel', at: [DOWEL_X, 20.6, 0],
+    what: 'The vertical wooden dowel that breaks the laser timing beams.',
+    spec: '¼" (0.635 cm) dowel, centred left-right, 1.5 cm behind the front edge, top 24 cm above the floor while hovering.',
+    why: 'Rules require it to be at least 20 cm tall and within 3 cm of the front edge. Putting it near the front and centred gives a clean, repeatable beam break at the start and finish lines.' },
+  blower: { name: 'Lift blower (centrifugal)', at: [BLOWER.x, 13.2, 0],
+    what: 'The fan that inflates the skirt and pressurises the cushion.',
+    spec: '120 × 120 × 32 mm 12 V centrifugal blower, ~3000 RPM, ≈ 290 Pa (29.6 mmH₂O) max; 61 × 26 mm outlet.',
+    why: 'A centrifugal blower makes high static pressure, which a high-resistance bag skirt needs. Standing upright puts its rectangular outlet on the bottom edge, blowing straight down through the deck slot with no duct losses. The round intake faces the right side behind a mesh guard.' },
+  braces: { name: 'Foam braces', at: [-11.4, 4, 3.2],
+    what: 'Small foam gussets that hold the blower upright.',
+    spec: '4 triangular foam braces, 2.6 × 3.6 cm.',
+    why: 'Keeps the outlet aligned with the slot and stops vibration from rocking the blower, without blocking the intake.' },
+  fan: { name: 'Thrust fan (axial)', at: [FAN.x, 10.4, 0],
+    what: 'The fan that pushes the craft down the track.',
+    spec: '92 × 92 × 38 mm 12 V axial fan, 7 blades, wire grills on both faces, mounted vertically at the rear edge.',
+    why: 'Thrust needs lots of air at low pressure – exactly what an axial fan does well. It blows backward so the craft moves forward. Grills on both faces shield every blade from a 3/8" dowel, as the rules require. Speed is set with the rheostat.' },
+  cradle: { name: 'Nickel cradle', at: [CR.cx, 3.4, 7.2],
+    what: 'A foam tray with five snug slots plus a cup holder.',
+    spec: '5 slots, 2.1 cm wide, 7.8 cm long; ring holder for the coin cup.',
+    why: 'Rolls are held by friction alone – no tape or glue – so they load fast at the event. Snug slots keep them from shifting or falling (dropped nickels cost a penalty). Mounted just forward of centre to balance the blower, fan and battery behind.' },
+  rolls: { name: 'Nickel rolls (4½)', at: [CR.cx, 3.8, -1.5],
+    what: 'The mass payload: four full rolls and one half roll of nickels.',
+    spec: '4 × 40 nickels (2.1 × 7.8 cm) + 1 × 20 nickels (3.9 cm); ≈ 900 g.',
+    why: 'Mass Score = 4R + 0.1N. Four and a half rolls give R = 4.5 → 18 points. Lying front-to-back they cannot roll sideways off the craft.' },
+  cup: { name: 'Loose-nickel cup', at: [CR.cx, 5.4, -9.6],
+    what: 'A small lidded cup holding the loose nickels.',
+    spec: '20 loose nickels (≈ 100 g), clear cup with snap lid.',
+    why: '20 loose nickels add N = 20 → 2 points, completing the 20-point mass score (≈ 1 kg payload total). The lid keeps them from spilling.' },
+  battery: { name: 'Battery pack', at: [BAT.x, 6.2, 0],
+    what: 'Powers both fans.',
+    spec: '12.0 V NiMH, 10 × AA cells, 7.25 × 2.9 × 5 cm, green shrink-wrap.',
+    why: 'Max 12.0 V by battery label is allowed. NiMH gives high current for the blower in a compact pack, placed between the cradle and blower to keep the centre of mass near the middle.' },
+  switches: { name: 'Rocker switches', at: [SW.x, 3.2, 8.75],
+    what: 'One mechanical switch per fan.',
+    spec: '2 × SPST rocker switches (lift, thrust).',
+    why: 'Rules require mechanical switches and no integrated circuits. Separate switches let you inflate first, check the hover, then launch thrust.' },
+  rheostat: { name: 'Rheostat', at: [RH.x, 4.0, RH.z],
+    what: 'A variable resistor with a knob, in line with the thrust fan only.',
+    spec: 'Wire-wound rheostat, knob rotates 270°; 0–100 % of fan power.',
+    why: 'Turning the knob changes the thrust fan speed and therefore the run time — this is how you tune for the target time. The lift blower stays at full power so the hover is always consistent.' },
+  wires: { name: 'Wiring', at: [-6, 1.2, 6.8],
+    what: 'Red (+) and black (−) leads.',
+    spec: 'Battery → lift switch → blower; battery → thrust switch → rheostat → fan; common black return.',
+    why: 'Routing low along the deck keeps wires away from both fan intakes, and keeping the rheostat only on the thrust circuit means lift is never starved.' },
+};
+const ORDER = ['deck', 'skirt', 'holes', 'disc', 'pocket', 'dowel', 'blower', 'braces', 'fan', 'cradle', 'rolls', 'cup', 'battery', 'switches', 'rheostat', 'wires'];
+
+// ---------- labels ----------
+for (const id of ORDER) {
+  const el = document.createElement('div'); el.className = 'plabel'; el.textContent = INFO[id].name;
+  el.addEventListener('pointerdown', (e) => e.stopPropagation());
+  el.addEventListener('click', (e) => { e.stopPropagation(); if (mode === 'explore') select(id, true); });
+  const o = new CSS2DObject(el); o.position.set(...INFO[id].at).sub(parts[id].base);
+  o.center.set(0.5, 1);
+  parts[id].group.add(o); parts[id].label = el;
+}
+
+// ---------- selection highlight ----------
+let selected = null; const hlMats = [];
+function hlClone(m) {
+  const c = m.clone();
+  if (c.emissive) { c.emissive.set(0xff8a1f); c.emissiveIntensity = 0.4; }
+  else if (c.color) c.color.lerp(new THREE.Color(0xff8a1f), 0.5);
+  hlMats.push(c); return c;
+}
+function select(id, fromUser) {
+  if (selected) {
+    parts[selected].group.traverse(o => { if (o.userData.orig) { o.material = o.userData.orig; delete o.userData.orig; } });
+    parts[selected].label.classList.remove('sel');
+    hlMats.forEach(m => m.dispose()); hlMats.length = 0;
+  }
+  selected = id || null;
+  document.querySelectorAll('#partList button').forEach(b => b.classList.toggle('on', b.dataset.id === selected));
+  if (!selected) { if (fromUser) showInfo(null); return; }
+  parts[id].group.traverse(o => {
+    if (!o.isMesh || o.isCSS2DObject) return;
+    o.userData.orig = o.material;
+    o.material = Array.isArray(o.material) ? o.material.map(hlClone) : hlClone(o.material);
+  });
+  parts[id].label.classList.add('sel');
+  if (fromUser) showInfo(id);
+}
+function showInfo(id) {
+  const el = document.getElementById('partInfo');
+  if (!id) { el.innerHTML = '<h4>Click any part</h4><p class="muted">Drag to orbit, scroll or pinch to zoom, right-drag to pan. Click a part (or a label) to see what it is, its spec and why it’s built that way.</p>'; return; }
+  const i = INFO[id];
+  el.innerHTML = `<h4>${i.name}</h4><p>${i.what}</p><p class="spec"><span class="k">Spec:</span> ${i.spec}</p><p><span class="k">Why:</span> ${i.why}</p>`;
+}
+const partList = document.getElementById('partList');
+for (const id of ORDER) {
+  const b = document.createElement('button'); b.textContent = INFO[id].name; b.dataset.id = id;
+  b.onclick = () => select(selected === id ? null : id, true); partList.appendChild(b);
+}
+
+// picking (click, not drag)
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let downAt = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5 || mode !== 'explore') return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObject(craft, true).filter(h => {
+    if (opts.cut && h.point.z > 0.01) return false;
+    for (let o = h.object; o; o = o.parent) if (!o.visible) return false;
+    return h.object.isMesh;
+  });
+  let id = null;
+  for (const h of hits) { for (let o = h.object; o; o = o.parent) if (o.userData.part) { id = o.userData.part; break; } if (id) break; }
+  select(id, true);
+});
+
+// ---------- explode / cutaway / x-ray ----------
+const opts = { labels: true, explode: false, cut: false, xray: false };
+let explodeT = 0;
+const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+function applyClipping() {
+  const planes = opts.cut ? [cutPlane] : null;
+  for (const m of [...craftMats, ...hlMats, ...extraClip]) { m.clippingPlanes = planes; m.clipShadows = true; m.needsUpdate = true; }
+}
+const extraClip = [];
+function setOpt(k, v) {
+  opts[k] = v;
+  const box = { labels: 'tLabels', explode: 'tExplode', cut: 'tCut', xray: 'tXray' }[k];
+  document.getElementById(box).checked = v;
+  if (k === 'labels') document.getElementById('labels').classList.toggle('hidelabels', !v);
+  if (k === 'cut') { applyClipping(); nearRail.visible = !v; }
+  if (k === 'xray') { M.skirt.opacity = v ? 0.12 : 0.5; M.skirt.needsUpdate = true; }
+}
+for (const [k, id] of [['labels', 'tLabels'], ['explode', 'tExplode'], ['cut', 'tCut'], ['xray', 'tXray']])
+  document.getElementById(id).addEventListener('change', (e) => setOpt(k, e.target.checked));
+
+// ---------- theme ----------
+const mqDark = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  // one paper look in every colour scheme, to match the notebook interface
+  scene.background = new THREE.Color(0xf3efe6);
+  scene.fog = new THREE.Fog(0xf3efe6, 500, 1400);
+  M.floor.color.set(0x8fa898);
+  grid.material.opacity = 0.45;
+  hemi.intensity = 0.75;
+  if (typeof partStream !== 'undefined') partStream.mat.color.set(0x1d4f9c);
+}
+mqDark.addEventListener('change', applyTheme);
+
+// ---------- helpers ----------
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const easeIO = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+// ---------- air particle streams (craft-local) ----------
+function makeStream(n, size, color) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const mat = new THREE.PointsMaterial({ size, map: dotTex, color, transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true });
+  const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 5;
+  craft.add(pts); extraClip.push(mat);
+  return { geo, mat, pts, n };
+}
+const ROUTES = [];
+{
+  const p = skParams(1), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const wall = (z) => Math.max(-TRACK.gap / 2 + 0.8, Math.min(TRACK.gap / 2 - 0.8, z)); // the rails stop the air
+  for (let r = 0; r < 64; r++) {
+    const R = rng(100 + r), h = r % 8, phi = (22.5 + h * 45) * Math.PI / 180;
+    const bx = SLOT.x + (R() - 0.5) * 5, bz = (R() - 0.5) * 2.0;
+    const pts = [V(bx + 2, 5.5, bz), V(bx, 2.4, bz), V(bx, 0.2, bz), V(bx * 1.03, -1.0, bz * 1.5)];
+    let d = phi - Math.PI; d = Math.atan2(Math.sin(d), Math.cos(d));
+    for (let i = 1; i <= 3; i++) { const a = Math.PI + d * i / 4, rd = rrDist(a) - 1.6; pts.push(V(Math.cos(a) * rd, -1.3 + (R() - 0.5) * 0.6, Math.sin(a) * rd)); }
+    const c = Math.cos(phi), s = Math.sin(phi);
+    pts.push(V(c * 10.6, -1.9, s * 10.6), V(c * 10, p.cy - 1.3, s * 10), V(c * 8.6, -3.05, s * 8.6));
+    const phi2 = phi + (R() - 0.5) * 0.7, c2 = Math.cos(phi2), s2 = Math.sin(phi2), rd2 = rrDist(phi2);
+    pts.push(V(c2 * (rd2 - 2), -3.38, s2 * (rd2 - 2)), V(c2 * (rd2 + 1.5), -3.47, s2 * (rd2 + 1.5)), V(c2 * (rd2 + 6), -3.4, s2 * (rd2 + 6)), V(c2 * (rd2 + 11), -3.3, s2 * (rd2 + 11)),
+      V(c2 * (rd2 + 17), -3.1, wall(s2 * (rd2 + 17))), V(c2 * (rd2 + 24), -2.6, wall(s2 * (rd2 + 24))));
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    const S = 90, arr = new Float32Array((S + 1) * 3);
+    curve.getSpacedPoints(S).forEach((v, i) => v.toArray(arr, i * 3));
+    ROUTES.push({ arr, S, len: curve.getLength() });
+  }
+}
+const partStream = makeStream(720, 0.85, 0x1d4f9c);
+const pState = Array.from({ length: partStream.n }, (_, i) => ({ r: i % ROUTES.length, u: Math.random(), sp: 0.7 + Math.random() * 0.6 }));
+const thrustStream = makeStream(260, 1.0, 0x2f66b8);
+const tState = Array.from({ length: thrustStream.n }, () => ({ u: Math.random(), a: Math.random() * TAU, rad: 1.6 + Math.random() * 2.7, sp: 0.8 + Math.random() * 0.4 }));
+function updateStreams(dt, liftK, fanPower) {
+  const pos = partStream.geo.attributes.position.array;
+  partStream.mat.opacity = 0.95 * liftK; partStream.pts.visible = liftK > 0.02;
+  if (partStream.pts.visible) {
+    for (let i = 0; i < pState.length; i++) {
+      const q = pState[i], R = ROUTES[q.r];
+      q.u += dt * q.sp * 38 * liftK / R.len; if (q.u >= 1) { q.u -= 1; q.r = (q.r + 8 + (i % 5)) % ROUTES.length; }
+      const f = q.u * R.S, k = Math.floor(f), t = f - k, a = k * 3, b = Math.min(R.S, k + 1) * 3;
+      pos[i * 3] = R.arr[a] + (R.arr[b] - R.arr[a]) * t; pos[i * 3 + 1] = R.arr[a + 1] + (R.arr[b + 1] - R.arr[a + 1]) * t; pos[i * 3 + 2] = R.arr[a + 2] + (R.arr[b + 2] - R.arr[a + 2]) * t;
+    }
+    partStream.geo.attributes.position.needsUpdate = true;
+  }
+  const tp = thrustStream.geo.attributes.position.array;
+  thrustStream.mat.opacity = 0.9 * fanPower; thrustStream.pts.visible = fanPower > 0.02;
+  if (thrustStream.pts.visible) {
+    for (let i = 0; i < tState.length; i++) {
+      const q = tState[i]; q.u += dt * q.sp * (0.5 + 1.6 * fanPower); if (q.u >= 1) q.u -= 1;
+      const spread = 1 + q.u * 0.6;
+      tp[i * 3] = -DECK.half - 0.3 - q.u * 34; tp[i * 3 + 1] = FAN.y + Math.sin(q.a + q.u * 2) * q.rad * spread; tp[i * 3 + 2] = Math.cos(q.a + q.u * 2) * q.rad * spread;
+    }
+    thrustStream.geo.attributes.position.needsUpdate = true;
+  }
+}
+
+// ---------- simulation model ----------
+const DT = 1 / 240;
+const TOP_SPEED = 55, LOAD_FACTOR = 0.85, STALL = 15, SPOOL = 1.5;
+function vmaxOf(rheo, load) { return rheo < STALL ? 0 : TOP_SPEED * Math.pow(rheo / 100, 1.5) * (load ? LOAD_FACTOR : 1); }
+function newSim() {
+  return { lift: false, thrust: false, rheo: 31, tt: 12, load: true, p: 0, k: 0, x: START_CX, v: 0, spool: 0, t: 0,
+    running: false, done: false, tStart: 0, runTime: null, hit: false };
+}
+// one fixed physics step; returns 'start' | 'finish' | 'hit' | null
+function physStep(s, dt) {
+  s.p = clamp(s.p + (s.lift ? 1 : -1) * dt / 1.0, 0, 1);
+  s.k = smooth(s.p);
+  const powered = s.thrust && s.lift && s.k >= 0.95 && s.rheo >= STALL;
+  s.spool = powered ? Math.min(1, s.spool + dt / SPOOL) : 0;
+  const vm = vmaxOf(s.rheo, s.load), vcmd = vm * smooth(s.spool);
+  if (powered) s.v = s.v < vcmd ? Math.min(vcmd, s.v + vm * dt) : vcmd + (s.v - vcmd) * Math.exp(-0.8 * dt);
+  else s.v *= Math.exp(-(s.k > 0.95 ? 0.5 : 6) * dt);
+  const prev = s.x + DOWEL_X;
+  s.x += s.v * dt; s.t += dt;
+  let ev = null;
+  if (s.x >= STOP_CX) { s.x = STOP_CX; if (s.v > 0.5 && !s.hit) { s.hit = true; ev = 'hit'; } s.v = 0; }
+  const cur = s.x + DOWEL_X;
+  if (!s.running && !s.done && prev < TRACK.startX && cur >= TRACK.startX) {
+    s.running = true; s.tStart = s.t - dt + dt * (TRACK.startX - prev) / (cur - prev); ev = 'start';
+  }
+  if (s.running && prev < TRACK.finishX && cur >= TRACK.finishX) {
+    s.running = false; s.done = true; s.runTime = s.t - dt + dt * (TRACK.finishX - prev) / (cur - prev) - s.tStart; ev = 'finish';
+  }
+  return ev;
+}
+// predicted run time for a rheostat setting (craft starts at rest at the start position, lift already up)
+function predictTime(rheo, load) {
+  if (rheo < STALL) return Infinity;
+  const s = newSim(); Object.assign(s, { lift: true, thrust: true, p: 1, k: 1, rheo, load });
+  for (let i = 0; i < 240 * 200; i++) { physStep(s, DT); if (s.done) return s.runTime; }
+  return Infinity;
+}
+function rheoForTime(tt, load) {
+  const tMin = predictTime(100, load);
+  if (tt < tMin) return { ok: false, tMin };
+  let lo = STALL, hi = 100;
+  for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; if (predictTime(m, load) > tt) lo = m; else hi = m; }
+  return { ok: true, rheo: (lo + hi) / 2 };
+}
+function scoreRun(rt, tt, load) {
+  const t = Math.round(rt * 100) / 100;
+  const DS = 40, TS = Math.max(0, 40 * (1 - Math.abs(t - tt) / tt));
+  const MS = load ? Math.min(20, 4 * 4.5 + 0.1 * 20) : 0;
+  return { t, DS, TS, MS, total: Math.min(100, DS + TS + MS) };
+}
+
+// ---------- state + execution UI ----------
+const sim = newSim();
+const $ = (id) => document.getElementById(id);
+let mode = 'explore';
+const runs = [];
+
+const ttSel = $('tt');
+for (let t = 6; t <= 18.001; t += 0.5) { const o = document.createElement('option'); o.value = t; o.textContent = t.toFixed(1) + ' s'; ttSel.appendChild(o); }
+ttSel.value = '12';
+
+function setRocker(i, on) {
+  const { piv, rk } = rockers[i]; piv.rotation.x = on ? -0.18 : 0.18;
+  const m = on ? M.red : M.black2; if (rk.userData.orig) rk.userData.orig = m; else rk.material = m;
+}
+function setLift(on) { sim.lift = on; $('swLift').setAttribute('aria-pressed', on); setRocker(0, on); refreshNotes(); }
+function setThrust(on) { sim.thrust = on; $('swThrust').setAttribute('aria-pressed', on); setRocker(1, on); refreshNotes(); }
+function refreshNotes() {
+  $('liftNote').textContent = sim.lift ? 'on · 3000 RPM' : 'off';
+  $('thrustNote').textContent = !sim.thrust ? (sim.lift ? 'off' : 'needs lift') : (sim.rheo < STALL ? 'stalled (<15%)' : (sim.lift ? 'on' : 'on · no lift!'));
+}
+function setRheo(v) {
+  sim.rheo = clamp(+v, 0, 100); $('rheo').value = sim.rheo; $('rheoVal').textContent = sim.rheo.toFixed(1) + '%';
+  knob.rotation.y = 0.75 * Math.PI - sim.rheo / 100 * 1.5 * Math.PI; refreshNotes();
+}
+function setLoad(on) { sim.load = on; $('load').checked = on; nickelParts.forEach(o => o.visible = on); updateCalib(); }
+let calibRheo = null;
+function updateCalib() {
+  sim.tt = +ttSel.value;
+  const r = rheoForTime(sim.tt, sim.load), el = $('calibText');
+  if (!r.ok) { calibRheo = null; el.innerHTML = `TT ${sim.tt.toFixed(1)} s is faster than the craft can go (${r.tMin.toFixed(2)} s at 100%).`; $('calibApply').disabled = true; return; }
+  calibRheo = Math.round(r.rheo * 10) / 10;
+  const vm = vmaxOf(calibRheo, sim.load), pt = predictTime(calibRheo, sim.load);
+  el.innerHTML = `For <b>TT ${sim.tt.toFixed(1)} s</b> ${sim.load ? 'with full load' : 'unloaded'}, set the rheostat to <b>${calibRheo.toFixed(1)}%</b>.<br>` +
+    `Top speed ${vm.toFixed(1)} cm/s · predicted ${pt.toFixed(2)} s (includes the 1.5 s spool-up from rest at the start position). ` +
+    `Model: v = 55·(r/100)<sup>1.5</sup>${sim.load ? ' × 0.85' : ''}.`;
+  $('calibApply').disabled = false;
+}
+function resetRun() {
+  setThrust(false);
+  Object.assign(sim, { x: START_CX, v: 0, spool: 0, running: false, done: false, runTime: null, hit: false, tStart: 0 });
+  $('load').disabled = false;
+  if (mode === 'exec') flyTo(new THREE.Vector3(START_CX + 40, 70, 100), new THREE.Vector3(START_CX + 28, 0, 0), 0.9);
+}
+function onEvent(ev) {
+  if (ev === 'start') { beams[0].flash = 1; $('load').disabled = true; }
+  if (ev === 'finish') { beams[1].flash = 1; recordRun(); }
+  if (ev === 'hit') cushionSquish = 1;
+}
+function recordRun() {
+  const sc = scoreRun(sim.runTime, sim.tt, sim.load), n = runs.length + 1;
+  runs.push({ n, tt: sim.tt, rheo: sim.rheo, load: sim.load, ...sc });
+  const res = $('result'); res.hidden = false;
+  res.innerHTML = `<h4>Run #${n} — ${sc.t.toFixed(2)} s</h4><p class="spec">Target ${sim.tt.toFixed(1)} s · off by ${Math.abs(sc.t - sim.tt).toFixed(2)} s · rheostat ${sim.rheo.toFixed(1)}% · ${sim.load ? '4.5 rolls + 20 nickels' : 'no payload'}</p>` +
+    `<div class="score"><div><small>Distance</small><b>${sc.DS.toFixed(0)}</b></div><div><small>Time</small><b>${sc.TS.toFixed(2)}</b></div>` +
+    `<div><small>Mass</small><b>${sc.MS.toFixed(1)}</b></div><div class="tot"><small>Run score</small><b>${sc.total.toFixed(2)}</b></div></div>`;
+  $('hist').innerHTML = runs.slice().reverse().map(r => `<tr><td>${r.n}</td><td>${r.tt.toFixed(1)}</td><td>${r.rheo.toFixed(1)}%</td><td>${r.load ? 'Full' : '—'}</td><td>${r.t.toFixed(2)}</td><td>${r.TS.toFixed(2)}</td><td>${r.MS.toFixed(0)}</td><td><b>${r.total.toFixed(2)}</b></td></tr>`).join('');
+}
+$('swLift').onclick = () => setLift(!sim.lift);
+$('swThrust').onclick = () => setThrust(!sim.thrust);
+$('rheo').addEventListener('input', (e) => setRheo(e.target.value));
+ttSel.addEventListener('change', updateCalib);
+$('load').addEventListener('change', (e) => setLoad(e.target.checked));
+$('calibApply').onclick = () => { if (calibRheo != null) setRheo(calibRheo); };
+$('reset').onclick = resetRun;
+let lastStatus = '';
+function updateStatus() {
+  let s;
+  if (sim.done) s = `Finished in ${sim.runTime.toFixed(2)} s — the cushion stopped the craft. Press Reset for another run.`;
+  else if (sim.running) s = 'Timing… the dowel broke the start beam.';
+  else if (!sim.lift) s = sim.thrust ? 'No lift — the skirt drags on the floor, so the craft can’t move. Turn the lift on.' : 'Lift is off — the craft rests on its deflated skirt. Turn the lift on.';
+  else if (sim.k < 0.95) s = 'Inflating the skirt…';
+  else if (!sim.thrust) s = 'Hovering 3.5 cm above the floor. Set the rheostat, then switch the thrust on.';
+  else if (sim.rheo < STALL) s = 'Fan stalled — the rheostat is below 15 %.';
+  else s = 'Accelerating toward the start beam…';
+  if (s !== lastStatus) { $('status').textContent = s; lastStatus = s; }
+}
+
+// ---------- camera flights ----------
+let fly = null;
+function flyTo(pos, target, dur = 1.3) {
+  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, t: 0, dur };
+}
+
+// ---------- explainer ----------
+const STEPS = [
+  { title: '1 · The goal', part: 'rolls', cam: () => [V3(137, 150, 215), V3(137, 0, 0)],
+    body: 'Travel the <b>185 cm</b> between the start and finish laser beams as close as possible to the <b>Target Time</b> (announced at the event), while carrying about <b>1 kg of nickels</b> (4½ rolls + 20 loose). Run Score = Distance (40) + Time (up to 40) + Mass (up to 20). <b>Never use the ramp</b> – it halves the distance score and zeroes the mass score.' },
+  { title: '2 · Why a centrifugal blower for lift', part: 'blower', cam: (x) => [V3(x + BLOWER.x + 16, 20, 44), V3(x + BLOWER.x, 8, 0)],
+    body: 'A bag skirt is a <b>high-resistance</b> load: air must squeeze through feed holes and a thin gap under the ring. Centrifugal blowers make high pressure: this one reaches <b>≈290 Pa = 29.6 mmH₂O</b>. A ≈2 kg craft on a 36 × 36 cm deck needs p = mg/A = 19.6 N ÷ 0.130 m² ≈ 150 Pa ≈ <b>15 mmH₂O</b>, so there is a 2× margin for losses. An axial fan would stall against this back-pressure.' },
+  { title: '3 · Why upright', part: 'blower', cam: (x) => [V3(x + SLOT.x + 10, 9, 32), V3(x + SLOT.x, 3, 0)],
+    body: 'Standing the blower on its edge puts the rectangular <b>61 × 26 mm outlet on the bottom</b>, directly over a 63 × 30 mm slot cut in the deck. Air blows <b>straight down</b> into the bag – no elbow, no duct, no losses or leaks. The slot sits 9 cm behind centre, between the centre disc and the deck edge; foam braces hold the blower upright.' },
+  { title: '4 · Donut skirt + centre disc', part: 'skirt', cut: true, cam: (x) => [V3(x + 4, 8, 44), V3(x, 2.5, 0)],
+    body: 'The plastic sheet is wrapped around the deck edges. Without the <b>10 cm centre disc</b>, the whole sheet balloons into a dome that touches the floor and drags. Pinning the centre turns it into a <b>donut</b>: the ring seals against the floor and the <b>air pocket</b> under the middle lifts the craft. (Cutaway on – blue is the cushion.)' },
+  { title: '5 · Feed holes', part: 'holes', cut: true, xray: true, cam: (x) => [V3(x + 12, 7, 40), V3(x, 1.2, 0)],
+    body: '<b>Eight 7 mm holes</b> on the <b>inner half</b> of the donut’s underside, evenly spaced on a 10 cm radius and rotated 22.5° so none is under the blower slot. They feed air from the ring into the cushion. Tune them: <b>add holes</b> for more cushion flow and lift, <b>tape holes over</b> for a firmer, better-inflated ring.' },
+  { title: '6 · Why an axial fan for thrust', part: 'fan', cam: (x) => [V3(x - 52, 22, 34), V3(x - 16, 6, 0)],
+    body: 'Thrust needs <b>high flow at low pressure</b> – there is almost nothing resisting the air leaving the back of the craft. Axial fans move the most air for their size and power in that regime. The fan is vertical at the rear edge, blowing backward, and its speed is tuned with the <b>rheostat</b> to hit the target time.' },
+  { title: '7 · The rules that shape the design', part: 'dowel', cam: (x) => [V3(x + 52, 28, 48), V3(x + 12, 10, 0)],
+    body: '<ul style="margin:4px 0;padding-left:18px"><li>Timing <b>dowel ≥ 20 cm</b> tall and <b>within 3 cm of the front edge</b> (here 24 cm, 1.5 cm back).</li><li><b>All blades shielded</b> so a 3/8" dowel can’t touch them (grills / mesh guard).</li><li><b>Max 12.0 V</b> by battery label.</li><li><b>Mechanical switches</b> only; <b>no integrated circuits</b>.</li><li>Craft must <b>fit in a 40 cm cube</b>.</li></ul>' },
+  { title: '8 · Payload cradle', part: 'cradle', cam: (x) => [V3(x + 30, 36, 32), V3(x + 7, 4, 0)],
+    body: 'Five snug foam slots hold <b>4 full rolls + 1 half roll</b> by friction – <b>no tape or glue</b>, so they load fast and are easy to inspect – plus a lidded cup of <b>20 loose nickels</b>. Mass Score = 4R + 0.1N = 4(4.5) + 0.1(20) = <b>20</b>. Nickels that <b>fall off cost a penalty</b>, so the slots are tight and the cup is closed.' },
+];
+function V3(x, y, z) { return new THREE.Vector3(x, y, z); }
+let step = 0;
+const dots = $('stepDots'); STEPS.forEach(() => dots.appendChild(document.createElement('i')));
+function goStep(i) {
+  step = clamp(i, 0, STEPS.length - 1);
+  const S = STEPS[step];
+  $('stepCard').innerHTML = `<h4>${S.title}</h4><div>${S.body}</div>`;
+  $('stepNum').textContent = `${step + 1} / ${STEPS.length}`;
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= step));
+  $('prev').disabled = step === 0; $('next').disabled = step === STEPS.length - 1;
+  setOpt('explode', false); setOpt('cut', !!S.cut); setOpt('xray', !!S.xray);
+  select(S.part, false);
+  const [p, t] = S.cam(craft.position.x); flyTo(p, t, 1.4);
+}
+$('prev').onclick = () => goStep(step - 1);
+$('next').onclick = () => goStep(step + 1);
+
+// ---------- modes ----------
+function setMode(m) {
+  const prev = mode; mode = m;
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('p-explore').hidden = m !== 'explore'; $('p-exec').hidden = m !== 'exec'; $('p-explain').hidden = m !== 'explain';
+  $('hud').classList.toggle('on', m === 'exec');
+  if (prev === 'explain') { setOpt('cut', false); setOpt('xray', false); }
+  select(null, m === 'explore'); if (m === 'explore') showInfo(null);
+  if (m === 'exec') {
+    setOpt('explode', false); setOpt('cut', false);
+    const cx = craft.position.x; flyTo(V3(cx + 40, 70, 100), V3(cx + 28, 0, 0), 1.0);
+  }
+  if (m === 'explain') { setThrust(false); if (!sim.lift) setLift(true); goStep(step); }
+}
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+const panel = $('panel');
+$('drawerBtn').onclick = () => panel.classList.toggle('open');
+$('grip').onclick = () => panel.classList.toggle('open');
+
+// ---------- resize ----------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+  labelRenderer.setSize(w, h);
+  camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+// ---------- main loop ----------
+let last = performance.now(), acc = 0, lastK = -1, blowerW = 0, fanW = 0, cushionSquish = 0, lastCX = craft.position.x;
+const hudT = $('hTime'), hudV = $('hSpeed'), hudG = $('hGap');
+let hudTick = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  acc += dt; let n = 0;
+  while (acc >= DT && n < 60) { const ev = physStep(sim, DT); if (ev) onEvent(ev); acc -= DT; n++; }
+  if (n >= 60) acc = 0;
+
+  // craft pose
+  const hover = sim.k > 0.95 ? Math.sin(now * 0.004) * 0.04 * sim.k : 0;
+  craft.position.set(sim.x, H_OFF + (H_ON - H_OFF) * sim.k + hover, 0);
+  craft.rotation.z = sim.k > 0.95 ? Math.sin(now * 0.0023) * 0.003 : 0;
+  if (Math.abs(sim.k - lastK) > 1e-4) { updateSkirt(sim.k); lastK = sim.k; }
+  contact.position.x = craft.position.x;
+  contact.scale.setScalar(1 + 0.12 * sim.k); contact.material.opacity = 0.42 - 0.14 * sim.k;
+
+  // exploded view
+  explodeT = clamp(explodeT + (opts.explode ? 1 : -1) * dt / 0.8, 0, 1);
+  const e = easeIO(explodeT);
+  for (const p of Object.values(parts)) p.group.position.y = p.base.y + p.explode * e;
+
+  // rotors
+  blowerW += ((sim.lift ? 1 : 0) - blowerW) * Math.min(1, dt * 2.5);
+  impeller.rotation.z -= blowerW * TAU * 7 * dt;
+  const fanOn = sim.thrust && sim.rheo >= STALL;
+  const fanTarget = fanOn ? 0.25 + 0.75 * sim.rheo / 100 : 0;
+  fanW += (fanTarget - fanW) * Math.min(1, dt * 2);
+  if (sim.thrust && sim.rheo < STALL) rotor.rotation.x += Math.sin(now * 0.03) * 0.002; // stalled twitch
+  rotor.rotation.x += fanW * TAU * 9 * dt;
+  updateStreams(dt, sim.k * blowerW, fanW);
+
+  // beams + cushion
+  for (const b of beams) {
+    b.flash = Math.max(0, b.flash - dt * 1.6);
+    b.mat.color.setRGB(1, 0.13 + 0.87 * b.flash, 0.13 + 0.87 * b.flash);
+    b.glowMat.opacity = 0.18 + 0.6 * b.flash; b.glow.scale.set(1 + 2 * b.flash, 1, 1 + 2 * b.flash);
+  }
+  cushionSquish = Math.max(0, cushionSquish - dt * 2.5);
+  cushionMesh.scale.x = 1 - 0.18 * Math.sin(cushionSquish * Math.PI);
+
+  // selection pulse
+  const pulse = 0.3 + 0.2 * Math.sin(now * 0.006);
+  for (const m of hlMats) if (m.emissive) m.emissiveIntensity = pulse;
+
+  // camera
+  const dx = craft.position.x - lastCX; lastCX = craft.position.x;
+  if (fly) {
+    fly.t += dt / fly.dur; const k = easeIO(Math.min(1, fly.t));
+    camera.position.lerpVectors(fly.p0, fly.p1, k); controls.target.lerpVectors(fly.t0, fly.t1, k);
+    if (fly.t >= 1) fly = null;
+  } else if (mode === 'exec' && $('follow').checked && dx !== 0) {
+    camera.position.x += dx; controls.target.x += dx;
+  }
+  key.position.set(craft.position.x + 60, 160, 90); key.target.position.set(craft.position.x, 0, 0);
+
+  // HUD
+  if (mode === 'exec' && (hudTick++ & 1) === 0) {
+    const t = sim.done ? sim.runTime : sim.running ? sim.t - sim.tStart : 0;
+    hudT.textContent = t.toFixed(2) + ' s';
+    hudV.textContent = sim.v.toFixed(1);
+    hudG.textContent = (craft.position.y - 0.0).toFixed(1);
+    updateStatus(); refreshNotes();
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+// ---------- init ----------
+applyTheme();
+setRheo(31); setLoad(true); updateCalib(); refreshNotes();
+if (innerWidth < 720) { setOpt('labels', false); camera.position.set(START_CX + 70, 85, 105); }
+$('loading').remove();
+requestAnimationFrame(frame);
+// debug/test hook
+window.hover = { sim, setMode, setLift, setThrust, setRheo, setOpt, goStep, select, resetRun, predictTime, rheoForTime, runs, parts, camera, controls, renderer };
+
+</script>
+</body>
+</html>

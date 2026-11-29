@@ -4,9 +4,9 @@
      Open compose.html?c=<id> to view one; render all with headless Chrome, e.g.:
        chrome --headless=new --hide-scrollbars --window-size=1200,520 --virtual-time-budget=6000
               --screenshot=cards/dawn.jpg "file:///.../showcase/cards/compose.html?c=dawn"
-     ids: meanwhile road dawn dots folded hello vedic -->
+     ids: meanwhile road dawn dots folded hello vedic hover -->
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Showcase card art</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Overpass:wght@900&family=IM+Fell+English:ital@1&family=Fraunces:ital,opsz,wght@1,9..144,300&family=Marcellus&family=Nunito:wght@900&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Overpass:wght@900&family=IM+Fell+English:ital@1&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,300&family=Marcellus&family=Nunito:wght@900&display=block">
 <style>
 html,body{margin:0;width:1200px;height:520px;overflow:hidden}
 .card{position:relative;width:1200px;height:520px;overflow:hidden;display:none}
@@ -20,6 +20,32 @@ html,body{margin:0;width:1200px;height:520px;overflow:hidden}
 .paint div span{display:block;transform:scaleY(2.6);transform-origin:50% 100%}
 </style></head>
 <body>
+<!-- HOVERCRAFT: the word floats above a notebook rule, its shadow on the line -->
+<div class="card" id="hover">
+<svg width="1200" height="520" viewBox="0 0 1200 520">
+  <defs>
+    <filter id="hcBlur" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="7 3"/></filter>
+    <linearGradient id="hcAir" x1="0" x2="1"><stop offset="0" stop-color="#7fa6cf" stop-opacity="0"/><stop offset=".2" stop-color="#7fa6cf" stop-opacity=".55"/><stop offset=".8" stop-color="#7fa6cf" stop-opacity=".55"/><stop offset="1" stop-color="#7fa6cf" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="#f3efe6"/>
+  <g stroke="#d3dde8" stroke-width="1.5" id="hcRules"></g>
+  <line x1="92" y1="0" x2="92" y2="520" stroke="#d98a7c" stroke-width="2"/>
+  <!-- shadow on the rule -->
+  <text transform="translate(0,382) scale(1,.07)" x="132" y="0" font-family="Fraunces" font-weight="600" font-size="222" letter-spacing="-3" fill="#3a2e1a" opacity=".34" filter="url(#hcBlur)">Hovercraft</text>
+  <!-- air cushion -->
+  <path d="M150 372 Q 600 360 1050 372" fill="none" stroke="url(#hcAir)" stroke-width="2.5" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <path d="M210 362 Q 600 350 990 362" fill="none" stroke="url(#hcAir)" stroke-width="2" stroke-dasharray="8 12" stroke-linecap="round" opacity=".7"/>
+  <!-- the word, lifted -->
+  <text x="132" y="328" font-family="Fraunces" font-weight="600" font-size="222" letter-spacing="-3" fill="#1d2433">Hovercraft</text>
+  <!-- red pencil gap mark -->
+  <g stroke="#c8402e" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M1092 332 V 380"/><path d="M1082 332 H 1102"/><path d="M1082 380 H 1102"/>
+  </g>
+  <text x="1112" y="366" font-family="Fraunces" font-style="italic" font-weight="300" font-size="30" fill="#c8402e">1 cm</text>
+</svg>
+</div>
+<script>{const g=document.getElementById('hcRules');for(let y=62;y<520;y+=40){const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',0);l.setAttribute('x2',1200);l.setAttribute('y1',y);l.setAttribute('y2',y);g.appendChild(l)}}</script>
+
 <!-- DAWN LINE -->
 <div class="card" id="dawn">
 <svg width="1200" height="520" viewBox="0 0 1200 520">
