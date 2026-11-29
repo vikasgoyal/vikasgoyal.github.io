@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(response => response.text())
             .then(data => {
                 headerTarget.innerHTML = data;
+                highlightCurrentNav(headerTarget);
             })
             .catch(error => console.error('Error loading the header:', error));
     }
@@ -21,3 +22,22 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 });
+
+// Highlight the nav link for the section being viewed (longest matching path wins; Home only on the homepage).
+function highlightCurrentNav(root) {
+    const path = location.pathname.replace(/index\.html$/, '');
+    let best = null;
+    let bestLen = 0;
+    root.querySelectorAll('.site-shell-nav a[href^="/"]').forEach(function(link) {
+        const href = link.getAttribute('href');
+        const match = href === '/' ? path === '/' : path.startsWith(href);
+        if (match && href.length > bestLen) {
+            best = link;
+            bestLen = href.length;
+        }
+    });
+    if (best) {
+        best.classList.add('nav-highlight');
+        best.setAttribute('aria-current', 'page');
+    }
+}
