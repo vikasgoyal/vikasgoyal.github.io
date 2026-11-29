@@ -143,7 +143,7 @@ https://vikasgoyal.github.io/showcase/history/
 https://vikasgoyal.github.io/showcase/dot-art/
 https://vikasgoyal.github.io/showcase/hovercraft.html
 https://vikasgoyal.github.io/showcase/hello.html
-https://vikasgoyal.github.io/showcase/vedic/vedic-lifestlyle.html
+https://vikasgoyal.github.io/showcase/vedic/vedic-lifestyle.html
 https://vikasgoyal.github.io/showcase/dot-art/seasons-01-fireside-evening.html
 https://vikasgoyal.github.io/showcase/dot-art/seasons-02-snowy-cabin.html
 https://vikasgoyal.github.io/showcase/dot-art/seasons-03-cherry-blossom.html

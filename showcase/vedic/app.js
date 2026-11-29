@@ -389,11 +389,21 @@ function render() {
 }
 
 function renderGregorian(now, city) {
-  elements.gregorianTime.textContent = formatInZone(now, city.timeZone, {
+  const timeParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: city.timeZone,
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-  });
+  }).formatToParts(now);
+  const clockDigits = timeParts
+    .filter((part) => part.type !== "dayPeriod")
+    .map((part) => part.value)
+    .join("")
+    .trim();
+  const dayPeriod = timeParts.find((part) => part.type === "dayPeriod")?.value || "";
+  elements.gregorianTime.innerHTML = dayPeriod
+    ? `${clockDigits}<span class="clock-meridiem">${dayPeriod}</span>`
+    : clockDigits;
 
   elements.gregorianDate.textContent = formatInZone(now, city.timeZone, {
     weekday: "long",
@@ -443,7 +453,8 @@ function renderVedic(now, city, solarContext) {
   const vedicGhatis = (getNormalizedVedicElapsed(elapsedInCycle) / ghatiMs).toFixed(1);
 
   elements.vedicTime.textContent = `${pad2(vedic.ghati)} : ${pad2(vedic.pala)} : ${pad2(vedic.vipala)}`;
-  elements.vedicCaption.textContent = `Anchor sunrise: ${formatInZone(activeSunrise, city.timeZone, {
+  const anchorDay = activeSunrise === sunriseToday ? "today's" : "yesterday's";
+  elements.vedicCaption.textContent = `Counting from ${anchorDay} sunrise, ${formatInZone(activeSunrise, city.timeZone, {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -461,7 +472,7 @@ function renderVedic(now, city, solarContext) {
   elements.elapsedSunrise.textContent = formatElapsed(elapsedInCycle);
   elements.vedicRing.style.setProperty("--progress", `${vedicRatio * 360}deg`);
   elements.vedicProgressValue.textContent = vedicGhatis;
-  elements.vedicProgressCaption.textContent = `${vedicGhatis} of 60 ghatis since the anchor sunrise`;
+  elements.vedicProgressCaption.textContent = `${vedicGhatis} of 60 ghatis since ${anchorDay} sunrise`;
 }
 
 function renderLifestyle(now, city, solarContext) {
@@ -618,26 +629,25 @@ function renderSeasonalLiving(season, latitude) {
 }
 
 function renderFoodAndSleep(season, solarContext, city) {
-  const solarNoon = new Date(
-    solarContext.sunriseToday.getTime() +
-      ((solarContext.sunsetToday.getTime() - solarContext.sunriseToday.getTime()) / 2)
-  );
-  const lunchStart = new Date(solarNoon.getTime() - (60 * minuteMs));
-  const lunchEnd = new Date(solarNoon.getTime() + (60 * minuteMs));
-  const dinnerStart = new Date(solarContext.sunsetToday.getTime() - (30 * minuteMs));
-  const dinnerEnd = new Date(solarContext.sunsetToday.getTime() + (90 * minuteMs));
-  const wakeStart = new Date(solarContext.sunriseToday.getTime() - (96 * minuteMs));
-  const wakeEnd = new Date(solarContext.sunriseToday.getTime() - (24 * minuteMs));
-  const sleepStart = new Date(solarContext.sunsetToday.getTime() + (90 * minuteMs));
-  const localSleepCap = getLocalMarker(solarContext.today, city.timeZone, 22, 30, 0);
-  const sleepEnd = localSleepCap.getTime() > sleepStart.getTime()
-    ? localSleepCap
-    : new Date(sleepStart.getTime() + (60 * minuteMs));
+  const {
+    lunchStart,
+    lunchEnd,
+    dinnerStart,
+    dinnerEnd,
+    wakeStart,
+    wakeEnd,
+    bedtimeStart: sleepStart,
+    bedtimeEnd: sleepEnd,
+    wakeShifted,
+  } = getDayWindows(solarContext, city.timeZone);
+  const wakeNote = wakeShifted
+    ? " Brahma muhurta starts before 4:30 AM here today, so this window is shifted to a more practical hour."
+    : " This matches today's Brahma muhurta.";
 
   elements.mealTiming.textContent = `Main meal: ${formatRange(lunchStart, lunchEnd, city.timeZone)}. Traditional guidance often places the heaviest meal near the strongest daytime digestive window. ${season.mealStyle}`;
   elements.dinnerTiming.textContent = `Dinner: ${formatRange(dinnerStart, dinnerEnd, city.timeZone)}. Keep the evening meal lighter, simpler, and easier to digest than the midday meal.`;
-  elements.wakeTiming.textContent = `Wake window: ${formatRange(wakeStart, wakeEnd, city.timeZone)}. This period is commonly reserved for cleansing, prayer, study, quiet planning, or gentle movement before the day accelerates.`;
-  elements.restTiming.textContent = `Sleep window: ${formatRange(sleepStart, sleepEnd, city.timeZone)}. Wind down stimulation, finish heavy work earlier, and let the night move toward restoration rather than extension.`;
+  elements.wakeTiming.textContent = `Wake window: ${formatRange(wakeStart, wakeEnd, city.timeZone)}. This period is commonly reserved for cleansing, prayer, study, quiet planning, or gentle movement before the day accelerates.${wakeNote}`;
+  elements.restTiming.textContent = `Bedtime window: ${formatRange(sleepStart, sleepEnd, city.timeZone)}. Wind down stimulation, finish heavy work earlier, and let the night move toward restoration rather than extension.`;
   elements.guidanceFootnote.textContent = "This is a practical traditional reference, not medical advice. The season mapping follows an approximate Indian ritucharya calendar and the daily rhythm is simplified from broader Vedic and Ayurvedic practice.";
 }
 
@@ -677,19 +687,77 @@ function renderMonthFoodTable(currentMonth, season, latitude) {
     .join("");
 }
 
+// Single source of truth for every sunrise/sunset-derived window, so the rhythm line,
+// food-and-sleep notes and muhurta cards always agree. Evening times are clamped to
+// sensible local clock bounds so early winter sunsets and late summer sunsets still
+// produce a livable dinner and bedtime.
+function getDayWindows(solarContext, timeZone) {
+  const sunrise = solarContext.sunriseToday;
+  const sunset = solarContext.sunsetToday;
+  const today = solarContext.today;
+  const marker = (hour, minute) => getLocalMarker(today, timeZone, hour, minute, 0);
+  const at = (base, minutes) => new Date(base.getTime() + (minutes * minuteMs));
+  const solarNoon = new Date(sunrise.getTime() + ((sunset.getTime() - sunrise.getTime()) / 2));
+
+  const brahmaStart = at(sunrise, -96);
+  const brahmaEnd = at(sunrise, -48);
+  const pratahEnd = at(sunrise, 48);
+  const sayamStart = at(sunset, -48);
+  const sayamEnd = at(sunset, 48);
+
+  // Wake: Brahma muhurta, but never earlier than 4:30 AM local (high-latitude summers).
+  const wakeStart = clampDate(brahmaStart, marker(4, 30), null);
+  const wakeEnd = brahmaEnd.getTime() > wakeStart.getTime() + (48 * minuteMs) ? brahmaEnd : at(wakeStart, 48);
+
+  // Dinner: around sunset, kept between 5:30 PM and 7:30 PM local; 90 minutes long.
+  const dinnerStart = clampDate(at(sunset, -30), marker(17, 30), marker(19, 30));
+  const dinnerEnd = at(dinnerStart, 90);
+
+  // Bedtime: about two hours after dinner ends, kept between 9:00 PM and 10:00 PM local; 60 minutes long.
+  const bedtimeStart = clampDate(at(dinnerEnd, 120), marker(21, 0), marker(22, 0));
+  const bedtimeEnd = at(bedtimeStart, 60);
+
+  return {
+    sunrise,
+    sunset,
+    solarNoon,
+    brahmaStart,
+    brahmaEnd,
+    pratahStart: brahmaEnd,
+    pratahEnd,
+    madhyahnaStart: at(solarNoon, -24),
+    madhyahnaEnd: at(solarNoon, 24),
+    lunchStart: at(solarNoon, -60),
+    lunchEnd: at(solarNoon, 60),
+    sayamStart,
+    sayamEnd,
+    wakeStart,
+    wakeEnd,
+    dinnerStart,
+    dinnerEnd,
+    bedtimeStart,
+    bedtimeEnd,
+    wakeShifted: wakeStart.getTime() !== brahmaStart.getTime(),
+  };
+}
+
+function clampDate(date, min, max) {
+  if (min && date.getTime() < min.getTime()) return min;
+  if (max && date.getTime() > max.getTime()) return max;
+  return date;
+}
+
 function getMuhurtaWindows(now, solarContext, timeZone) {
-  const solarNoon = new Date(
-    solarContext.sunriseToday.getTime() +
-      ((solarContext.sunsetToday.getTime() - solarContext.sunriseToday.getTime()) / 2)
-  );
-  const brahmaStart = new Date(solarContext.sunriseToday.getTime() - (96 * minuteMs));
-  const brahmaEnd = new Date(solarContext.sunriseToday.getTime() - (48 * minuteMs));
-  const pratahStart = new Date(solarContext.sunriseToday.getTime() - (24 * minuteMs));
-  const pratahEnd = new Date(solarContext.sunriseToday.getTime() + (24 * minuteMs));
-  const madhyahnaStart = new Date(solarNoon.getTime() - (24 * minuteMs));
-  const madhyahnaEnd = new Date(solarNoon.getTime() + (24 * minuteMs));
-  const sayamStart = new Date(solarContext.sunsetToday.getTime() - (24 * minuteMs));
-  const sayamEnd = new Date(solarContext.sunsetToday.getTime() + (24 * minuteMs));
+  const {
+    brahmaStart,
+    brahmaEnd,
+    pratahStart,
+    pratahEnd,
+    madhyahnaStart,
+    madhyahnaEnd,
+    sayamStart,
+    sayamEnd,
+  } = getDayWindows(solarContext, timeZone);
 
   return [
     {
@@ -777,20 +845,19 @@ function getPhaseContext(now, city, solarContext) {
 }
 
 function buildDayPhaseSchedule(solarContext, timeZone) {
-  const sunrise = solarContext.sunriseToday;
-  const sunset = solarContext.sunsetToday;
+  const windows = getDayWindows(solarContext, timeZone);
+  const { sunrise, sunset, brahmaStart, brahmaEnd } = windows;
   const daylight = sunset.getTime() - sunrise.getTime();
-  const brahmaStart = new Date(sunrise.getTime() - (96 * minuteMs));
-  const brahmaEnd = new Date(sunrise.getTime() - (48 * minuteMs));
-  const dawnEnd = new Date(sunrise.getTime() + (48 * minuteMs));
+  const dawnEnd = windows.pratahEnd;
   const morningEnd = new Date(sunrise.getTime() + (daylight * 0.35));
   const middayEnd = new Date(sunrise.getTime() + (daylight * 0.65));
-  const afternoonEnd = new Date(sunset.getTime() - (48 * minuteMs));
-  const sunsetEnd = new Date(sunset.getTime() + (48 * minuteMs));
-  const eveningCap = getLocalMarker(solarContext.today, timeZone, 21, 30, 0);
-  const eveningEnd = eveningCap.getTime() > sunsetEnd.getTime()
-    ? eveningCap
-    : new Date(sunsetEnd.getTime() + (90 * minuteMs));
+  const afternoonEnd = windows.sayamStart;
+  const sunsetEnd = windows.sayamEnd;
+  // Evening settling runs until bedtime begins, so night rest and the bedtime window line up.
+  // In high-latitude summers sunset can run past the start of bedtime; then evening runs to bedtime's end.
+  const eveningEnd = windows.bedtimeStart.getTime() > sunsetEnd.getTime()
+    ? windows.bedtimeStart
+    : new Date(Math.max(windows.bedtimeEnd.getTime(), sunsetEnd.getTime() + (30 * minuteMs)));
 
   const schedule = [
     {

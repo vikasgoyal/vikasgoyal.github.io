@@ -55,7 +55,7 @@ Interactive experiments with time, light and place: https://vikasgoyal.github.io
 - [Seasons Dot Art](https://vikasgoyal.github.io/showcase/dot-art/): ten seasonal color-by-dot pictures
 - [The Folded Year](https://vikasgoyal.github.io/showcase/folded-year.html): fold the calendar in half and compare the seasons
 - [Yes Hello](https://vikasgoyal.github.io/showcase/hello.html): travel the world through its greetings
-- [Vedic Living](https://vikasgoyal.github.io/showcase/vedic/vedic-lifestlyle.html): your day on a sunrise-anchored Vedic clock
+- [Vedic Living](https://vikasgoyal.github.io/showcase/vedic/vedic-lifestyle.html): your day on a sunrise-anchored Vedic clock
 - [Hovercraft](https://vikasgoyal.github.io/showcase/hovercraft.html): a Science Olympiad 2027 Division B hovercraft in 3D; explore its parts, race it against a target time, and take a guided tour of how it works
 
 ## Optional

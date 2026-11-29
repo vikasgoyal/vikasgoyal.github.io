@@ -309,6 +309,17 @@ select {
   color: var(--ink);
 }
 
+.clock-value {
+  white-space: nowrap;
+}
+
+.clock-meridiem {
+  margin-left: 0.22em;
+  font-size: 0.36em;
+  letter-spacing: 0.08em;
+  vertical-align: 0.2em;
+}
+
 .gregorian-card .clock-value {
   color: var(--sun);
 }
