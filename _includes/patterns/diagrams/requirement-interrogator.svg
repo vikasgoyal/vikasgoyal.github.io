@@ -1,0 +1,20 @@
+<svg viewBox="0 0 760 270" role="img" aria-label="An interrogator agent reads a short or partial requirement together with context about the existing system, data and past decisions. It returns ranked questions, each with why it matters and the default the team will use if nobody answers. The team answers what it can, sends the rest to the business in one batch, and the answers plus defaults go into the spec before coding starts.">
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-a"/></marker>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-h"/></marker>
+ </defs>
+ <rect class="nd" x="10" y="30" width="140" height="60" rx="8"/><text class="t" x="80" y="56" text-anchor="middle">Requirement</text><text class="ts" x="80" y="74" text-anchor="middle">short or partial</text>
+ <rect class="nd" x="10" y="170" width="140" height="60" rx="8"/><text class="t" x="80" y="196" text-anchor="middle">Context</text><text class="ts" x="80" y="214" text-anchor="middle">system · data · decisions</text>
+ <rect class="nd-a" x="190" y="100" width="150" height="60" rx="8"/><text class="t" x="265" y="126" text-anchor="middle">Interrogator agent</text><text class="ts" x="265" y="144" text-anchor="middle">checks for gaps</text>
+ <rect class="nd" x="380" y="92" width="150" height="76" rx="8"/><text class="t" x="455" y="120" text-anchor="middle">Ranked questions</text><text class="ts" x="455" y="138" text-anchor="middle">why it matters</text><text class="ts" x="455" y="154" text-anchor="middle">default if unanswered</text>
+ <rect class="nd-g" x="570" y="20" width="180" height="56" rx="8"/><text class="t" x="660" y="44" text-anchor="middle">Team filters</text><text class="ts" x="660" y="62" text-anchor="middle">answers what it can</text>
+ <rect class="nd-a" x="570" y="104" width="180" height="56" rx="8"/><text class="t" x="660" y="128" text-anchor="middle">Business</text><text class="ts" x="660" y="146" text-anchor="middle">rest in one batch</text>
+ <rect class="nd-a" x="570" y="188" width="180" height="64" rx="8"/><text class="t" x="660" y="210" text-anchor="middle">Spec</text><text class="ts" x="660" y="228" text-anchor="middle">answers + defaults</text><text class="ts" x="660" y="244" text-anchor="middle">ready to build</text>
+ <path class="ln" d="M150 60 L170 60 L170 120 L188 120" marker-end="url(#a)"/>
+ <path class="ln" d="M150 200 L170 200 L170 140 L188 140" marker-end="url(#a)"/>
+ <path class="ln" d="M340 130 L378 130" marker-end="url(#a)"/>
+ <path class="ln" d="M530 115 L550 115 L550 48 L568 48" marker-end="url(#a)"/>
+ <path class="ln" d="M660 76 L660 102" marker-end="url(#a)"/>
+ <path class="ln-a" d="M660 160 L660 186" marker-end="url(#aa)"/>
+</svg>

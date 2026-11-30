@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBXY60BLWE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZBXY60BLWE');</script>
+<title>Agent Controls Primer: Policy Gates for AI Agents in Microsoft Foundry | Vikas Goyal</title>
+<meta name="description" content="A visual primer on Microsoft Foundry agent controls: how an agent host pauses at intervention points, asks a policy service, and enforces allow, deny or transform verdicts written as a manifest plus Rego, with a live refund-guard simulator.">
+<meta name="author" content="Vikas Goyal">
+<link rel="canonical" href="https://vikasgoyal.github.io/agentic/security/agent-controls-service.html">
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#f6f4ee">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vikas Goyal">
+<meta property="og:title" content="Agent Controls: let policy decide which actions an AI agent may take">
+<meta property="og:description" content="How Foundry agent controls gate agent actions with allow, deny and transform verdicts, explained with diagrams and a live simulator.">
+<meta property="og:url" content="https://vikasgoyal.github.io/agentic/security/agent-controls-service.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agent Controls: policy gates for AI agents">
+<meta name="twitter:description" content="How Foundry agent controls gate agent actions with allow, deny and transform verdicts, explained with diagrams and a live simulator.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Agent Controls: policy gates for AI agents in Microsoft Foundry",
+ "description": "A visual primer on Microsoft Foundry agent controls: intervention points, manifests plus Rego policies, allow, deny and transform verdicts, annotators, and the enforcement boundary.",
+ "url": "https://vikasgoyal.github.io/agentic/security/agent-controls-service.html",
+ "datePublished": "2026-11-29",
+ "dateModified": "2026-11-29",
+ "inLanguage": "en",
+ "proficiencyLevel": "Intermediate",
+ "author": { "@type": "Person", "name": "Vikas Goyal", "url": "https://vikasgoyal.github.io/" },
+ "publisher": { "@type": "Person", "name": "Vikas Goyal", "url": "https://vikasgoyal.github.io/" },
+ "isPartOf": { "@type": "CollectionPage", "name": "Agentic AI", "url": "https://vikasgoyal.github.io/agentic/" },
+ "about": ["AI agent governance", "Policy as code", "Open Policy Agent Rego", "Microsoft Foundry"],
+ "keywords": "agent controls, AI agent guardrails, policy as code, Rego, OPA, Microsoft Foundry, agent hooks, ACS",
+ "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vikasgoyal.github.io/" },
+  { "@type": "ListItem", "position": 2, "name": "Agentic AI", "item": "https://vikasgoyal.github.io/agentic/" },
+  { "@type": "ListItem", "position": 3, "name": "Agent Controls primer", "item": "https://vikasgoyal.github.io/agentic/security/agent-controls-service.html" }
+ ]}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Site theme (Agentic AI): warm paper, ink, deep green, gold, navy. Baskerville for headings, Manrope for reading.
+   Verdict colours carry meaning everywhere: green = allow, brick = deny, gold = transform, navy = the control service. */
+:root{
+  --bg:#f6f4ee; --surface:#fffdf8; --ink:#121212; --muted:#505050; --line:#dfdbd0;
+  --accent:#173c73; --accent-soft:#e6ebf3;
+  --allow:#0f5d44; --allow-soft:#e1eee7;
+  --deny:#9b2c23; --deny-soft:#f5e4df;
+  --xform:#8a6420; --xform-soft:#f4ead6; --gold:#b8892f;
+  --code-bg:#eeebe2;
+  --f-display:"Libre Baskerville",Georgia,serif;
+  --f-body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.68 var(--f-body);-webkit-font-smoothing:antialiased;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+::selection{background:var(--allow);color:#fff}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--allow)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--allow);outline-offset:3px;border-radius:2px}
+
+/* top bar and breadcrumb */
+.topbar{border-bottom:1px solid var(--line);background:var(--bg)}
+.topbar .in{max-width:1040px;margin:0 auto;padding:14px 24px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.topbar .home{font:700 18px/1 var(--f-display);color:var(--ink);text-decoration:none}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--ink)}
+.crumbs span[aria-hidden]{margin:0 6px;color:#b9b3a4}
+.topbar .rel{margin-left:auto;display:flex;gap:18px;font-size:14px}
+.topbar .rel a{color:var(--muted);text-decoration:none}.topbar .rel a:hover{color:var(--ink);text-decoration:underline}
+
+.wrap{max-width:1040px;margin:0 auto;padding:48px 24px 72px}
+.col{max-width:68ch}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.2;color:var(--ink);text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,5.2vw,3.6rem);letter-spacing:-.015em;line-height:1.08}
+h2{font-size:clamp(1.45rem,2.8vw,1.85rem);margin-bottom:.7rem}
+h3{font-size:1.08rem;margin-bottom:.35rem}
+p{margin:.65rem 0}
+code,.mono{font-family:var(--f-mono);font-size:.84em}
+code{background:var(--code-bg);padding:.1em .38em;border-radius:5px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.6;margin:.9rem 0}
+pre code{background:none;padding:0}
+
+/* hero */
+.hero{display:grid;gap:36px;grid-template-columns:1fr;align-items:center}
+@media(min-width:880px){.hero{grid-template-columns:1.05fr 1fr}}
+.hero .src{font-size:15px;color:var(--muted);margin:0 0 14px}
+.thesis{font-family:var(--f-display);font-size:1.32rem;line-height:1.5;margin-top:18px;color:var(--ink)}
+.thesis em{font-style:italic;color:var(--allow)}
+.lead{font-size:1.08rem;color:var(--muted)}
+.hero .plate{margin:0}
+.hero .plate svg{min-width:0}
+.facts{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+
+/* chapters: a numbered primer; on wide screens the number hangs in the margin */
+section{position:relative;padding-top:52px;margin-top:52px;border-top:1px solid var(--line)}
+.kicker{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;font-size:15px;font-weight:600;color:var(--muted)}
+.kicker .n{font:700 1.5rem/1 var(--f-display);color:var(--gold);min-width:1.4em}
+@media(min-width:1200px){
+  .kicker .n{position:absolute;left:-80px;top:46px;font-size:2.6rem;text-align:right;min-width:56px}
+}
+
+.plate{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;overflow-x:auto}
+.plate svg{display:block;width:100%;height:auto;min-width:620px}
+.plate.narrow svg{min-width:0}
+.cap{font-size:14px;color:var(--muted);margin-top:10px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:14px 0}
+.grid>*{min-width:0}
+.cell{border-top:3px solid var(--line);padding-top:12px}
+.cell.a{border-color:var(--allow)}.cell.d{border-color:var(--deny)}.cell.x{border-color:var(--gold)}.cell.c{border-color:var(--accent)}
+.cell p{font-size:.95rem;margin:.3rem 0}
+.tbl{overflow-x:auto;margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 14px}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-display);font-weight:700;font-size:.9rem}
+td:first-child{font-weight:600}
+.callout{background:var(--accent-soft);padding:14px 18px;border-radius:14px;margin:14px 0}
+.callout.warn{background:var(--deny-soft)}
+ul{padding-left:1.2rem;margin:.4rem 0}li{margin:.3rem 0}
+.sources{font-size:14.5px;color:var(--muted);margin-top:24px}
+.sources ul{columns:2 240px;column-gap:28px}
+
+/* SVG theming */
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .t-mono{font-family:var(--f-mono)}
+svg .t-muted{fill:var(--muted)}
+svg .t-accent{fill:var(--accent)}
+svg .t-allow{fill:var(--allow)}svg .t-deny{fill:var(--deny)}svg .t-x{fill:var(--xform)}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .box-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .box-allow{fill:var(--allow-soft);stroke:var(--allow);stroke-width:1.5}
+svg .box-deny{fill:var(--deny-soft);stroke:var(--deny);stroke-width:1.5}
+svg .box-x{fill:var(--xform-soft);stroke:var(--gold);stroke-width:1.5}
+svg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .ln-accent{stroke:var(--accent);stroke-width:2;fill:none}
+svg .ln-allow{stroke:var(--allow);stroke-width:2;fill:none}
+svg .ln-deny{stroke:var(--deny);stroke-width:2;fill:none}
+svg .dash{stroke-dasharray:5 5}
+svg .fill-accent{fill:var(--accent)}svg .fill-allow{fill:var(--allow)}svg .fill-deny{fill:var(--deny)}svg .fill-x{fill:var(--gold)}svg .fill-muted{fill:var(--muted)}
+svg .fill-bg{fill:var(--bg)}
+
+/* simulator */
+.sim{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:820px){.sim{grid-template-columns:1fr 1fr}}
+.sim>*{min-width:0}
+.ctrl label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.ctrl input[type=range]{width:100%;accent-color:var(--allow)}
+.amt{font:700 2.3rem/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{font:inherit;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button:hover{border-color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--allow);border-color:var(--allow);color:#fff}
+.verdict{border-radius:14px;padding:16px 18px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.verdict.allow{background:var(--allow-soft);border-color:var(--allow)}
+.verdict.deny{background:var(--deny-soft);border-color:var(--deny)}
+.verdict .big{font:700 1.4rem/1.25 var(--f-display)}
+.verdict.allow .big{color:var(--allow)}.verdict.deny .big{color:var(--deny)}
+.verdict .label{font-size:14px;font-weight:600;color:var(--muted)}
+.trace{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-top:8px}
+.trace div{padding:2px 0}
+.trace .ok{color:var(--allow)}.trace .no{color:var(--deny)}
+.foot{font-size:.88rem;color:var(--muted)}
+
+/* related reading and footer */
+.related{margin-top:56px;padding:26px 28px;background:var(--surface);border:1px solid var(--line);border-radius:24px}
+.related h2{font-size:1.3rem}
+.related ul{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px}
+.related li{margin:0}
+.related a{font-weight:700}
+.related span{display:block;font-size:14px;color:var(--muted)}
+.site-foot{border-top:1px solid var(--line)}
+.site-foot .in{max-width:1040px;margin:0 auto;padding:22px 24px 36px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px;color:var(--muted)}
+.site-foot nav{display:flex;gap:20px}
+.site-foot a{color:var(--muted)}.site-foot a:hover{color:var(--ink)}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:32px 18px 56px}
+  .topbar .in{padding:12px 18px}
+  .topbar .rel{margin-left:0;width:100%}
+  section{padding-top:40px;margin-top:40px}
+  .plate{padding:14px;border-radius:14px}
+  .related{padding:20px}
+}
+@media (prefers-reduced-motion:no-preference){.verdict{transition:background .2s,border-color .2s}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="in">
+    <a class="home" href="/">Vikas Goyal</a>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/agentic/">Agentic AI</a><span aria-hidden="true">/</span>Agent Controls primer</nav>
+    <nav class="rel" aria-label="Related"><a href="/agentic/rego-primer.html">Rego primer</a><a href="/agentic/patterns/">Patterns</a><a href="/showcase/">Showcase</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<header class="hero">
+  <div>
+    <p class="src">A primer on Microsoft Foundry agent controls, in public preview</p>
+    <h1>Agent Controls</h1>
+    <p class="thesis" style="margin-top:14px">Let agents decide <em>how</em> to do the work. Let policy decide <em>which actions</em> they may take.</p>
+    <p class="lead">Agent controls is a managed policy service. Your agent host pauses at key moments, asks the service "may I?", and enforces the answer: <strong>allow</strong>, <strong>deny</strong>, or <strong>transform</strong>.</p>
+    <p class="facts">Built on the open-source Agent Control Spec (ACS) and Agent Hooks. Policies are a manifest plus Rego. Updated November 2026.</p>
+  </div>
+  <div class="plate" role="img" aria-label="Illustration: an agent proposes a refund tool call; a policy checkpoint lets a 75 dollar refund pass and stops a 150 dollar refund.">
+    <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- agent -->
+      <rect class="box-accent" x="16" y="104" width="98" height="92" rx="14"/>
+      <circle class="fill-accent" cx="49" cy="140" r="6"/><circle class="fill-accent" cx="81" cy="140" r="6"/>
+      <rect class="fill-accent" x="47" y="160" width="36" height="5" rx="2.5"/>
+      <line class="ln-accent" x1="65" y1="104" x2="65" y2="88"/><circle class="fill-accent" cx="65" cy="84" r="5"/>
+      <text x="65" y="216" text-anchor="middle" font-size="13" font-weight="600">Agent</text>
+      <!-- proposals -->
+      <rect class="box" x="132" y="70" width="104" height="38" rx="8"/>
+      <text class="t-mono" x="184" y="86" text-anchor="middle" font-size="10.5">refund_order</text>
+      <text class="t-mono t-allow" x="184" y="100" text-anchor="middle" font-size="11" font-weight="600">amount: 75</text>
+      <rect class="box" x="132" y="192" width="104" height="38" rx="8"/>
+      <text class="t-mono" x="184" y="208" text-anchor="middle" font-size="10.5">refund_order</text>
+      <text class="t-mono t-deny" x="184" y="222" text-anchor="middle" font-size="11" font-weight="600">amount: 150</text>
+      <path class="ln" d="M114 136 C 124 120,124 96,132 90"/>
+      <path class="ln" d="M114 164 C 124 180,124 204,132 210"/>
+      <!-- gate -->
+      <rect class="fill-muted" x="262" y="40" width="10" height="220" rx="3"/>
+      <rect class="box" x="246" y="18" width="42" height="26" rx="6"/>
+      <text class="t-mono" x="267" y="35" text-anchor="middle" font-size="9.5" font-weight="600">ACS</text>
+      <text class="t-muted" x="267" y="280" text-anchor="middle" font-size="11">policy checkpoint</text>
+      <text class="t-muted t-mono" x="267" y="294" text-anchor="middle" font-size="9.5">pre_tool_call · amount ≤ 100</text>
+      <!-- allow path -->
+      <path class="ln-allow" d="M236 89 L 360 89"/>
+      <path class="fill-allow" d="M360 83 L 372 89 L 360 95 Z"/>
+      <rect class="box-allow" x="290" y="62" width="58" height="20" rx="10"/>
+      <text class="t-allow" x="319" y="76" text-anchor="middle" font-size="11" font-weight="700">allow</text>
+      <rect class="box" x="378" y="66" width="52" height="46" rx="8"/>
+      <text x="404" y="86" text-anchor="middle" font-size="11" font-weight="600">Tool</text>
+      <text class="t-muted" x="404" y="101" text-anchor="middle" font-size="9.5">runs</text>
+      <!-- deny path -->
+      <path class="ln-deny" d="M236 211 L 258 211"/>
+      <rect class="box-deny" x="290" y="200" width="58" height="22" rx="11"/>
+      <text class="t-deny" x="319" y="215" text-anchor="middle" font-size="11" font-weight="700">deny</text>
+      <path class="ln-deny" d="M302 166 L 336 166 M 319 149 L 319 183" transform="rotate(45 319 166)"/>
+      <text class="t-muted" x="372" y="215" font-size="10.5">tool never</text>
+      <text class="t-muted" x="372" y="228" font-size="10.5">dispatched</text>
+    </svg>
+  </div>
+</header>
+
+<section>
+  <p class="kicker"><span class="n">1</span>The problem</p>
+  <h2>Agents now act, and acting needs boundaries</h2>
+  <div class="col">
+    <p>A support agent can look up customers, process refunds and update accounts. It's told "no refunds over $100." A persuasive customer asks for $500. What actually stops the tool call?</p>
+  </div>
+  <div class="grid">
+    <div class="cell"><h3>System prompt</h3><p>Describes the rule. Can't independently stop execution if the model emits the prohibited call anyway.</p></div>
+    <div class="cell"><h3>Content safety filter</h3><p>Knows if text is harmful or sensitive. Doesn't know your financial limits, so a polite $500 refund passes.</p></div>
+    <div class="cell"><h3>Human approval on everything</h3><p>Safe, but slow. It removes the efficiency and autonomy you deployed the agent for.</p></div>
+    <div class="cell c"><h3>Runtime policy</h3><p>An explicit, executable rule checked at the moment of action, outside the model. The agent stays free inside the boundary.</p></div>
+  </div>
+  <div class="callout"><strong>The shift:</strong> the goal isn't only safer agents. It's governable autonomy. Instead of scripting every step, you define the conditions under which an action is permitted.</div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">2</span>The stack</p>
+  <h2>Four pieces, four jobs</h2>
+  <div class="col"><p>Microsoft splits runtime governance into separate layers so it works across frameworks, models and clouds. The agent doesn't need to run in Foundry.</p></div>
+  <div class="plate" role="img" aria-label="Layer diagram: Agent Hooks decides when to check, ACS defines how policy is expressed, Agent controls evaluates centrally, the agent host enforces.">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="13">
+        <rect class="box" x="10" y="20" width="205" height="210" rx="12"/>
+        <text x="30" y="52" font-size="11" class="t-mono t-accent" font-weight="600">Open source</text>
+        <text x="30" y="78" font-size="17" font-weight="700" style="font-family:var(--f-display)">Agent Hooks</text>
+        <text x="30" y="104" class="t-muted">Decides <tspan font-weight="700" class="t-accent">WHEN</tspan> to check</text>
+        <text x="30" y="134" font-size="12">Standard intervention</text>
+        <text x="30" y="151" font-size="12">points in the agent</text>
+        <text x="30" y="168" font-size="12">lifecycle where the host</text>
+        <text x="30" y="185" font-size="12">pauses and asks.</text>
+
+        <rect class="box" x="235" y="20" width="205" height="210" rx="12"/>
+        <text x="255" y="52" font-size="11" class="t-mono t-accent" font-weight="600">Open source</text>
+        <text x="255" y="78" font-size="17" font-weight="700" style="font-family:var(--f-display)">ACS</text>
+        <text x="255" y="104" class="t-muted">Defines <tspan font-weight="700" class="t-accent">WHAT</tspan> is allowed</text>
+        <text x="255" y="134" font-size="12">Agent Control Specification:</text>
+        <text x="255" y="151" font-size="12">a common policy model</text>
+        <text x="255" y="168" font-size="12">(manifest + Rego) and an</text>
+        <text x="255" y="185" font-size="12">evaluation runtime.</text>
+
+        <rect class="box-accent" x="460" y="20" width="205" height="210" rx="12"/>
+        <text x="480" y="52" font-size="11" class="t-mono t-accent" font-weight="600">Managed in Azure</text>
+        <text x="480" y="78" font-size="17" font-weight="700" style="font-family:var(--f-display)">Agent controls</text>
+        <text x="480" y="104" class="t-muted"><tspan font-weight="700" class="t-accent">EVALUATES</tspan> centrally</text>
+        <text x="480" y="134" font-size="12">Hosted ACS evaluation,</text>
+        <text x="480" y="151" font-size="12">shared policies by ID,</text>
+        <text x="480" y="168" font-size="12">Content Safety classifiers</text>
+        <text x="480" y="185" font-size="12">and LLM judges.</text>
+
+        <rect class="box" x="685" y="20" width="205" height="210" rx="12"/>
+        <text x="705" y="52" font-size="11" class="t-mono t-accent" font-weight="600">Your code</text>
+        <text x="705" y="78" font-size="17" font-weight="700" style="font-family:var(--f-display)">Agent host</text>
+        <text x="705" y="104" class="t-muted"><tspan font-weight="700" class="t-accent">ENFORCES</tspan> the verdict</text>
+        <text x="705" y="134" font-size="12">App, runtime or gateway</text>
+        <text x="705" y="151" font-size="12">that owns execution. Builds</text>
+        <text x="705" y="168" font-size="12">context, calls the service,</text>
+        <text x="705" y="185" font-size="12">blocks or proceeds.</text>
+      </g>
+      <path class="ln" d="M10 262 H 890"/>
+      <text x="450" y="288" text-anchor="middle" font-size="12.5" class="t-muted">Policy <tspan font-weight="700">decision</tspan> is separated from agent <tspan font-weight="700">execution</tspan>. The service never runs your agent or its tools.</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">3</span>Intervention points</p>
+  <h2>Eight moments where the host can pause</h2>
+  <div class="col"><p>Agent Hooks spans the full lifecycle. A policy manifest maps rules to the points your app actually calls. Pre-call points decide whether something may proceed; post-call points govern how a result may be used.</p></div>
+  <div class="plate" role="img" aria-label="Timeline of eight intervention points from agent_startup to agent_shutdown, with input, output, pre_tool_call and post_tool_call highlighted as the four sources accepted by the current Unified Moderate API.">
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
+      <path class="ln" d="M40 110 H 860"/>
+      <g font-size="12">
+        <!-- points: x positions -->
+        <g><circle class="box" cx="60" cy="110" r="11"/><text x="60" y="80" text-anchor="middle" class="t-mono" font-size="11">agent_startup</text><text x="60" y="145" text-anchor="middle" class="t-muted" font-size="11">session starts</text></g>
+        <g><circle class="box-accent" cx="170" cy="110" r="13"/><text x="170" y="80" text-anchor="middle" class="t-mono t-accent" font-size="11" font-weight="600">input</text><text x="170" y="145" text-anchor="middle" class="t-muted" font-size="11">user request</text><text x="170" y="160" text-anchor="middle" class="t-muted" font-size="11">enters</text></g>
+        <g><circle class="box" cx="290" cy="110" r="11"/><text x="290" y="64" text-anchor="middle" class="t-mono" font-size="11">pre_model_call</text><text x="290" y="145" text-anchor="middle" class="t-muted" font-size="11">before LLM</text></g>
+        <g><circle class="box" cx="400" cy="110" r="11"/><text x="400" y="80" text-anchor="middle" class="t-mono" font-size="11">post_model_call</text><text x="400" y="145" text-anchor="middle" class="t-muted" font-size="11">after LLM</text></g>
+        <g><circle class="box-accent" cx="510" cy="110" r="13"/><text x="510" y="64" text-anchor="middle" class="t-mono t-accent" font-size="11" font-weight="600">pre_tool_call</text><text x="510" y="145" text-anchor="middle" class="t-muted" font-size="11">before tool</text><text x="510" y="160" text-anchor="middle" class="t-muted" font-size="11">dispatch</text></g>
+        <g><circle class="box-accent" cx="625" cy="110" r="13"/><text x="625" y="80" text-anchor="middle" class="t-mono t-accent" font-size="11" font-weight="600">post_tool_call</text><text x="625" y="145" text-anchor="middle" class="t-muted" font-size="11">tool result</text><text x="625" y="160" text-anchor="middle" class="t-muted" font-size="11">returned</text></g>
+        <g><circle class="box-accent" cx="735" cy="110" r="13"/><text x="735" y="64" text-anchor="middle" class="t-mono t-accent" font-size="11" font-weight="600">output</text><text x="735" y="145" text-anchor="middle" class="t-muted" font-size="11">before release</text></g>
+        <g><circle class="box" cx="840" cy="110" r="11"/><text x="840" y="80" text-anchor="middle" class="t-mono" font-size="11">agent_shutdown</text><text x="840" y="145" text-anchor="middle" class="t-muted" font-size="11">session ends</text></g>
+      </g>
+      <!-- loop arrow model/tool -->
+      <path class="ln dash" d="M625 175 C 600 215, 320 215, 290 175"/>
+      <path class="fill-muted" d="M286 182 L 290 172 L 296 181 Z"/>
+      <text x="458" y="228" text-anchor="middle" class="t-muted" font-size="11">reason → act loop repeats</text>
+      <rect class="box-accent" x="40" y="20" width="14" height="14" rx="7"/>
+      <text x="62" y="31" font-size="11.5">= accepted as <tspan class="t-mono">source</tspan> by Unified Moderate <tspan class="t-mono">2026-09-01-preview</tspan></text>
+    </svg>
+  </div>
+  <div class="cap">All eight can be bound in a manifest; the current preview evaluation API takes one event per request from four sources.</div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">4</span>Runtime flow</p>
+  <h2>One evaluation, end to end</h2>
+  <div class="plate" role="img" aria-label="Sequence diagram between policy owner, agent host, agent controls service and tool across five steps.">
+    <svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="13" font-weight="600" text-anchor="middle">
+        <rect class="box" x="30" y="16" width="150" height="40" rx="8"/><text x="105" y="41">Policy owner</text>
+        <rect class="box" x="260" y="16" width="150" height="40" rx="8"/><text x="335" y="41">Agent host</text>
+        <rect class="box-accent" x="490" y="16" width="170" height="40" rx="8"/><text x="575" y="41">Agent controls</text>
+        <rect class="box" x="740" y="16" width="130" height="40" rx="8"/><text x="805" y="41">Tool</text>
+      </g>
+      <g class="ln dash"><path d="M105 56 V 360"/><path d="M335 56 V 360"/><path d="M575 56 V 360"/><path d="M805 56 V 360"/></g>
+      <g font-size="12">
+        <path class="ln-accent" d="M105 92 H 568"/><path class="fill-accent" d="M568 86 L 578 92 L 568 98 Z"/>
+        <text x="115" y="84"><tspan font-weight="700">1 Publish</tspan> manifest + Rego (ARM control plane)</text>
+
+        <rect class="box" x="300" y="118" width="70" height="38" rx="6"/>
+        <text x="335" y="134" text-anchor="middle" font-size="10.5">agent wants</text>
+        <text x="335" y="148" text-anchor="middle" font-size="10.5" class="t-mono">refund 150</text>
+        <text x="385" y="142" font-weight="700">2 Intercept</text><text x="465" y="142" class="t-muted">at pre_tool_call</text>
+
+        <path class="ln-accent" d="M335 190 H 568"/><path class="fill-accent" d="M568 184 L 578 190 L 568 196 Z"/>
+        <text x="345" y="182"><tspan font-weight="700">3 Evaluate</tspan> policyId + source + content</text>
+
+        <rect class="box-accent" x="545" y="208" width="60" height="44" rx="6"/>
+        <text x="575" y="226" text-anchor="middle" font-size="10.5">annotators</text>
+        <text x="575" y="242" text-anchor="middle" font-size="10.5">→ Rego</text>
+
+        <path class="ln-deny" d="M575 284 H 342"/><path class="fill-deny" d="M342 278 L 332 284 L 342 290 Z"/>
+        <text x="460" y="276" text-anchor="middle"><tspan font-weight="700">4 Decision</tspan> blocked · deny</text>
+
+        <path class="ln dash" d="M335 330 H 798"/>
+        <path class="ln-deny" d="M560 318 L 584 342 M 584 318 L 560 342"/>
+        <text x="345" y="322"><tspan font-weight="700">5 Enforce</tspan></text>
+        <text x="610" y="352" class="t-muted">host never dispatches the tool</text>
+      </g>
+    </svg>
+  </div>
+  <div class="callout"><strong>Division of labour:</strong> Agent Hooks decides when to check. ACS defines how policies are expressed and evaluated. Agent controls manages and hosts evaluation. The host enforces.</div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">5</span>Anatomy of a policy</p>
+  <h2>Manifest picks the moment and the data. Rego decides.</h2>
+  <div class="col"><p>A policy has two parts. The <strong>manifest</strong> (JSON, often authored in YAML) binds an intervention point to a Rego query, selects the target, declares tools and annotators. One or more <strong>Rego modules</strong> are uploaded as separate resources and hold the decision logic.</p></div>
+
+  <div class="plate" role="img" aria-label="Pipeline: snapshot of the event, target selected from it, optional annotators produce annotations, Rego combines them into a verdict.">
+    <svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg">
+      <!-- snapshot -->
+      <rect class="box" x="16" y="30" width="250" height="200" rx="10"/>
+      <text x="32" y="56" font-size="13" font-weight="700">Snapshot</text>
+      <text x="32" y="74" font-size="11" class="t-muted">the whole event, built by the service</text>
+      <text x="32" y="102" font-size="11.5" class="t-mono">tool: refund_order</text>
+      <rect class="box-accent" x="26" y="114" width="230" height="58" rx="6"/>
+      <text x="38" y="134" font-size="11.5" class="t-mono">args:</text>
+      <text x="52" y="150" font-size="11.5" class="t-mono">order_id: demo-001</text>
+      <text x="52" y="165" font-size="11.5" class="t-mono">amount: 75</text>
+      <text x="218" y="134" font-size="10" class="t-accent t-mono" text-anchor="end" font-weight="600">TARGET</text>
+      <text x="32" y="196" font-size="11.5" class="t-mono t-muted">agentId · sessionId · seq</text>
+      <text x="32" y="214" font-size="10.5" class="t-muted t-mono">$snap.tool_call.args</text>
+
+      <!-- annotators -->
+      <path class="ln" d="M266 130 H 316"/><path class="fill-muted" d="M314 125 L 322 130 L 314 135 Z"/>
+      <rect class="box" x="326" y="30" width="240" height="200" rx="10"/>
+      <text x="342" y="56" font-size="13" font-weight="700">Annotators <tspan class="t-muted" font-weight="400" font-size="11">(optional, run first)</tspan></text>
+      <rect class="box-accent" x="340" y="72" width="212" height="62" rx="8"/>
+      <text x="352" y="92" font-size="12" font-weight="600">Content Safety classifier</text>
+      <text x="352" y="109" font-size="10.5" class="t-muted">Hate · SelfHarm · Sexual · Violence</text>
+      <text x="352" y="124" font-size="10.5" class="t-muted">PromptInjection · PII · …</text>
+      <rect class="box-accent" x="340" y="144" width="212" height="62" rx="8"/>
+      <text x="352" y="164" font-size="12" font-weight="600">LLM judge</text>
+      <text x="352" y="181" font-size="10.5" class="t-muted">your rubric, your Azure OpenAI</text>
+      <text x="352" y="196" font-size="10.5" class="t-muted">→ label + score, never a verdict</text>
+
+      <!-- rego -->
+      <path class="ln" d="M566 130 H 616"/><path class="fill-muted" d="M614 125 L 622 130 L 614 135 Z"/>
+      <rect class="box" x="626" y="30" width="258" height="200" rx="10"/>
+      <text x="642" y="56" font-size="13" font-weight="700">Rego rule</text>
+      <text x="642" y="74" font-size="11" class="t-muted">deterministic, no network calls</text>
+      <text x="642" y="100" font-size="11" class="t-mono t-muted">input.snapshot</text>
+      <text x="642" y="116" font-size="11" class="t-mono t-muted">input.policy_target.value</text>
+      <text x="642" y="132" font-size="11" class="t-mono t-muted">input.annotations.&lt;name&gt;</text>
+      <text x="642" y="148" font-size="11" class="t-mono t-muted">input.tool</text>
+      <rect class="box-allow" x="642" y="166" width="70" height="24" rx="12"/><text x="677" y="182" text-anchor="middle" font-size="11" class="t-allow" font-weight="700">allow</text>
+      <rect class="box-deny" x="718" y="166" width="66" height="24" rx="12"/><text x="751" y="182" text-anchor="middle" font-size="11" class="t-deny" font-weight="700">deny</text>
+      <rect class="box-x" x="790" y="166" width="84" height="24" rx="12"/><text x="832" y="182" text-anchor="middle" font-size="11" class="t-x" font-weight="700">transform</text>
+      <text x="642" y="214" font-size="10.5" class="t-muted">default deny when inputs are missing</text>
+    </svg>
+  </div>
+
+  <div class="grid">
+    <div style="min-width:0">
+      <h3>manifest.yaml</h3>
+<pre>agent_control_specification_version: "0.4.0-alpha.1"
+metadata:
+  name: refund-guard
+policies:
+  refund-guard:
+    type: rego
+    query: data.refund_guard.verdict
+intervention_points:
+  pre_tool_call:
+    policy_target: "$snap.tool_call.args"
+    policy_target_kind: tool_args
+    tool_name_from: "$snap.tool_call.name"
+    policy: { id: refund-guard }
+tools:
+  refund_order:
+    type: write
+    security_labels: [financial_write]</pre>
+    </div>
+    <div style="min-width:0">
+      <h3>policy.rego</h3>
+<pre>package refund_guard
+import rego.v1
+
+default verdict := {
+  "decision": "deny",
+  "reason": "refund_not_permitted" }
+
+verdict := {"decision": "allow"} if {
+  input.intervention_point == "pre_tool_call"
+  input.snapshot.tool_call.name == "refund_order"
+  amount := input.policy_target.value.amount
+  is_number(amount)
+  amount > 0
+  amount &lt;= 100
+}</pre>
+    </div>
+  </div>
+  <div class="cap">Names to keep apart: the Azure resources (<code>raiPolicies/refund-guard-v1</code>, <code>raiRegos/refund-guard-v1</code>), the manifest's logical policy ID (<code>refund-guard</code>), and the Rego query (<code>data.refund_guard.verdict</code>).</div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">6</span>Try it</p>
+  <h2>Refund guard simulator</h2>
+  <div class="col"><p>This mimics the documented refund policy locally in your browser, so you can see how the default-deny Rego behaves. It doesn't call Azure.</p></div>
+  <div class="plate narrow sim">
+    <div class="ctrl" style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <label for="tool">Proposed tool</label>
+        <div class="seg" id="tool" role="group" aria-label="Proposed tool">
+          <button type="button" data-tool="refund_order" aria-pressed="true">refund_order</button>
+          <button type="button" data-tool="lookup_order" aria-pressed="false">lookup_order</button>
+          <button type="button" data-tool="delete_account" aria-pressed="false">delete_account</button>
+        </div>
+      </div>
+      <div id="amtWrap">
+        <label for="amount">Refund amount</label>
+        <div class="amt" id="amtOut">$75</div>
+        <input type="range" id="amount" min="-20" max="300" step="5" value="75">
+        <div class="foot">Policy allows amounts greater than 0 and no more than 100.</div>
+      </div>
+<pre id="req" aria-label="Request body"></pre>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="verdict allow" id="verdict" aria-live="polite">
+        <span class="label">Response</span>
+        <span class="big" id="vBig">allowed · allow</span>
+        <span id="vMsg">Host dispatches refund_order with the evaluated arguments.</span>
+      </div>
+      <div class="trace" id="trace"></div>
+<pre id="resp" aria-label="Response body"></pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">7</span>Verdicts</p>
+  <h2>Three decisions, one contract</h2>
+  <div class="grid">
+    <div class="cell a"><h3 class="mono" style="color:var(--allow)">allow</h3><p>Run the action or release the content <em>exactly as evaluated</em>.</p></div>
+    <div class="cell d"><h3 class="mono" style="color:var(--deny)">deny</h3><p>Block the action or withhold the content. May carry an <strong>approval request</strong> for your own review workflow; it stays blocked until that workflow approves.</p></div>
+    <div class="cell x"><h3 class="mono" style="color:var(--xform)">transform</h3><p>The service already applied the change (e.g. redacting a field). Validate and use the returned <code>content</code>; don't apply it again. Not supported on the LLM-judge path.</p></div>
+  </div>
+<pre>// HTTP 200 means evaluation completed, not that the action is allowed
+{
+  "verdict": "blocked",
+  "reason": "refund_not_permitted",
+  "acsVerdict": { "decision": "deny", "reason": "refund_not_permitted",
+                  "message": "...", "warnings": [], "approval": null }
+}</pre>
+  <div class="cap">Check both <code>verdict</code> (allowed / blocked) and <code>acsVerdict.decision</code>. Warnings add information without changing the decision.</div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">8</span>Annotators in practice</p>
+  <h2>Mix deterministic rules with judgment</h2>
+  <div class="grid">
+    <div class="cell c"><h3>Rego only</h3><p>Exact conditions: thresholds, approved-tool lists, argument shapes.</p></div>
+    <div class="cell c"><h3>Built-in classifiers</h3><p>Jailbreak, indirect prompt injection, harms (severity 0–7), protected material, task adherence, groundedness, PII where enabled.</p></div>
+    <div class="cell c"><h3>LLM judges</h3><p>Business rubrics, e.g. "is this reply a definite refund promise?" Returns <code>informational</code> / <code>commitment</code> / <code>uncertain</code> plus a score.</p></div>
+    <div class="cell c"><h3>Combined</h3><p>A third Rego module requires both the classifier policy and judge policy to allow before output is released.</p></div>
+  </div>
+  <div class="col"><p>LLM judges run on <em>your</em> Azure OpenAI deployment. The serving Content Safety account's managed identity needs <code>Cognitive Services OpenAI User</code> on the model account. Judge timeouts, refusals or malformed output keep the action blocked.</p></div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">9</span>Choosing a mode</p>
+  <h2>Open-source ACS vs hosted agent controls</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Capability</th><th>Open-source, in-process ACS</th><th>Hosted agent controls</th></tr></thead>
+    <tbody>
+      <tr><td>Policy language</td><td>ACS manifest + Rego</td><td>ACS manifest + Rego</td></tr>
+      <tr><td>Where evaluation runs</td><td>Open-source SDK in your app</td><td>Microsoft-managed service</td></tr>
+      <tr><td>Publishing and updates</td><td>Your files or custom infra</td><td>Shared ARM policy + Rego resources</td></tr>
+      <tr><td>Observations</td><td>Annotators you configure</td><td>Content Safety classifiers + enabled LLM judges</td></tr>
+      <tr><td>Reuse across apps</td><td>Custom distribution</td><td>Reference central policies by ID</td></tr>
+      <tr><td>Interception and enforcement</td><td>Agent host</td><td>Agent host</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col"><p>They're complementary: use open-source for local development and app integration, and the hosted service for shared enterprise policies across hundreds of agents and teams.</p></div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">10</span>APIs and setup</p>
+  <h2>Control plane to author, data plane to evaluate</h2>
+  <div class="plate" role="img" aria-label="Two API surfaces: ARM control plane for policy and Rego resources under a Content Safety account, and the Unified Moderate data plane for runtime evaluation.">
+    <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg">
+      <rect class="box" x="16" y="20" width="420" height="190" rx="12"/>
+      <text x="36" y="50" font-size="15" font-weight="700" style="font-family:var(--f-display)">Control plane · ARM</text>
+      <text x="36" y="72" font-size="11.5" class="t-mono t-muted">management.azure.com · 2026-11-15-preview</text>
+      <text x="36" y="102" font-size="11.5" class="t-mono">…/accounts/{contentSafety}</text>
+      <text x="56" y="122" font-size="11.5" class="t-mono t-accent">/raiRegos/{regoName}</text>
+      <text x="56" y="142" font-size="11.5" class="t-mono t-accent">/raiPolicies/{policyName}</text>
+      <text x="36" y="172" font-size="12">PUT Rego first, then policy (<tspan class="t-mono">If-None-Match: *</tspan>)</text>
+      <text x="36" y="192" font-size="12" class="t-muted">Role: e.g. Contributor on the account</text>
+
+      <rect class="box-accent" x="464" y="20" width="420" height="190" rx="12"/>
+      <text x="484" y="50" font-size="15" font-weight="700" style="font-family:var(--f-display)">Data plane · Unified Moderate</text>
+      <text x="484" y="72" font-size="11.5" class="t-mono t-muted">{endpoint} · 2026-09-01-preview</text>
+      <text x="484" y="102" font-size="11.5" class="t-mono">POST /contentsafety/content:unifiedModerate</text>
+      <text x="484" y="128" font-size="12">Body: <tspan class="t-mono">policyId, source, content,</tspan></text>
+      <text x="484" y="146" font-size="12" class="t-mono">toolName, toolCallId, context</text>
+      <text x="484" y="172" font-size="12">Entra token scope <tspan class="t-mono">cognitiveservices</tspan></text>
+      <text x="484" y="192" font-size="12" class="t-muted">Role: Cognitive Services User · prefer managed identity</text>
+    </svg>
+  </div>
+  <div class="grid">
+    <div class="cell"><h3>Prerequisites</h3><p>An Azure AI Content Safety resource in a region enabled for the preview. Creating the resource alone doesn't enable agent controls.</p></div>
+    <div class="cell"><h3>Limits (preview)</h3><p><code>content</code> ≈ 10,000 chars. Manifest up to 256 KiB, Rego 512 KiB, ARM body 1 MiB. Some deployments enforce 48 KiB / 200 KiB.</p></div>
+    <div class="cell"><h3>Rollout</h3><p>Publish a new named version (<code>refund-guard-v2</code>), test, then switch the app's <code>policyId</code>. In-place updates need <code>If-Match</code> ETags.</p></div>
+    <div class="cell"><h3>Billing (preview)</h3><p>You pay only for Content Safety classifier usage and LLM-judge model usage triggered by evaluation.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">11</span>The enforcement boundary</p>
+  <h2>What the service does not do</h2>
+  <div class="grid">
+    <div class="cell d"><h3>Not a sandbox</h3><p>It doesn't run your agent, execute tools, or control any path that bypasses your interception code.</p></div>
+    <div class="cell d"><h3>Not authorization</h3><p>Agent IDs, session IDs and identity claims in the request don't grant access. Keep permissions and business data in trusted systems.</p></div>
+    <div class="cell d"><h3>Not automatic coverage</h3><p>Binding a point in a manifest doesn't add interception to your app. Unchecked points are unprotected.</p></div>
+  </div>
+  <div class="callout warn">
+    <strong>Host rules that make it work</strong>
+    <ul>
+      <li><strong>Evaluate what you execute.</strong> Capture arguments once; use the same value for evaluation and dispatch.</li>
+      <li><strong>Fail closed.</strong> Timeouts, 429/5xx, malformed or inconsistent responses all keep the action blocked.</li>
+      <li><strong>Don't retry a deny</strong> hoping it becomes an allow, and don't reuse an old allow for changed arguments.</li>
+      <li><strong>Buffer streamed output</strong> and evaluate the complete text before releasing tokens; a later deny can't recall what's already shown.</li>
+      <li><strong>Monitor</strong> for zero protected dispatches after a deny or error, and log correlation IDs, not raw prompts or arguments.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <p class="kicker"><span class="n">12</span>Next steps</p>
+  <h2>Where to go from here</h2>
+  <div class="col">
+    <ul>
+      <li>Run the quickstart: create the refund policy, then evaluate $75 (allowed) and $150 (blocked).</li>
+      <li>Write a manifest per agent that names every intervention point the host really calls.</li>
+      <li>Start with deterministic Rego for money and data movement, then layer classifiers and a judge on output.</li>
+      <li>Wire <code>deny</code> + <code>approval</code> into your existing review process before relying on it.</li>
+    </ul>
+    <div class="sources"><p><strong>Sources.</strong> Agent controls is a preview service; versions and limits may change.</p>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/azure/foundry/agent-controls/overview" target="_blank" rel="noopener">What are agent controls?</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/foundry/agent-controls/quickstart" target="_blank" rel="noopener">Quickstart</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/foundry/agent-controls/policy-authoring" target="_blank" rel="noopener">Author policies</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/foundry/agent-controls/api-and-operations" target="_blank" rel="noopener">API and operations</a></li>
+        <li><a href="https://github.com/responsibleai/agent-control-spec" target="_blank" rel="noopener">ACS on GitHub</a></li>
+        <li><a href="https://github.com/responsibleai/agent-hooks" target="_blank" rel="noopener">Agent Hooks on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<aside class="related" aria-labelledby="related-title">
+  <h2 id="related-title">Keep reading</h2>
+  <ul>
+    <li><a href="/agentic/rego-primer.html">Rego, explained by example</a><span>The policy language agent controls uses, with an interactive evaluator.</span></li>
+    <li><a href="/agentic/observe/runtime-governance.html">Runtime governance: 10 policies</a><span>The policies no agent should reach production without.</span></li>
+    <li><a href="/agentic/patterns/">Agentic design patterns</a><span>Reusable patterns for building and governing agent systems.</span></li>
+    <li><a href="/agentic/">Agentic AI hub</a><span>Strategy, architecture, evaluation and human-AI collaboration.</span></li>
+  </ul>
+</aside>
+
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <p style="margin:0">© 2026 Vikas Goyal. Views are my own, not my employer's.</p>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/agentic/">Agentic AI</a><a href="/blog/">Blog</a><a href="/privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tool="refund_order", amt=75;
+  var $=function(id){return document.getElementById(id)};
+  var btns=document.querySelectorAll('#tool button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    tool=b.dataset.tool; btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); render();
+  })});
+  $('amount').addEventListener('input',function(e){amt=Number(e.target.value);render()});
+  function evaluate(){
+    var t=[], ok=false, reason="tool_request_not_permitted";
+    t.push(['ok','intervention_point == "pre_tool_call"']);
+    if(tool==="lookup_order"){t.push(['ok','tool == "lookup_order" → permitted']);ok=true}
+    else if(tool==="refund_order"){
+      t.push(['ok','tool == "refund_order"']);
+      var gt=amt>0, le=amt<=100;
+      t.push([gt?'ok':'no','amount > 0  ('+amt+')']);
+      t.push([le?'ok':'no','amount <= 100  ('+amt+')']);
+      ok=gt&&le;
+    } else {t.push(['no','"'+tool+'" not in permitted tools'])}
+    if(!ok)t.push(['no','default verdict → deny']);
+    return {ok:ok,reason:reason,trace:t};
+  }
+  function render(){
+    $('amtWrap').hidden = tool==="lookup_order"||tool==="delete_account";
+    $('amtOut').textContent=(amt<0?'-$':'$')+Math.abs(amt);
+    var args = tool==="refund_order"?{order_id:"demo-001",amount:amt}:{order_id:"demo-001"};
+    var req={policyId:"refund-guard-v1",source:"pre_tool_call",toolName:tool,toolCallId:"call-1",content:JSON.stringify(args),context:{agentId:"support-agent",sessionId:"demo",sequence:0}};
+    $('req').textContent="POST …/content:unifiedModerate\n"+JSON.stringify(req,null,2);
+    var r=evaluate();
+    var v=$('verdict');
+    v.className='verdict '+(r.ok?'allow':'deny');
+    $('vBig').textContent=r.ok?'allowed · allow':'blocked · deny';
+    $('vMsg').textContent=r.ok?('Host dispatches '+tool+' with the evaluated arguments.'):('Host blocks the call. '+tool+' is never executed.');
+    $('trace').innerHTML=r.trace.map(function(x){return '<div class="'+x[0]+'">'+(x[0]==='ok'?'✓ ':'✗ ')+x[1].replace(/</g,'&lt;')+'</div>'}).join('');
+    var resp=r.ok?{verdict:"allowed",content:JSON.stringify(args),acsVerdict:{decision:"allow"}}:{verdict:"blocked",reason:r.reason,acsVerdict:{decision:"deny",reason:r.reason}};
+    $('resp').textContent=JSON.stringify(resp,null,2);
+  }
+  render();
+})();
+</script>
+
+</body></html>

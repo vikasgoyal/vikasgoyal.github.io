@@ -1,0 +1,20 @@
+<svg viewBox="0 0 760 270" role="img" aria-label="A change request from the business goes to an agent that reads the current plan and the codebase and writes an impact note: an effort range, the effect on the delivery date, the risk of defects and the work that would be lost. An engineer checks it in minutes. The business then decides with options to do it now, later, or as a smaller version, and the decision and its reason are logged.">
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-a"/></marker>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-h"/></marker>
+ </defs>
+ <rect class="nd" x="10" y="100" width="130" height="60" rx="8"/><text class="t" x="75" y="126" text-anchor="middle">Change request</text><text class="ts" x="75" y="144" text-anchor="middle">from business</text>
+ <rect class="nd" x="190" y="20" width="140" height="56" rx="8"/><text class="t" x="260" y="44" text-anchor="middle">Current plan</text><text class="ts" x="260" y="62" text-anchor="middle">dates · scope</text>
+ <rect class="nd" x="190" y="184" width="140" height="56" rx="8"/><text class="t" x="260" y="208" text-anchor="middle">Codebase</text><text class="ts" x="260" y="226" text-anchor="middle">tests · shared areas</text>
+ <rect class="nd-a" x="380" y="100" width="150" height="76" rx="8"/><text class="t" x="455" y="128" text-anchor="middle">Impact note</text><text class="ts" x="455" y="146" text-anchor="middle">effort range · date</text><text class="ts" x="455" y="162" text-anchor="middle">risk · work lost</text>
+ <rect class="nd-g" x="380" y="10" width="150" height="56" rx="8"/><text class="t" x="455" y="34" text-anchor="middle">Engineer check</text><text class="ts" x="455" y="52" text-anchor="middle">minutes, not hours</text>
+ <rect class="nd-a" x="580" y="100" width="170" height="76" rx="8"/><text class="t" x="665" y="128" text-anchor="middle">Business decides</text><text class="ts" x="665" y="146" text-anchor="middle">now or later</text><text class="ts" x="665" y="162" text-anchor="middle">or a smaller version</text>
+ <rect class="nd" x="580" y="210" width="170" height="46" rx="8"/><text class="t" x="665" y="229" text-anchor="middle">Decision logged</text><text class="ts" x="665" y="247" text-anchor="middle">reason recorded</text>
+ <path class="ln" d="M140 130 L378 130" marker-end="url(#a)"/>
+ <path class="ln" d="M330 48 L355 48 L355 115 L378 115" marker-end="url(#a)"/>
+ <path class="ln" d="M330 212 L355 212 L355 155 L378 155" marker-end="url(#a)"/>
+ <path class="ln-h" d="M455 100 L455 68" marker-end="url(#ah)"/><text class="ts" x="462" y="88" text-anchor="start">check</text>
+ <path class="ln-a" d="M530 138 L578 138" marker-end="url(#aa)"/>
+ <path class="ln" d="M665 176 L665 208" marker-end="url(#a)"/>
+</svg>

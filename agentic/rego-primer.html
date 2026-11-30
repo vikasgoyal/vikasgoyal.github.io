@@ -689,6 +689,7 @@ verdict := "deny" if input.amount &gt; max_refund
 else := "allow"</pre>
   <div class="callout warn"><b>The host still enforces</b>Like OPA, Agent Controls only decides. It doesn't run your agent, execute tools or sandbox the process, and it can't stop a call that bypasses your interception code. Your agent host must check the verdict and block the tool call itself. Keep authorization and authoritative business data in your trusted systems.</div>
   <p class="muted" style="font-size:14px">Preview details, verdict formats and APIs may change. During preview, billing covers only the classifier and LLM usage that policy evaluation triggers. Check the official docs before you build on it.</p>
+  <p>For the full picture of the service, with intervention points, manifests, verdicts and a refund-guard simulator, read the <a href="/agentic/security/agent-controls-service.html">Agent Controls primer</a>.</p>
 </section>
 
 <!-- 12 -->

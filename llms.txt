@@ -19,6 +19,7 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 - [Agentic Math Models](https://vikasgoyal.github.io/agentic/patterns/math/): interactive pages on the math behind agent reliability, evals and multi-model routing (compounding error, pass@k, conformal prediction, bandits, Elo and more)
 - [Use the Pattern Library from your coding agent](https://vikasgoyal.github.io/agentic/patterns/for-agents/)
 - [Rego, Explained by Example](https://vikasgoyal.github.io/agentic/rego-primer.html): policy as code for APIs, Kubernetes, Terraform and AI agents
+- [Agent Controls primer](https://vikasgoyal.github.io/agentic/security/agent-controls-service.html): Microsoft Foundry agent controls explained: intervention points, manifest plus Rego policies, allow, deny and transform verdicts, annotators and the enforcement boundary
 - [Reference Architecture for Agentic AI](https://vikasgoyal.github.io/agentic/refarchagentic.html)
 - [A Practical Taxonomy for Agentic AI Systems](https://vikasgoyal.github.io/agentic/agenticai-types.html)
 - [MCP as a foundational layer of the AI-native internet](https://vikasgoyal.github.io/agentic/mcpfoundation.html)

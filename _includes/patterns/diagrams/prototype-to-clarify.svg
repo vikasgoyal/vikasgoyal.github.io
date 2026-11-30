@@ -1,0 +1,19 @@
+<svg viewBox="0 0 760 270" role="img" aria-label="A rough requirement with unclear user experience is turned by an agent into a working prototype in hours, using sample data, with every assumption shown on screen. In a short session stakeholders confirm or change the assumptions. Their decisions go into the spec, the prototype is deleted, and the real feature is built from the spec. If big questions remain, another round follows.">
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-a"/></marker>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-h"/></marker>
+ </defs>
+ <rect class="nd" x="10" y="100" width="130" height="60" rx="8"/><text class="t" x="75" y="126" text-anchor="middle">Rough requirement</text><text class="ts" x="75" y="144" text-anchor="middle">unclear UX</text>
+ <rect class="nd-a" x="190" y="100" width="150" height="60" rx="8"/><text class="t" x="265" y="126" text-anchor="middle">Agent prototype</text><text class="ts" x="265" y="144" text-anchor="middle">hours, sample data</text>
+ <rect class="nd" x="390" y="100" width="150" height="60" rx="8"/><text class="t" x="465" y="126" text-anchor="middle">Assumptions shown</text><text class="ts" x="465" y="144" text-anchor="middle">on screen</text>
+ <rect class="nd-a" x="590" y="100" width="160" height="60" rx="8"/><text class="t" x="670" y="126" text-anchor="middle">Stakeholder session</text><text class="ts" x="670" y="144" text-anchor="middle">30 minutes</text>
+ <rect class="nd-a" x="590" y="200" width="160" height="56" rx="8"/><text class="t" x="670" y="224" text-anchor="middle">Decisions → spec</text><text class="ts" x="670" y="242" text-anchor="middle">prototype deleted</text>
+ <rect class="nd-g" x="390" y="200" width="150" height="56" rx="8"/><text class="t" x="465" y="224" text-anchor="middle">Build for real</text><text class="ts" x="465" y="242" text-anchor="middle">from the spec</text>
+ <path class="ln" d="M140 130 L188 130" marker-end="url(#a)"/>
+ <path class="ln" d="M340 130 L388 130" marker-end="url(#a)"/>
+ <path class="ln" d="M540 130 L588 130" marker-end="url(#a)"/>
+ <path class="ln-a" d="M670 160 L670 198" marker-end="url(#aa)"/>
+ <path class="ln-a" d="M590 228 L542 228" marker-end="url(#aa)"/>
+ <path class="ln-h" d="M670 100 L670 70 L265 70 L265 98" marker-end="url(#ah)"/><text class="ts" x="467" y="62" text-anchor="middle">big questions still open → another round</text>
+</svg>
