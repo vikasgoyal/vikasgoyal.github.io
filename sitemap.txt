@@ -66,6 +66,7 @@ https://vikasgoyal.github.io/ecp/
 https://vikasgoyal.github.io/ecp/avengers.html
 https://vikasgoyal.github.io/ecp/closeoutreport.html
 https://vikasgoyal.github.io/ecp/inspiring.html
+https://vikasgoyal.github.io/ecp/permission-was-never-the-bottleneck.html
 https://vikasgoyal.github.io/ecp/sdlc.html
 https://vikasgoyal.github.io/ecp/trust.html
 https://vikasgoyal.github.io/ecp/unexpectedlesson.html
