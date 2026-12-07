@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBXY60BLWE"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZBXY60BLWE');
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-8607681845167073">
+
+    <!-- Basic Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- SEO Meta Tags -->
+    <title>Claude Duet: A Practical Guide - Vikas Goyal</title>
+    <meta name="description" content="A practical guide to Claude Duet, Anthropic's proactive agent app: what it is, what it can do, 14 worked hand-offs, best practices, limits and a cheat sheet.">
+    <meta name="keywords" content="Claude Duet, Anthropic, proactive AI agent, agentic AI, AI chief of staff, Claude Opus 5.5, AI agent best practices, delegation to AI">
+    <meta name="author" content="Vikas Goyal">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://vikasgoyal.github.io/agentic/tools/claude-duet-guide.html">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Claude Duet: A Practical Guide">
+    <meta property="og:description" content="What Claude Duet is, what it can do, 14 worked hand-offs, best practices, limits and a cheat sheet.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vikasgoyal.github.io/agentic/tools/claude-duet-guide.html">
+    <meta property="og:site_name" content="Vikas Goyal">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Duet: A Practical Guide">
+    <meta name="twitter:description" content="What Claude Duet is, what it can do, 14 worked hand-offs, best practices, limits and a cheat sheet.">
+
+    <!-- Structured Data for Search Engines (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Claude Duet: A Practical Guide",
+      "description": "A practical guide to Claude Duet, Anthropic's proactive agent app: what it is, what it can do, 14 worked hand-offs, best practices, limits and a cheat sheet.",
+      "author": {
+        "@type": "Person",
+        "name": "Vikas Goyal",
+        "url": "https://www.linkedin.com/in/vikasgoyal/"
+      },
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "publisher": {
+        "@type": "Person",
+        "name": "Vikas Goyal"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vikasgoyal.github.io/agentic/tools/claude-duet-guide.html"
+      },
+      "keywords": "Claude Duet, Anthropic, proactive AI agent, agentic AI, AI chief of staff"
+    }
+    </script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="https://vikasgoyal.github.io/styles.css">
+
+    <!-- Page-scoped styles, built on the site theme variables -->
+    <style>
+      .duet { --rule: #e3e6ea; --soft: #f4f7f5; --green: var(--secondary-color, #0d6233); --green-soft: #e6f1eb; --warn: #9a5b00; --warn-soft: #fdf3e1; --no: #a2321f; --no-soft: #fbeae6; }
+      .duet { max-width: 1100px; }
+      .duet .layout { display: grid; grid-template-columns: 1fr; gap: 40px; }
+      @media (min-width: 1000px) { .duet .layout { grid-template-columns: 200px minmax(0, 1fr); gap: 48px; } }
+      .duet nav.toc { display: none; }
+      @media (min-width: 1000px) { .duet nav.toc { display: block; position: sticky; top: 24px; align-self: start; } }
+      .duet .toc-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; font-weight: 600; margin: 0 0 10px; }
+      .duet .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+      .duet .toc li { margin: 0; }
+      .duet .toc a { display: grid; grid-template-columns: 22px 1fr; padding: 6px 8px; border-radius: 6px; color: #555; text-decoration: none; font-size: 0.9rem; line-height: 1.35; }
+      .duet .toc a::before { counter-increment: toc; content: counter(toc); font-size: 0.75rem; color: #999; }
+      .duet .toc a:hover { background: var(--soft); color: #111; }
+      .duet .toc a.active { background: var(--green-soft); color: var(--green); font-weight: 600; }
+      .duet article { min-width: 0; }
+      .duet header .eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); font-weight: 700; margin: 0 0 8px; }
+      .duet header h1 { margin-top: 0; }
+      .duet .lede { font-size: 1.15rem; line-height: 1.55; max-width: 66ch; }
+      .duet section { padding-top: 40px; scroll-margin-top: 16px; }
+      .duet section > h2 { border-bottom: 2px solid var(--green); padding-bottom: 6px; }
+      .duet h3 { margin-top: 28px; }
+      .duet .lead { font-size: 1.05rem; font-weight: 600; color: #222; max-width: 70ch; }
+      .duet p, .duet li { max-width: 72ch; }
+
+      .duet .table-wrap { overflow-x: auto; margin: 16px 0 20px; border-radius: 10px; background: #fafbfa; }
+      .duet table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 0; }
+      .duet th, .duet td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+      .duet th { background: var(--green-soft); font-weight: 600; }
+      .duet tr:last-child td { border-bottom: none; }
+      .duet td:first-child { font-weight: 600; white-space: nowrap; }
+      .duet table.wrap-first td:first-child { white-space: normal; }
+
+      .duet .callout { background: var(--green-soft); border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+      .duet .callout p { margin: 0; }
+      .duet .callout.warn { background: var(--warn-soft); }
+      .duet .callout.no { background: var(--no-soft); }
+
+      .duet .tabs3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+      .duet .card { background: var(--soft); border-radius: 10px; padding: 14px 16px; }
+      .duet .card h4 { margin: 0 0 4px; font-size: 1rem; color: var(--green); }
+      .duet .card p { margin: 0; font-size: 0.93rem; color: #444; }
+
+      .duet .flow { list-style: none; counter-reset: step; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+      .duet .flow li { counter-increment: step; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; background: var(--soft); border-radius: 10px; padding: 12px 14px; max-width: none; }
+      .duet .flow li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; font-size: 0.9rem; }
+
+      .duet .grid-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 14px 0 8px; }
+      .duet .ex { background: var(--soft); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+      .duet .ex h4 { margin: 0; font-size: 1.02rem; }
+      .duet .ex .num { display: inline-block; min-width: 26px; color: var(--green); font-weight: 700; }
+      .duet .ex p { margin: 0; font-size: 0.93rem; color: #444; }
+      .duet .ex .prompt, .duet .prompt { background: #1b2420; color: #e8f2ec; max-width: none; border-radius: 8px; padding: 12px 14px 12px 38px; font-size: 0.9rem; line-height: 1.5; position: relative; margin: 0; }
+      .duet .prompt::before { content: "\201C"; position: absolute; left: 12px; top: 4px; font-size: 1.8rem; color: #7fcfa2; font-family: Georgia, serif; }
+      .duet .prompt + .copy { justify-self: start; }
+      .duet .copy { font: inherit; font-size: 0.8rem; border: 1px solid var(--rule); background: var(--soft); border-radius: 999px; padding: 3px 10px; cursor: pointer; color: #333; }
+      .duet .copy:hover { border-color: var(--green); color: var(--green); }
+      .duet .tag { display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+
+      .duet .checklist { list-style: none; padding: 0; margin: 12px 0; }
+      .duet .checklist li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 6px 0; border-bottom: 1px dashed var(--rule); }
+      .duet .checklist input { width: 18px; height: 18px; accent-color: var(--green); margin-top: 3px; }
+
+      .duet .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+      .duet .two-col .card ul { margin: 6px 0 0; padding-left: 18px; }
+      .duet .two-col .card li { font-size: 0.93rem; margin: 4px 0; }
+
+      .duet .rule-of-thumb { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+      .duet .rule-of-thumb div { background: var(--green); color: #fff; border-radius: 10px; padding: 14px; text-align: center; font-weight: 700; }
+      .duet .rule-of-thumb div span { display: block; font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+
+      .duet .sources li { margin: 6px 0; }
+      .duet button:focus-visible, .duet a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+      /* Overrides for site-wide styles.css rules that clash with this page */
+      .duet { max-width: 1180px; margin-left: auto; margin-right: auto; }
+      .duet article { max-width: 880px; margin: 0; padding: 0; }
+      .duet article header { margin-bottom: 0; }
+      .duet .article-meta { margin-bottom: 16px; }
+      .duet article section { margin-bottom: 0; padding-top: 48px; }
+      .duet article section + section { border-top: none; padding-top: 48px; }
+      .duet section > h2 { margin-top: 0; }
+      .duet th { color: #1b2420; border-bottom: none; }
+      .duet tr:hover { background: transparent; }
+      .duet tbody tr:hover td { background: var(--soft); }
+      .duet ul.checklist, .duet ol.flow { margin-left: 0; }
+      .duet .flow li, .duet .checklist li { margin-bottom: 0; }
+      .duet .tabs3 .card p, .duet .ex p { margin-bottom: 0; }
+      .duet .two-col .callout:first-child { margin-top: 0; }
+      .duet .grid-examples { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+      .duet .tabs3 { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
+      .duet .two-col { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+      .duet .rule-of-thumb { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+      .duet .layout > * { min-width: 0; }
+      .duet .grid-examples > .ex:last-child:nth-child(odd),
+      .duet .two-col > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .duet article section, .duet article section + section { padding-top: 36px; }
+      .duet header .lede { margin-bottom: 0; }
+      @media (max-width: 600px) {
+        .duet { padding-left: 16px !important; padding-right: 16px !important; }
+        .duet td:first-child { white-space: normal; }
+        .duet th, .duet td { padding: 10px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Dynamic Header Navigation -->
+    <div id="header"></div>
+
+    <!-- Main Content Container -->
+    <main class="container-lg px-3 my-5 markdown-body duet">
+      <div class="layout">
+
+        <nav class="toc" aria-label="Contents">
+          <p class="toc-label">Contents</p>
+          <ol>
+            <li><a href="#what-it-is">What Claude Duet is</a></li>
+            <li><a href="#what-it-can-do">What it can do</a></li>
+            <li><a href="#getting-started">Getting started</a></li>
+            <li><a href="#awesome-things">Awesome things to do</a></li>
+            <li><a href="#best-practices">Best practices</a></li>
+            <li><a href="#limits">Limits, safety and gotchas</a></li>
+            <li><a href="#cheat-sheet">Cheat sheet</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </nav>
+
+        <article>
+          <header>
+            <p class="eyebrow">Agentic AI · Tools</p>
+            <h1>Claude Duet: A Practical Guide</h1>
+            <div class="article-meta">
+              <time datetime="2026-12-07">December 7, 2026</time> · Vikas Goyal
+            </div>
+            <p class="lede">Claude Duet is Anthropic's proactive agent app. You message it like a teammate, it works on its own cloud computer while you step away, and it comes back only when something needs your attention or approval. This guide covers what it is, what it can do, 14 hand-offs worth trying, and the habits that make it work.</p>
+          </header>
+
+          <!-- 1 -->
+          <section id="what-it-is">
+            <h2>What Claude Duet is</h2>
+            <p class="lead">Regular Claude waits for you to open a chat. Duet comes to you.</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Fact</th><th>Detail</th></tr></thead>
+                <tbody>
+                  <tr><td>Launched</td><td>Research preview, October 21, 2026 (<a href="https://claude.com/resources/articles/claude-duet" target="_blank" rel="noopener">announcement</a>)</td></tr>
+                  <tr><td>Model</td><td>Claude Opus 5.5. Duet is an app, not a new model.</td></tr>
+                  <tr><td>Where</td><td>Standalone iOS and Android apps; on a computer, claude.ai on the web</td></tr>
+                  <tr><td>Who</td><td>Pro, Max and Ultra subscribers by waitlist. US first; the <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">product page</a> now also lists India, Indonesia, Brazil and Japan.</td></tr>
+                  <tr><td>Not yet</td><td>Team and Enterprise plans</td></tr>
+                  <tr><td>Cost</td><td>No separate price. It shares your plan's usage limits with the rest of Claude.</td></tr>
+                  <tr><td>Built for</td><td>Professionals and small business owners with more on their plates than they can track</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout">
+              <p><strong>The mental model: a digital chief of staff.</strong> It reads, triages, drafts and prepares on its own. It decides what needs you, what can wait, and when to check in. You keep the final say on anything that sends, pays, signs or deletes.</p>
+            </div>
+
+            <h3>The app has three tabs</h3>
+            <div class="tabs3">
+              <div class="card"><h4>Chat</h4><p>One ongoing thread with Duet, by text or voice. A quick reply and a weeklong project start in the same place.</p></div>
+              <div class="card"><h4>Tasks</h4><p>What it is working on now, and what is waiting on your input.</p></div>
+              <div class="card"><h4>Make</h4><p>The briefs, docs, sheets, decks and dashboards it produces for your review.</p></div>
+            </div>
+          </section>
+
+          <!-- 2 -->
+          <section id="what-it-can-do">
+            <h2>What it can do</h2>
+            <p class="lead">Duet does five things: it briefs you, watches for what needs you, takes delegated tasks, builds finished work, and acts on your behalf only after you approve.</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Capability</th><th>What it looks like in practice</th></tr></thead>
+                <tbody>
+                  <tr><td>Morning brief</td><td>A short daily summary of the most important items across your connected apps, with next steps drafted</td></tr>
+                  <tr><td>Watch and flag</td><td>Checks connected accounts every few hours and messages you only when something needs you. You can tell it what to watch and how often.</td></tr>
+                  <tr><td>Delegated tasks</td><td>Send a message, typed or spoken, and it picks the apps and steps itself, from scheduling a meeting to a week-long project</td></tr>
+                  <tr><td>Build things</td><td>Briefs, docs, sheets, decks, dashboards, financial or sales forecasts, prototypes and small web apps</td></tr>
+                  <tr><td>Act with approval</td><td>Drafts emails, payments, contracts and deletions, shows exactly what it will do, then waits for Approve or Not now</td></tr>
+                  <tr><td>Buy for your business</td><td>Purchases through Stripe's Link (a virtual card, so your real number isn't shared) and Shop Pay checkout</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>How it works under the hood</h3>
+            <ol class="flow">
+              <li><div><strong>Your Claude context carries over.</strong> Memory, skills and connected apps from your Claude account are there from the first message. It can search past Claude chats, so you don't repeat yourself.</div></li>
+              <li><div><strong>One thread.</strong> Everything lives in a single ongoing conversation.</div></li>
+              <li><div><strong>Its own cloud computer.</strong> A virtual machine with its own browser runs the work, so your phone or laptop can be off.</div></li>
+              <li><div><strong>Periodic checks, not live monitoring.</strong> Every few hours, to protect your usage limits.</div></li>
+              <li><div><strong>Approval gate.</strong> Anything that sends, pays, signs or deletes stops for your OK.</div></li>
+              <li><div><strong>Notification.</strong> You hear back when the task is done or needs a review.</div></li>
+            </ol>
+
+            <h3>Connectors that matter most</h3>
+            <p>Duet can use the 6,000+ connectors and plugins in the <a href="https://claude.com/marketplace/connectors-plugins" target="_blank" rel="noopener">Claude Marketplace</a>. Anthropic's own examples:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>App</th><th>What Duet does with it</th></tr></thead>
+                <tbody>
+                  <tr><td>Gmail, Slack</td><td>Finds missed messages and drafts replies</td></tr>
+                  <tr><td>QuickBooks, Stripe</td><td>Finds unpaid invoices and drafts reminders</td></tr>
+                  <tr><td>Gusto</td><td>Prepares payroll with hours, bonuses and reimbursements filled in</td></tr>
+                  <tr><td>LinkedIn</td><td>Drafts a job posting and posts it after you edit and approve</td></tr>
+                  <tr><td>Docusign</td><td>Prepares agreements and sends them for signature</td></tr>
+                  <tr><td>HubSpot</td><td>Drafts follow-ups from contact and deal history</td></tr>
+                  <tr><td>Canva</td><td>Turns a product launch into a social campaign</td></tr>
+                  <tr><td>Shopify</td><td>Sets up, designs and manages a store</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>How it differs from the rest of Claude</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th></th><th>Claude (chat and tasks)</th><th>Claude Duet</th></tr></thead>
+                <tbody>
+                  <tr><td>Who starts</td><td>You open a chat</td><td>Duet messages you first</td></tr>
+                  <tr><td>Shape of work</td><td>You work alongside Claude in a session</td><td>You hand off by message and step away</td></tr>
+                  <tr><td>Where it runs</td><td>Main Claude app: desktop, web, mobile</td><td>Separate app on iOS and Android, plus claude.ai</td></tr>
+                  <tr><td>Files on your computer</td><td>Connected folders through the desktop app</td><td>Can't change them</td></tr>
+                  <tr><td>Best for</td><td>Deep, hands-on work you steer live</td><td>Ongoing triage, follow-through, background jobs</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 3 -->
+          <section id="getting-started">
+            <h2>Getting started</h2>
+            <p class="lead">Setup takes minutes because Duet inherits your Claude account. The real work is the first week of teaching it what matters to you.</p>
+
+            <h3>Before you get access</h3>
+            <ul class="checklist">
+              <li><input type="checkbox" aria-label="Done"><span>Join the waitlist on the <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">product page</a>. Invitations go out in waves.</span></li>
+              <li><input type="checkbox" aria-label="Done"><span>Audit the connectors on your Claude account. Duet inherits them on day one, so disconnect anything you don't want it reading.</span></li>
+              <li><input type="checkbox" aria-label="Done"><span>Tidy your Claude memory. Stale or wrong facts will shape its judgment.</span></li>
+              <li><input type="checkbox" aria-label="Done"><span>Write down the three things you'd hand off first.</span></li>
+            </ul>
+
+            <h3>Your first day</h3>
+            <ol class="flow">
+              <li><div><strong>Install</strong> the iOS or Android app, or open it on claude.ai on your computer.</div></li>
+              <li><div><strong>Introduce your priorities</strong> in one voice note: your role, your top 3 projects, the people whose messages always matter, and what you never want to be pinged about.</div></li>
+              <li><div><strong>Set the brief.</strong> Tell it when you want the morning brief and what goes in it.</div></li>
+              <li><div><strong>Hand it one real task</strong> that's annoying but low-risk, such as "find every email from the last two weeks waiting on my reply and draft responses."</div></li>
+              <li><div><strong>Review the drafts closely.</strong> Correct tone and priority in the thread; it learns from your corrections.</div></li>
+            </ol>
+
+            <h3>Your first week</h3>
+            <ul>
+              <li>Read every morning brief and tell it what was noise and what it missed.</li>
+              <li>Give it one bigger build (a dashboard, a deck, a forecast) to see the Make tab in action.</li>
+              <li>Check your usage on day 3 and day 7. Background checks and big builds count against your plan.</li>
+            </ul>
+          </section>
+
+          <!-- 4 -->
+          <section id="awesome-things">
+            <h2>Awesome things to do</h2>
+            <p class="lead">The best Duet jobs are recurring, span several apps, and end in a decision only you can make. Each example gives the message to send.</p>
+
+            <h3>Run your day</h3>
+            <div class="grid-examples">
+              <div class="ex">
+                <h4><span class="num">1</span>The walk-and-talk to-do dump</h4>
+                <p>Boris Cherny, who leads Claude Code, talks through his mental to-do list with Duet on walks instead of saving it for his desk.</p>
+                <p class="prompt">Voice note: here's everything on my mind this week. Sort it into do-today, delegate-to-you and park. Start on the delegate pile.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">2</span>The hand-off-and-leave evening report</h4>
+                <p>Chelsea Larsson hands Duet her to-do list before leaving to be with her kids; results wait in an evening report.</p>
+                <p class="prompt">I'm offline from 5 to 8. Work this list and give me one summary at 8:30: done, needs me, blocked.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">3</span>Calendar collision catcher</h4>
+                <p>Testers report Duet flagging a showing booked on the wrong day and a client call right before a flight, without being asked.</p>
+                <p class="prompt">Every evening, check tomorrow's calendar against my email for conflicts, travel, and meetings with no prep. Flag only real problems.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+            </div>
+
+            <h3>Prepare for high-stakes meetings</h3>
+            <div class="grid-examples">
+              <div class="ex">
+                <h4><span class="num">4</span>Auto meeting prep</h4>
+                <p class="prompt">For every external meeting on my calendar, prepare a one-page brief 2 hours before: who's attending, our last 3 interactions, open items, and 3 questions they'll likely ask.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">5</span>Executive readout builder</h4>
+                <p>You get a deck in Make with flagged slides, the same pattern as Anthropic's demo where Duet rebuilt a Series A deck and called out two slides for review.</p>
+                <p class="prompt">Build a 10-slide deck for Thursday's leadership review from the last month of project emails and the status doc. Mark the 2 slides you're least sure of.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+            </div>
+
+            <h3>Run the business side</h3>
+            <div class="grid-examples">
+              <div class="ex">
+                <h4><span class="num">6</span>Invoice chaser</h4>
+                <p class="prompt">Every Monday, check QuickBooks for invoices over 30 days, draft polite reminders, and queue them for my approval.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">7</span>Payroll prep</h4>
+                <p class="prompt">Prepare this period's Gusto payroll with hours, the Q4 bonuses and reimbursements. Show me the totals before anything runs.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">8</span>Contract pipeline</h4>
+                <p class="prompt">Take the redlined renewal from Northfield, summarize their changes against our standard terms, and prepare the Docusign envelope. Don't send.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+            </div>
+
+            <h3>Build things while you're away</h3>
+            <div class="grid-examples">
+              <div class="ex">
+                <h4><span class="num">9</span>A daily pulse dashboard</h4>
+                <p>In Anthropic's demo, Duet pulls point of sale, Shopify, CRM, support, payroll and bank data into one dashboard that refreshes before the brief, then spots a churn jump and proposes a two-week pricing test.</p>
+                <p class="prompt">Build me a dashboard of the 6 numbers I check every morning. Refresh it at 6 a.m. and tell me only when one moves more than 10%.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">10</span>Prototype overnight</h4>
+                <p>The Duet team uses it to schedule user interviews, partner on prototypes and ship code.</p>
+                <p class="prompt">Prototype a one-page web app that lets customers check order status by email. Have a working version for me to try by tomorrow morning.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">11</span>Forecast on demand</h4>
+                <p class="prompt">Build a 12-month sales forecast from HubSpot pipeline and last year's close rates. Give me base, low and high cases in a sheet.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+            </div>
+
+            <h3>For customer-facing architects and consultants</h3>
+            <div class="grid-examples">
+              <div class="ex">
+                <h4><span class="num">12</span>Customer-signal radar</h4>
+                <p class="prompt">Watch my email and Slack for any customer mentioning a blocker, an escalation or a competitor. Batch them into one note each afternoon with a suggested response.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">13</span>Follow-through keeper</h4>
+                <p class="prompt">After every customer meeting, draft the recap email with decisions and action items from my notes, and remind me 3 days before any action item is due.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+              <div class="ex">
+                <h4><span class="num">14</span>Weekly field-signal digest</h4>
+                <p class="prompt">Every Friday, summarize what I heard from customers this week into themes, with quotes and which accounts raised each. Make it a doc I can share with my leadership.</p>
+                <button class="copy" type="button">Copy</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 -->
+          <section id="best-practices">
+            <h2>Best practices</h2>
+            <p class="lead">Treat Duet like a capable new chief of staff: give it outcomes and boundaries, correct it early, and keep your hand on every irreversible step.</p>
+
+            <h3>Hand off outcomes, not steps</h3>
+            <div class="table-wrap">
+              <table class="wrap-first">
+                <thead><tr><th>Weak hand-off</th><th>Strong hand-off</th></tr></thead>
+                <tbody>
+                  <tr><td>"Look at my email"</td><td>"Find threads waiting on my reply for 3+ days and draft responses"</td></tr>
+                  <tr><td>"Make a deck"</td><td>"10 slides for Thursday's leadership review, from the status doc; flag the 2 weakest slides"</td></tr>
+                  <tr><td>"Keep an eye on invoices"</td><td>"Every Monday, list invoices over 30 days and queue reminders for my OK"</td></tr>
+                  <tr><td>"Help with hiring"</td><td>"Book all 3 finalists this week and draft the offer for whoever I pick"</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-of-thumb" aria-label="Parts of a strong hand-off">
+              <div>Outcome<span>what done looks like</span></div>
+              <div>Sources<span>which apps or docs</span></div>
+              <div>Deadline<span>by when</span></div>
+              <div>Stop point<span>"don't send", "show me first"</span></div>
+            </div>
+
+            <div class="two-col">
+              <div class="card">
+                <h4>Tune its judgment about interruptions</h4>
+                <ul>
+                  <li>Name what always matters (people, accounts, deadlines) and what never does (newsletters, FYI threads).</li>
+                  <li>Say how often you want to hear from it. One batched note beats ten pings.</li>
+                  <li>When a message was noise, say so in the thread. When it missed something, say that too.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Keep the approval habit honest</h4>
+                <ul>
+                  <li>Read every approval card: the recipient, the amount and the exact wording, not just the gist.</li>
+                  <li>Use "Not now" freely; it is the cheapest way to keep control.</li>
+                  <li>For anything going to customers or leadership, ask for a draft first.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Scope access deliberately</h4>
+                <ul>
+                  <li>Connect only the apps a job needs. You can disconnect any app later.</li>
+                  <li>Start with reading; add write paths (payroll, store, signing) once you trust its drafts.</li>
+                  <li>Keep sensitive personal data out of threads unless you explicitly want it sent.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Manage usage like a budget</h4>
+                <ul>
+                  <li>Background checks and large builds draw on the same limits as the rest of Claude.</li>
+                  <li>Ask for a batched digest where real-time doesn't matter.</li>
+                  <li>Schedule big builds for when you won't need Claude for other work.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Make work compound</h4>
+                <ul>
+                  <li>Keep one thread per life, not per task; Duet's value grows with context.</li>
+                  <li>Put recurring procedures into Claude skills so Duet runs them the same way every time.</li>
+                  <li>Turn one-off wins into standing instructions: "Do this every Friday."</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6 -->
+          <section id="limits">
+            <h2>Limits, safety and gotchas</h2>
+            <p class="lead">Duet is a research preview: strong at work triage and building, weaker at errands, and it can still misjudge urgency.</p>
+
+            <div class="two-col">
+              <div class="card">
+                <h4>Known limits</h4>
+                <ul>
+                  <li>It may misread a thread or miscalibrate what's urgent.</li>
+                  <li>It checks every few hours, so it can miss something that arrives between checks.</li>
+                  <li>Personal errands, such as booking tickets, are weaker than work tasks.</li>
+                  <li>It can't yet show you its browser while it works.</li>
+                  <li>It can't change files on your computer.</li>
+                  <li>It lives in its own app, separate from the main Claude app.</li>
+                  <li>Not on Team or Enterprise plans yet.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="callout no"><p><strong>What it will never do:</strong> even with your approval, Duet won't trade securities or move money between accounts.</p></div>
+                <div class="callout warn"><p><strong>What always needs your OK:</strong> sending a message, making a payment, signing a document, or deleting anything. It shows you exactly what it's about to do first.</p></div>
+              </div>
+            </div>
+
+            <h3>Built-in protections</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Protection</th><th>What it means for you</th></tr></thead>
+                <tbody>
+                  <tr><td>Credential isolation</td><td>Follows the Managed Agents design, so Duet never directly sees your passwords or sign-in tokens</td></tr>
+                  <tr><td>Action classifier</td><td>The auto mode classifier from Claude Code blocks steps you didn't ask for</td></tr>
+                  <tr><td>Prompt-injection defenses</td><td>From Anthropic's browser-use research, against hidden instructions in emails or pages</td></tr>
+                  <tr><td>Sensitive-info classifier</td><td>Rejects sharing card numbers and government IDs; health or finance details go out only when you explicitly say so</td></tr>
+                  <tr><td>Virtual card payments</td><td>Link pays with a virtual card, so your real card number isn't shared</td></tr>
+                  <tr><td>Adversarial testing</td><td>Red teams, an external penetration test, and the public bug bounty</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Details: <a href="https://claude.com/resources/articles/claude-duet-safety-privacy-and-security" target="_blank" rel="noopener">Claude Duet safety, privacy and security</a>.</p>
+
+            <h3>Gotchas to watch</h3>
+            <ul>
+              <li><strong>Inherited connectors:</strong> anything connected to your Claude account is visible to Duet from day one.</li>
+              <li><strong>Usage surprises:</strong> background checks and big builds can hit limits sooner than chat alone.</li>
+              <li><strong>Approval fatigue:</strong> the gate only protects you if you actually read the card.</li>
+              <li><strong>Work data on a personal plan:</strong> check your employer's policy before connecting work mail or Slack to a personal Pro, Max or Ultra account.</li>
+            </ul>
+          </section>
+
+          <!-- 7 -->
+          <section id="cheat-sheet">
+            <h2>Cheat sheet</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Situation</th><th>Message to send</th></tr></thead>
+                <tbody>
+                  <tr><td>Start of week</td><td>"What are the 5 things that matter most this week, and what can you take off my plate?"</td></tr>
+                  <tr><td>Before a meeting</td><td>"Prep me for my 2 p.m.: who, history, open items, likely questions."</td></tr>
+                  <tr><td>Inbox overload</td><td>"Find everything waiting on me, draft replies, batch them for approval."</td></tr>
+                  <tr><td>Stepping away</td><td>"I'm offline until 8. Work this list; one summary when I'm back."</td></tr>
+                  <tr><td>Too many pings</td><td>"Only message me for X, Y and Z. Batch everything else into the evening note."</td></tr>
+                  <tr><td>Big build</td><td>"Build [deck / dashboard / forecast] from [sources] by [time]. Flag what you're unsure of."</td></tr>
+                  <tr><td>Make it stick</td><td>"Do this every [day / Monday / Friday] from now on."</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout">
+              <p><strong>The rule of thumb:</strong> outcome + sources + deadline + stop point, then read every approval card.</p>
+            </div>
+          </section>
+
+          <!-- Sources -->
+          <section id="sources">
+            <h2>Sources</h2>
+            <ul class="sources">
+              <li><a href="https://claude.com/resources/articles/claude-duet" target="_blank" rel="noopener">Introducing Claude Duet</a>, Anthropic, October 21, 2026</li>
+              <li><a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">Claude Duet product page and FAQ</a>, Anthropic</li>
+              <li><a href="https://claude.com/resources/articles/claude-duet-safety-privacy-and-security" target="_blank" rel="noopener">Claude Duet safety, privacy and security</a>, Anthropic</li>
+              <li><a href="https://techcrunch.com/2026/10/22/claude-duet-app-is-anthropics-bet-on-agents/" target="_blank" rel="noopener">Claude Duet app is Anthropic's bet on agents</a>, TechCrunch, October 22, 2026</li>
+              <li><a href="https://www.datacamp.com/blog/claude-duet" target="_blank" rel="noopener">Claude Duet: features, how it works, and pricing</a>, DataCamp</li>
+            </ul>
+          </section>
+
+          <section id="related-content">
+            <h3>Related on this site</h3>
+            <ul>
+              <li><a href="/agentic/">Agentic AI hub</a></li>
+              <li><a href="/agentic/patterns/">Agentic design patterns library</a></li>
+              <li><a href="/agentic/design/system-1-models.html">System 1 models explained</a></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Spacing before footer -->
+    <br><br><br><br><br>
+
+    <!-- Dynamic Footer -->
+    <div id="footer"></div>
+
+    <!-- Load Header/Footer Script -->
+    <script src="https://vikasgoyal.github.io/headerfooter.js"></script>
+
+    <script>
+      // Copy buttons for example prompts
+      document.querySelectorAll('.duet .copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.previousElementSibling;
+          while (p && !p.classList.contains('prompt')) p = p.previousElementSibling;
+          if (!p) return;
+          var text = p.textContent.trim();
+          var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+          if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
+        });
+      });
+      // Highlight the current section in the contents rail
+      (function () {
+        var links = document.querySelectorAll('.duet .toc a');
+        if (!('IntersectionObserver' in window) || !links.length) return;
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              links.forEach(function (a) { a.classList.remove('active'); });
+              var a = map[e.target.id]; if (a) a.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        document.querySelectorAll('.duet section[id]').forEach(function (s) { if (map[s.id]) obs.observe(s); });
+      })();
+    </script>
+  </body>
+</html>
