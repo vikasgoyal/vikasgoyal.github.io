@@ -133,6 +133,8 @@ https://vikasgoyal.github.io/agentic/openresponses.html
 https://vikasgoyal.github.io/agentic/prebuildevals.html
 https://vikasgoyal.github.io/agentic/training-plan.html
 https://vikasgoyal.github.io/agentic/design/understanding-a2ui.html
+https://vikasgoyal.github.io/agentic/design/understanding-a2a.html
+https://vikasgoyal.github.io/agentic/design/understanding-mcp.html
 https://vikasgoyal.github.io/agentic/design/conversational_interfaces.html
 https://vikasgoyal.github.io/agentic/design/content-moderation-at-scale.html
 https://vikasgoyal.github.io/agentic/context/memory-reasoning-learning.html

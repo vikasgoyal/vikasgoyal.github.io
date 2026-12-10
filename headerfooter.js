@@ -1,3 +1,14 @@
+// Site search: header.html's Search button and the "/" shortcut. Scripts inside the fetched
+// header don't run (innerHTML), so load it from here. search.js loads its own CSS.
+(function loadSiteSearch() {
+    if (document.querySelector('script[data-site-search-js]')) return;
+    var s = document.createElement('script');
+    s.src = '/assets/search/search.js';
+    s.async = true;
+    s.setAttribute('data-site-search-js', '');
+    document.head.appendChild(s);
+})();
+
 document.addEventListener("DOMContentLoaded", function() {
     const headerTarget = document.getElementById('header') || document.getElementById('header-container');
     const footerTarget = document.getElementById('footer') || document.getElementById('footer-container');

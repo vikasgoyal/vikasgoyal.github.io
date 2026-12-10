@@ -28,3 +28,6 @@ md/
 *copy.html
 # Agent-readable Markdown twins of pages
 !agentic/*.md
+
+# Built in CI by tools/build-search-index.py
+search-index.json

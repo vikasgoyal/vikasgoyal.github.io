@@ -1,0 +1,441 @@
+/* Site search: header button + dialog panel. Uses styles.css tokens with fallbacks so it
+   also works on pages that don't load styles.css (pattern library, reports). */
+
+.site-search-btn {
+    --ss-line: var(--shell-line, rgba(18, 18, 18, 0.10));
+    --ss-ink: var(--shell-ink-soft, #505050);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 0.55rem 0 0.8rem;
+    border: 1px solid var(--ss-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ss-ink);
+    font: 600 0.92rem/1 var(--font-main, Inter, -apple-system, "Segoe UI", Roboto, sans-serif);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-search-btn:hover,
+.site-search-btn:focus-visible {
+    color: var(--primary-color, #000);
+    border-color: rgba(18, 18, 18, 0.22);
+    transform: translateY(-1px);
+}
+
+.site-search-btn:focus-visible {
+    outline: 2px solid var(--secondary-color, #0d6233);
+    outline-offset: 2px;
+}
+
+.site-search-btn svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.site-search-btn kbd,
+.site-search kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--shell-line, rgba(18, 18, 18, 0.12));
+    border-radius: 6px;
+    background: #f6f6f3;
+    color: var(--shell-ink-soft, #505050);
+    font: 600 0.78rem/1 var(--font-main, Inter, sans-serif);
+}
+
+/* Next to seven nav pills the label would wrap the header onto a second row. */
+@media (max-width: 1439px) {
+    .site-search-btn .ss-btn-label {
+        display: none;
+    }
+
+    .site-search-btn {
+        padding: 0 0.45rem 0 0.75rem;
+    }
+}
+
+/* ---- Dialog ---------------------------------------------------------------------- */
+
+.site-search {
+    --ss-line: var(--shell-line, rgba(18, 18, 18, 0.10));
+    --ss-ink: var(--text-color, #333);
+    --ss-soft: var(--shell-ink-soft, #505050);
+    --ss-green: var(--shell-green, #0f5d44);
+    --ss-blue: var(--shell-blue, #173c73);
+    --ss-tint: rgba(15, 93, 68, 0.07);
+    box-sizing: border-box;
+    width: min(720px, calc(100vw - 2rem));
+    max-height: min(680px, calc(100dvh - 12vh));
+    margin: 8vh auto auto;      /* styles.css zeroes all margins, so set it explicitly */
+    padding: 0;
+    border: 1px solid var(--ss-line);
+    border-radius: 24px;
+    background: #fff;
+    color: var(--ss-ink);
+    box-shadow: 0 30px 80px rgba(18, 18, 18, 0.22);
+    font-family: var(--font-main, Inter, -apple-system, "Segoe UI", Roboto, sans-serif);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+}
+
+.site-search[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.site-search::backdrop {
+    background: rgba(20, 24, 22, 0.38);
+    backdrop-filter: blur(3px);
+}
+
+.site-search *,
+.site-search *::before,
+.site-search *::after {
+    box-sizing: border-box;
+}
+
+.ss-bar,
+.ss-chips,
+.ss-status,
+.ss-foot {
+    flex: none;     /* only the result list should shrink or scroll */
+}
+
+.ss-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.ss-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--ss-line);
+}
+
+.ss-bar > svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--ss-soft);
+}
+
+.ss-input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0.35rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--primary-color, #000);
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.ss-input::placeholder {
+    color: #8a8a86;
+}
+
+.ss-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.ss-close {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.ss-close:focus-visible {
+    outline: 2px solid var(--secondary-color, #0d6233);
+    outline-offset: 2px;
+}
+
+.ss-close .ss-close-x {
+    display: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    color: var(--ss-soft);
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+/* ---- Section chips ------------------------------------------------------------------ */
+
+.ss-chips {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--ss-line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Fade the trailing edge so it reads as a scrollable row. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+.ss-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.ss-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 34px;
+    margin: 0;
+    padding: 0 0.8rem;
+    border: 1px solid var(--ss-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ss-soft);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.ss-chip:hover {
+    color: var(--primary-color, #000);
+    border-color: rgba(18, 18, 18, 0.24);
+}
+
+.ss-chip:focus-visible {
+    outline: 2px solid var(--secondary-color, #0d6233);
+    outline-offset: 2px;
+}
+
+.ss-chip[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(135deg, var(--ss-blue) 0%, var(--ss-green) 100%);
+    border-color: transparent;
+}
+
+.ss-chip .ss-count {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+}
+
+.ss-chip.is-empty:not([aria-pressed="true"]) {
+    opacity: 0.5;
+}
+
+/* ---- Results ------------------------------------------------------------------------ */
+
+.ss-status {
+    margin: 0;
+    padding: 0.7rem 1.25rem 0.25rem;
+    color: var(--ss-soft);
+    font-size: 0.86rem;
+}
+
+.ss-status:empty {
+    display: none;
+}
+
+.ss-results {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0.35rem 0.6rem 0.75rem;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.ss-results li {
+    margin: 0;
+    padding: 0;
+}
+
+.ss-results a {
+    display: block;
+    padding: 0.75rem 0.75rem 0.8rem;
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ss-results a:hover {
+    text-decoration: none;
+    background: rgba(18, 18, 18, 0.035);
+}
+
+.ss-results a:focus {
+    outline: none;
+}
+
+.ss-results [aria-selected="true"] a {
+    background: var(--ss-tint);
+    box-shadow: inset 0 0 0 1px rgba(15, 93, 68, 0.22);
+}
+
+.ss-where {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--ss-soft);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.ss-where b {
+    color: var(--ss-green);
+    font-weight: 600;
+}
+
+.ss-title {
+    display: block;
+    color: var(--primary-color, #000);
+    font-family: var(--font-heading, Merriweather, Georgia, serif);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ss-snippet {
+    display: -webkit-box;
+    margin-top: 0.3rem;
+    color: #4a4a48;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.site-search mark {
+    padding: 0 1px;
+    border-radius: 3px;
+    background: #fbe7a6;
+    color: inherit;
+}
+
+.ss-empty {
+    padding: 2rem 1.25rem 2.5rem;
+    color: var(--ss-soft);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.ss-foot {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.65rem 1.25rem;
+    border-top: 1px solid var(--ss-line);
+    background: #fafaf7;
+    color: var(--ss-soft);
+    font-size: 0.8rem;
+}
+
+.ss-foot span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.ss-foot kbd {
+    min-width: 1.3rem;
+    height: 1.3rem;
+    font-size: 0.72rem;
+}
+
+/* ---- Phones ------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+    .site-search {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .ss-bar {
+        padding: 0.6rem 0.5rem 0.6rem 1rem;
+    }
+
+    .ss-input {
+        font-size: 1rem;        /* 16px keeps iOS from zooming on focus */
+    }
+
+    .ss-close kbd {
+        display: none;
+    }
+
+    .ss-close .ss-close-x {
+        display: inline-grid;
+    }
+
+    .ss-chips {
+        padding: 0.6rem 1rem;
+    }
+
+    .ss-results {
+        padding: 0.25rem 0.35rem 1rem;
+    }
+
+    .ss-foot {
+        display: none;
+    }
+
+    .site-search-btn .ss-btn-label,
+    .site-search-btn kbd {
+        display: none;
+    }
+
+    .site-search-btn {
+        padding: 0 0.7rem;
+    }
+}
+
+@media (hover: none) {
+    .site-search-btn kbd,
+    .ss-foot {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-search-btn,
+    .ss-chip {
+        transition: none;
+    }
+
+    .site-search-btn:hover {
+        transform: none;
+    }
+}

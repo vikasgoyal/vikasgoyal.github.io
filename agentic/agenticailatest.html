@@ -1015,45 +1015,12 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/assets/site-shell.css">
 </head>
 <body>
     <a id="top"></a>
-    <!-- Top Navigation Bar -->
-    <div class="top-nav">
-        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
-            <span class="menu-icon">☰</span> Menu
-        </button>
-        <nav>
-            <ul id="mobile-nav-menu">
-                <li><a href="https://vikasgoyal.github.io/">Home</a></li>
-                <li><a href="https://vikasgoyal.github.io/blog/">Blog</a></li>
-                <li><a href="https://vikasgoyal.github.io/agentic" target="_blank">Agentic AI</a></li>
-                <li><a href="https://vikasgoyal.github.io/industries/index.html" target="_blank" style="color: #ffd700;">Industry AI</a></li>
-                <li><a href="https://vikasgoyal.github.io/startups/" target="_blank">Startups</a></li>
-                <li><a href="https://vikasgoyal.github.io/genai" target="_blank">Generative AI</a></li>
-                <li><a href="https://vikasgoyal.github.io/ecp/" target="_blank">ECP</a></li>
-                <li><a href="https://www.linkedin.com/in/vikasgoyal/" target="_blank">LinkedIn</a></li>
-            </ul>
-        </nav>
-    </div>
-    
-    <script>
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-nav-menu');
-            menu.classList.toggle('show');
-        }
-        
-        // Close menu when clicking on a link
-        document.querySelectorAll('.top-nav nav ul li a').forEach(link => {
-            link.addEventListener('click', () => {
-                const menu = document.getElementById('mobile-nav-menu');
-                if (menu.classList.contains('show')) {
-                    menu.classList.remove('show');
-                }
-            });
-        });
-    </script>
-    
+    <div class="site-shell-wrap" style="--site-shell-max:1200px"><div id="header-container"></div></div>
+
     <div class="container">
         <!-- Header -->
         <div class="header">
@@ -2355,5 +2322,7 @@
             <p>AI-generated content may require verification</p>
         </div>
     </div>
+    <div class="site-shell-wrap is-footer" style="--site-shell-max:1200px"><div id="footer-container"></div></div>
+    <script src="/headerfooter.js"></script>
 </body>
 </html>

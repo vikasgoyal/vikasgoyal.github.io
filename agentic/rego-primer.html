@@ -193,13 +193,14 @@ footer .in{max-width:1180px;margin:0 auto;padding:24px 16px}
   "isPartOf": {"@type": "CollectionPage", "name": "Agentic AI", "url": "https://vikasgoyal.github.io/agentic/"}
 }
 </script>
+<link rel="stylesheet" href="/assets/site-shell.css">
 </head>
 <body>
+<div class="site-shell-wrap" style="--site-shell-max:1180px"><div id="header-container"></div></div>
 
 <header class="topbar">
   <div class="in">
-    <a class="home" href="/">Vikas Goyal</a>
-    <span class="muted" style="font-size:14px">/ <a href="/agentic/">Agentic AI</a> / Rego primer</span>
+    <span class="muted" style="font-size:14px"><a href="/agentic/">Agentic AI</a> / Rego primer</span>
     <span class="sp"></span>
     <button class="theme-btn" id="themeBtn" type="button">Toggle theme</button>
   </div>
@@ -892,5 +893,7 @@ document.querySelectorAll(".tabs button").forEach(function(btn){
   evaluate();
 })();
 </script>
+<div class="site-shell-wrap is-footer" style="--site-shell-max:1180px"><div id="footer-container"></div></div>
+<script src="/headerfooter.js"></script>
 </body>
 </html>

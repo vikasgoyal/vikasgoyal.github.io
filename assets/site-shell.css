@@ -1,0 +1,182 @@
+/* Shared site header (header.html) and footer (footer.html) for pages that have their own
+   stylesheet instead of /styles.css. Header rules mirror styles.css; the footer brings its
+   own styles. Wrap each slot in .site-shell-wrap:
+
+     <div class="site-shell-wrap"><div id="header-container"></div></div>
+     ...
+     <div class="site-shell-wrap"><div id="footer-container"></div></div>
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap');
+
+.site-shell-wrap {
+    --shell-surface: rgba(255, 255, 255, 0.92);
+    --shell-line: rgba(18, 18, 18, 0.10);
+    --shell-green: #0f5d44;
+    --shell-blue: #173c73;
+    --shell-ink-soft: #505050;
+    --shell-shadow: 0 18px 44px rgba(18, 18, 18, 0.10);
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Merriweather', Georgia, 'Times New Roman', serif;
+    box-sizing: border-box;
+    max-width: var(--site-shell-max, 1200px);
+    margin: 0 auto;
+    padding: 20px max(16px, env(safe-area-inset-left, 0px)) 0;
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.site-shell-wrap *,
+.site-shell-wrap *::before,
+.site-shell-wrap *::after {
+    box-sizing: border-box;
+}
+
+.site-shell-wrap + .site-shell-wrap,
+.site-shell-wrap.is-footer {
+    padding-top: 0;
+    padding-bottom: 24px;
+}
+
+/* ---- Header (same as styles.css) -------------------------------------------------- */
+
+.site-shell-wrap .site-shell-header {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    position: static;
+}
+
+.site-shell-wrap .site-shell-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--shell-line);
+    border-radius: 28px;
+    background: var(--shell-surface);
+    box-shadow: var(--shell-shadow);
+}
+
+.site-shell-wrap .site-shell-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 0 1 270px;    /* let the tagline wrap so the nav stays on one row */
+    min-width: 220px;
+    color: #000;
+    text-decoration: none;
+}
+
+.site-shell-wrap .site-shell-brand:hover {
+    color: #000;
+    text-decoration: none;
+}
+
+.site-shell-wrap .site-shell-brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.site-shell-wrap .site-shell-brand-tagline {
+    font-size: 0.92rem;
+    color: var(--shell-ink-soft);
+}
+
+.site-shell-wrap .site-shell-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+}
+
+.site-shell-wrap .site-shell-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--shell-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--shell-ink-soft);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-shell-wrap .site-shell-nav a:hover,
+.site-shell-wrap .site-shell-nav a:focus {
+    color: #000;
+    text-decoration: none;
+    border-color: rgba(18, 18, 18, 0.22);
+    transform: translateY(-1px);
+}
+
+.site-shell-wrap .site-shell-nav .nav-highlight,
+.site-shell-wrap .site-shell-nav .nav-highlight:hover,
+.site-shell-wrap .site-shell-nav .nav-highlight:focus {
+    color: #fff;
+    background: linear-gradient(135deg, var(--shell-blue) 0%, var(--shell-green) 100%);
+    border-color: transparent;
+    box-shadow: 0 10px 22px rgba(23, 60, 115, 0.18);
+}
+
+/* ---- Footer: undo page-level element rules (footer, section, h2...) ---------------- */
+
+.site-shell-wrap .site-footer-shell {
+    border: 0;
+    padding: 0;
+    background: none;
+    font-size: 16px;
+}
+
+.site-shell-wrap .site-footer-grid {
+    margin: 0;
+    padding: 0;
+    scroll-margin-top: 0;
+}
+
+.site-shell-wrap .site-footer-card h2,
+.site-shell-wrap .site-footer-card h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    padding: 0;
+    border: 0;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+@media (max-width: 768px) {
+    .site-shell-wrap .site-shell-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .site-shell-wrap .site-shell-brand {
+        min-width: 0;
+    }
+
+    .site-shell-wrap .site-shell-nav {
+        justify-content: flex-start;
+    }
+}
+
+@media print {
+    .site-shell-wrap {
+        display: none;
+    }
+}
