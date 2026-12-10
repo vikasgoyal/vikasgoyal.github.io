@@ -30,6 +30,13 @@
     outline-offset: 2px;
 }
 
+/* Icon-only variant (no label or kbd inside), used on pages with their own nav. */
+.site-search-btn:not(:has(kbd)) {
+    justify-content: center;
+    min-width: 40px;
+    padding: 0 0.7rem;
+}
+
 .site-search-btn svg {
     width: 16px;
     height: 16px;

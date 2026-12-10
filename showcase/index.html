@@ -45,6 +45,8 @@
     .brand{font-weight:500;font-size:16px;text-decoration:none}
     .top nav{display:flex;gap:28px;font-size:15px;color:var(--muted)}
     .top nav a{text-decoration:none}
+    .top nav .top-search{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+    .top nav .top-search:hover{color:var(--ink);text-decoration:underline}
     .top nav a:hover{color:var(--ink);text-decoration:underline}
 
     .intro{padding:72px 0 56px}
@@ -80,7 +82,7 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="../">Vikas Goyal</a>
-      <nav aria-label="Site"><a href="../blog/">Writing</a><a href="../">Main site</a></nav>
+      <nav aria-label="Site"><a href="../blog/">Writing</a><a href="../">Main site</a><button type="button" class="top-search" data-site-search aria-keyshortcuts="/">Search</button></nav>
     </header>
 
     <main>
@@ -188,5 +190,6 @@
         document.getElementById('sunCity').textContent=bd<20?best[0]:'the open ocean near '+best[0]}
       update();setInterval(update,60000)})();
   </script>
+<script src="/assets/search/search.js" async></script>
 </body>
 </html>
