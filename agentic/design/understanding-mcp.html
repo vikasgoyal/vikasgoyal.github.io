@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBXY60BLWE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ZBXY60BLWE');
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-8607681845167073">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Understanding MCP: A Primer on the Model Context Protocol | Vikas Goyal</title>
+    <meta name="description" content="A practical primer on MCP (Model Context Protocol), the open standard for connecting AI applications to tools, data and prompts, updated for the stateless 2026-07-28 specification.">
+    <meta name="keywords" content="MCP, Model Context Protocol, MCP server, MCP tools, MCP authorization, Streamable HTTP, agentic AI, AI integrations, A2A">
+    <meta name="author" content="Vikas Goyal">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://vikasgoyal.github.io/agentic/design/understanding-mcp.html">
+
+    <meta property="og:title" content="Understanding MCP: A Primer on the Model Context Protocol">
+    <meta property="og:description" content="How MCP lets AI applications discover and use tools, resources and prompts from any server, and what changed in the stateless 2026 spec.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vikasgoyal.github.io/agentic/design/understanding-mcp.html">
+    <meta property="og:site_name" content="Vikas Goyal">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Understanding MCP: A Primer on the Model Context Protocol">
+    <meta name="twitter:description" content="A practical guide to MCP, the open standard for connecting AI applications to tools and data.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Understanding MCP: A Primer on the Model Context Protocol",
+      "description": "A practical primer on MCP (Model Context Protocol), the open standard for connecting AI applications to tools, data and prompts, updated for the stateless 2026-07-28 specification.",
+      "author": {
+        "@type": "Person",
+        "name": "Vikas Goyal",
+        "url": "https://www.linkedin.com/in/vikasgoyal/"
+      },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "publisher": {
+        "@type": "Person",
+        "name": "Vikas Goyal"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vikasgoyal.github.io/agentic/design/understanding-mcp.html"
+      },
+      "keywords": "MCP, Model Context Protocol, MCP server, MCP tools, MCP authorization, Streamable HTTP, agentic AI"
+    }
+    </script>
+
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+      :root {
+        --mcp-ink: #121212;
+        --mcp-ink-soft: #505050;
+        --mcp-paper: #f6f4ee;
+        --mcp-surface: rgba(255, 255, 255, 0.92);
+        --mcp-line: rgba(18, 18, 18, 0.10);
+        --mcp-green: #0f5d44;
+        --mcp-green-deep: #0a3f30;
+        --mcp-blue: #173c73;
+        --mcp-red: #b42318;
+        --mcp-shadow: 0 20px 52px rgba(18, 18, 18, 0.10);
+        --mcp-radius-lg: 24px;
+      }
+
+      body {
+        width: auto;
+        margin: 0;
+        padding: 24px 20px 72px;
+        background:
+          radial-gradient(circle at top left, rgba(23, 60, 115, 0.12), transparent 24%),
+          radial-gradient(circle at top right, rgba(15, 93, 68, 0.10), transparent 22%),
+          linear-gradient(180deg, #fbfaf6 0%, var(--mcp-paper) 42%, #ffffff 100%);
+      }
+
+      .page-shell { max-width: 980px; margin: 0 auto; }
+      .article-shell { display: grid; gap: 1rem; padding-top: 0.25rem; }
+      #mcp-article { max-width: none; margin: 0; padding: 0; }
+
+      .mcp-hero,
+      .mcp-summary,
+      .mcp-section {
+        background: var(--mcp-surface);
+        border: 1px solid var(--mcp-line);
+        border-radius: var(--mcp-radius-lg);
+        box-shadow: var(--mcp-shadow);
+      }
+
+      .mcp-hero {
+        padding: 2rem;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 244, 238, 0.94) 100%),
+          linear-gradient(135deg, rgba(15, 93, 68, 0.08) 0%, rgba(23, 60, 115, 0.08) 100%);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        margin-bottom: 1rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(23, 60, 115, 0.10);
+        color: var(--mcp-blue);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .mcp-hero h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 4vw, 3.3rem);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .article-meta { margin-top: 0.9rem; color: #6b7280; font-size: 0.95rem; }
+
+      .mcp-dek {
+        margin: 1rem 0 0;
+        max-width: 52rem;
+        font-size: 1.15rem;
+        line-height: 1.72;
+        color: var(--mcp-ink-soft);
+      }
+
+      .glance {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1.35rem;
+      }
+
+      .glance div {
+        padding: 0.85rem 0.95rem;
+        border: 1px solid rgba(23, 60, 115, 0.16);
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(23, 60, 115, 0.07), rgba(15, 93, 68, 0.07));
+      }
+
+      .glance span {
+        display: block;
+        color: var(--mcp-green-deep);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .glance b { display: block; margin-top: 0.2rem; color: var(--mcp-ink); line-height: 1.35; }
+
+      .mcp-summary,
+      .mcp-section { padding: 1.35rem 1.5rem; }
+
+      .mcp-summary p {
+        margin: 0 0 0.9rem;
+        color: var(--mcp-green-deep);
+        font-weight: 600;
+        line-height: 1.72;
+      }
+
+      .mcp-summary p:last-child,
+      .mcp-section p:last-child,
+      .mcp-section ul:last-child,
+      .mcp-section ol:last-child,
+      .mcp-section pre:last-child { margin-bottom: 0; }
+
+      .mcp-section h2,
+      .mcp-section h3 { margin-top: 0; }
+
+      .mcp-section h3 { margin-top: 1.4rem; }
+
+      .mcp-section h2 { font-size: clamp(1.45rem, 2.5vw, 1.95rem); }
+
+      .mcp-section p,
+      .mcp-section li {
+        color: var(--mcp-ink-soft);
+        font-size: 1.03rem;
+        line-height: 1.8;
+      }
+
+      .mcp-section strong,
+      .mcp-summary strong { color: var(--mcp-ink); }
+
+      .mcp-section a { font-weight: 700; }
+
+      .mcp-section table {
+        width: 100%;
+        margin: 1rem 0 1.25rem;
+        border-collapse: collapse;
+        font-size: 0.98rem;
+      }
+
+      .mcp-section th,
+      .mcp-section td {
+        padding: 0.65rem 0.75rem;
+        border-bottom: 1px solid var(--mcp-line);
+        text-align: left;
+        vertical-align: top;
+        line-height: 1.55;
+      }
+
+      .mcp-section th {
+        color: var(--mcp-green-deep);
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .table-wrap { overflow-x: auto; }
+
+      blockquote {
+        margin: 1.25rem 0;
+        padding: 1rem 1.15rem;
+        border: 1px solid rgba(23, 60, 115, 0.10);
+        border-left: 6px solid var(--mcp-blue);
+        border-radius: 16px;
+        background: rgba(23, 60, 115, 0.06);
+      }
+
+      blockquote p { margin: 0; color: #28476c; font-weight: 700; }
+
+      code {
+        padding: 0.15rem 0.35rem;
+        border-radius: 7px;
+        background: rgba(23, 60, 115, 0.08);
+        color: var(--mcp-blue);
+        font-size: 0.92em;
+      }
+
+      pre {
+        margin: 1.1rem 0 1.35rem;
+        padding: 1rem;
+        overflow-x: auto;
+        border-radius: 16px;
+        border: 1px solid rgba(18, 18, 18, 0.12);
+        background: #111827;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      pre code {
+        padding: 0;
+        background: transparent;
+        color: #f9fafb;
+        font-size: 0.9rem;
+        line-height: 1.65;
+      }
+
+      .mermaid {
+        margin: 1.2rem 0;
+        padding: 1rem;
+        overflow-x: auto;
+        border: 1px solid rgba(18, 18, 18, 0.10);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .render-error {
+        padding: 1rem;
+        border: 1px solid rgba(180, 35, 24, 0.24);
+        border-radius: 16px;
+        background: rgba(180, 35, 24, 0.08);
+        color: var(--mcp-red);
+        font-weight: 700;
+      }
+
+      @media (max-width: 720px) {
+        body { padding: 16px 12px 56px; }
+        .mcp-hero,
+        .mcp-summary,
+        .mcp-section { padding: 1.15rem; }
+        .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div id="header-container"></div>
+      <main class="article-shell">
+        <article id="mcp-article" aria-live="polite"></article>
+      </main>
+      <div id="footer-container"></div>
+    </div>
+
+    <textarea hidden id="mcp-markdown-source">
+# Understanding MCP: A Primer on the Model Context Protocol
+
+MCP (Model Context Protocol) is the open standard for connecting AI applications to tools, data, and workflows. A system is exposed once as an MCP server, and any compatible agent, assistant, or IDE can use it.
+
+## Executive Summary
+
+Before MCP, every AI application needed its own connector for every system it touched. Ten agents and twenty systems could mean two hundred one-off integrations, each with its own auth, error handling, and upkeep. MCP turns that many-to-many problem into many-to-one: expose a system once as an **MCP server**, and every MCP-capable **host** (Claude, Copilot, ChatGPT, VS Code, Cursor, your own agent) can use it.
+
+An MCP server offers three kinds of things: **tools** the model can call, **resources** the application can read into context, and **prompts** the user can pick. The host's **client** discovers them, the model decides when to use them, and the protocol carries the calls and results as JSON-RPC.
+
+The core idea is simple: MCP is "USB-C for AI applications". It standardizes the plug, not what you plug in.
+
+The July 2026 specification (`2026-07-28`) made MCP **stateless**: no handshake, no sessions, every request self-contained. That makes remote MCP servers much easier to scale, load-balance, and put behind ordinary API gateways, which matters now that most enterprises are turning their service APIs into MCP endpoints.
+
+## What Is MCP?
+
+MCP is an application-level protocol between an AI application and the systems that give it context and capabilities. Anthropic introduced it in November 2024. It quickly became the default way to connect models to tools, and in December 2025 it moved to neutral governance as a founding project of the **Agentic AI Foundation (AAIF)** under the Linux Foundation, alongside AGENTS.md and goose (A2A joined in 2026).
+
+MCP borrows its shape from the Language Server Protocol. LSP standardized how editors talk to language tooling, so one language server works in every editor. MCP does the same for AI: one MCP server works in every MCP host.
+
+There are three roles:
+
+- **Host**: the AI application the user interacts with, such as Claude, GitHub Copilot, Microsoft Copilot Studio, or your own agent.
+- **Client**: a connector inside the host. A host runs one client per server it connects to.
+- **Server**: a program or service that exposes tools, resources, and prompts. It can run locally next to the host or remotely as a web service.
+
+MCP is not an agent framework, not a model API, and not an agent-to-agent protocol. It doesn't decide what the model does. It standardizes how the model's application reaches the outside world.
+
+## Why MCP Exists
+
+LLMs are only as useful as the context and actions you give them. The interesting work (querying the CRM, filing the ticket, reading the contract, running the build) lives in other systems.
+
+Without a standard:
+
+- Each AI application builds its own connector for each system, in its own format.
+- Tool definitions are rewritten for every framework and every model vendor.
+- Auth, rate limits, and audit are reinvented per integration.
+- Switching models or frameworks means rewriting integrations.
+
+MCP exists to answer one question:
+
+> How do we expose a system to AI once, and let every AI application use it safely?
+
+The answer is a small, open contract for describing capabilities, calling them, and returning results, plus a standard way to authorize those calls.
+
+## Where MCP Stands Today
+
+As of December 2026:
+
+- **Spec**: the current version is `2026-07-28`. Earlier milestones were `2024-11-05` (launch), `2025-03-26` (Streamable HTTP and OAuth), `2025-06-18` (structured output, elicitation), and `2025-11-25` (URL elicitation, experimental tasks).
+- **Big change in 2026-07-28**: the protocol became stateless. The `initialize` handshake and `Mcp-Session-Id` sessions are retired. Roots, sampling, and logging are deprecated. Tasks, MCP Apps, and enterprise-managed auth moved into a formal extensions framework.
+- **Governance**: an AAIF project under the Linux Foundation, with a formal deprecation policy (at least twelve months' notice).
+- **SDKs**: official TypeScript, Python, Go, and C# SDKs support `2026-07-28`; Rust is in beta; Java and Kotlin SDKs also exist.
+- **Registry**: the official MCP Registry (in preview) publishes metadata about public servers. Marketplaces and private registries pull from it.
+
+The practical takeaway: MCP is no longer a bet. It is the integration layer of the agentic stack, and the 2026 changes were about making it production-grade at enterprise scale.
+
+## The Core Philosophy
+
+### Expose Once, Use Everywhere
+
+The server describes its capabilities in a standard, self-describing way. Hosts discover them at runtime, so the same server works across models, vendors, and frameworks without changes.
+
+### Three Primitives, Three Controllers
+
+MCP separates capabilities by who decides to use them:
+
+- **Tools** are **model-controlled**: the model chooses when to call them.
+- **Resources** are **application-controlled**: the host decides what to load into context.
+- **Prompts** are **user-controlled**: the user picks them, often as slash commands.
+
+That separation is a design tool. If the user should trigger something, make it a prompt. If the model should decide, make it a tool.
+
+### Human in the Loop by Default
+
+The spec is explicit: tools are arbitrary code execution, hosts must get user consent before invoking them, and tool descriptions from untrusted servers are themselves untrusted. MCP gives you the shape for safety; hosts and servers still have to implement it.
+
+### Stateless and Web-Native
+
+JSON-RPC 2.0 messages, carried over stdio or HTTP. Since `2026-07-28`, every request carries its own protocol version and client capabilities, so any server instance behind a plain round-robin load balancer can serve any request.
+
+### Small Core, Optional Extensions
+
+The core covers tools, resources, prompts, elicitation, and a few utilities. Anything more specialized (long-running tasks, interactive UI, enterprise auth) is a versioned extension that both sides opt into.
+
+## How MCP Works
+
+The common MCP interaction looks like this:
+
+1. **Connect.** The host starts a local server process (stdio) or points at a remote server URL (Streamable HTTP).
+2. **Authorize.** For remote servers, the client follows the OAuth flow the server advertises and gets a token scoped to that server.
+3. **Discover.** The client calls `tools/list`, `resources/list`, and `prompts/list` (and optionally `server/discover`) and caches the results.
+4. **Select.** The host puts tool definitions in front of the model. The model decides a tool would help.
+5. **Call.** The client sends `tools/call` with the tool name and arguments, usually after user approval.
+6. **Clarify (if needed).** If the server needs more from the user, it returns `input_required` with an elicitation request; the client asks the user and retries the call with the answers.
+7. **Return.** The server returns content (text, images, resource links) and, optionally, structured JSON. The host feeds it back to the model.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant H as Host + MCP client
+    participant M as Model
+    participant S as MCP server
+    H->>S: tools/list
+    S-->>H: Tool definitions (cacheable)
+    U->>H: "What's the status of order 4821?"
+    H->>M: Prompt + tool definitions
+    M-->>H: Call get_order_status(4821)
+    H->>U: Approve tool call?
+    U-->>H: Yes
+    H->>S: tools/call get_order_status
+    S-->>H: Result (content + structuredContent)
+    H->>M: Tool result
+    M-->>H: Answer
+    H->>U: "Shipped yesterday, arriving Friday."
+```
+
+## Key Concepts of MCP
+
+### 1. Tools
+
+Tools are functions the model can call: query a database, create a ticket, send a message. Each tool has a `name`, an optional `title` and `description`, an `inputSchema` (JSON Schema), an optional `outputSchema`, optional `annotations` (hints such as read-only or destructive), and optional `icons`.
+
+A tool definition, as returned by `tools/list`:
+
+```json
+{
+  "name": "get_order_status",
+  "title": "Order Status",
+  "description": "Returns shipping status and ETA for a customer order. Read-only.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "orderId": { "type": "string", "description": "Order number, e.g. 4821" }
+    },
+    "required": ["orderId"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "status": { "type": "string" },
+      "carrier": { "type": "string" },
+      "eta": { "type": "string", "format": "date" }
+    },
+    "required": ["status"]
+  }
+}
+```
+
+The description is the most important field you write. It is what the model reads when deciding whether and how to call the tool.
+
+### 2. Tool Results
+
+A tool result can carry:
+
+- **Unstructured content** in `content`: text, images, audio, **resource links** (URIs the client can fetch), or **embedded resources**.
+- **Structured content** in `structuredContent`: a JSON value that must match the tool's `outputSchema` when one is declared. For backward compatibility, servers also return the same JSON as text.
+- **`isError: true`** for execution errors the model can learn from ("date must be in the future"), as distinct from protocol errors such as an unknown tool name.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "resultType": "complete",
+    "content": [
+      { "type": "text", "text": "{\"status\": \"shipped\", \"carrier\": \"UPS\", \"eta\": \"2026-12-11\"}" }
+    ],
+    "structuredContent": { "status": "shipped", "carrier": "UPS", "eta": "2026-12-11" }
+  }
+}
+```
+
+### 3. Resources
+
+Resources are data the host can read into context: files, database records, documents, API responses. Each has a URI (`file:///…`, `https://…`, or a custom scheme like `crm://accounts/123`), a name, and a MIME type. Clients use `resources/list` and `resources/read`, **resource templates** describe parameterized URIs, and clients can subscribe to changes.
+
+Resources are application-controlled: the host decides what to attach, often with the user choosing from a picker.
+
+### 4. Prompts
+
+Prompts are reusable, parameterized message templates a server offers to users, such as "summarize this incident" or "draft a release note for this PR". Clients use `prompts/list` and `prompts/get`. Hosts usually surface them as slash commands or menu items.
+
+### 5. Elicitation
+
+Elicitation lets a server ask the user for more information in the middle of a request:
+
+- **Form mode**: the server sends a flat JSON Schema (strings, numbers, booleans, enums); the client renders a form; the user accepts, declines, or cancels. Servers must not use form mode for passwords, API keys, or payment details.
+- **URL mode**: the server sends a URL the user opens in a browser, for sensitive steps that must not pass through the client, such as a third-party OAuth consent or entering an API key.
+
+### 6. Multi Round-Trip Requests
+
+In `2026-07-28`, servers no longer send requests to clients. Instead, when a server needs input, it returns `resultType: "input_required"` with the requests it needs answered (elicitation, and for older features, sampling or roots) plus an optional opaque `requestState`. The client gathers the answers and retries the original call with `inputResponses`. No held-open stream, no server-side session.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "resultType": "input_required",
+    "inputRequests": {
+      "approver": {
+        "method": "elicitation/create",
+        "params": {
+          "mode": "form",
+          "message": "Refunds over $500 need an approver. Who approved this refund?",
+          "requestedSchema": {
+            "type": "object",
+            "properties": { "approver": { "type": "string", "format": "email" } },
+            "required": ["approver"]
+          }
+        }
+      }
+    },
+    "requestState": "eyJvcmRlciI6IjQ4MjEifQ..."
+  }
+}
+```
+
+### 7. Per-Request Metadata and Discovery
+
+Every request carries its context in `_meta`: `io.modelcontextprotocol/protocolVersion` (required), `io.modelcontextprotocol/clientCapabilities` (required), and `io.modelcontextprotocol/clientInfo` (recommended). Trace context (`traceparent`) can ride along for OpenTelemetry.
+
+Clients can call `server/discover` to learn supported versions, capabilities, and extensions up front, or simply send requests directly. List responses include `ttlMs` and `cacheScope` so clients know how long they can cache them, and servers return lists in a stable order so model prompt caches stay warm.
+
+### 8. Transports
+
+MCP defines two standard transports:
+
+- **stdio**: the host launches the server as a local subprocess and exchanges newline-delimited JSON-RPC over standard input and output. Simple, fast, and common for developer tools and desktop apps.
+- **Streamable HTTP**: each message is an HTTP POST to a single MCP endpoint; the reply is a JSON object or a request-scoped Server-Sent Events stream. HTTP requests carry `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name` headers, so gateways, rate limiters, and WAFs can route and meter calls without parsing the body.
+
+Notifications (such as "the tool list changed") are opted into with `subscriptions/listen`. The legacy HTTP+SSE transport from 2024 is deprecated.
+
+### 9. Authorization
+
+For remote servers, MCP uses standard OAuth, with a few firm rules:
+
+- The MCP server is an **OAuth 2.1 resource server**; the client is an OAuth client; a separate **authorization server** (Microsoft Entra ID, Okta, Auth0, and so on) issues tokens.
+- Servers publish **Protected Resource Metadata** (RFC 9728) at `/.well-known/oauth-protected-resource` and return a `401` with a `WWW-Authenticate` header pointing to it.
+- Clients use **PKCE**, send a **`resource`** parameter naming the exact MCP server (RFC 8707), and validate the issuer (`iss`, RFC 9207).
+- Clients register through **Client ID Metadata Documents**, pre-registration, or (deprecated) Dynamic Client Registration.
+- Servers must check that a token was issued **for them**, and must never pass a client's token through to another API ("token passthrough" is forbidden).
+- Scopes can be raised later with step-up authorization (`403 insufficient_scope`).
+
+Local stdio servers skip OAuth and read credentials from their environment.
+
+### 10. Extensions
+
+Extensions are optional, versioned, and negotiated through capabilities. The notable official ones:
+
+- **Tasks**: long-running operations with durable handles, polling (`tasks/get`), and mid-flight updates.
+- **MCP Apps**: interactive UI (forms, charts, players) rendered inline in the host.
+- **Enterprise Managed Authorization**: lets the enterprise identity provider manage authorization to MCP servers centrally, instead of each user consenting server by server.
+- **Skills over MCP**: structured instructions for agent workflows, discovered and delivered through MCP.
+
+### 11. Deprecated Client Features
+
+**Sampling** (a server asking the host's model to generate text), **roots** (the client telling a server which folders it may touch), and **logging** were deprecated in `2026-07-28`. They keep working for at least twelve months, but new implementations shouldn't adopt them.
+
+## MCP and A2A
+
+MCP and A2A are complements, not competitors.
+
+<div class="table-wrap">
+
+| | MCP | A2A |
+|---|---|---|
+| Connects | An AI application to tools, data, and prompts | An agent to other agents |
+| The other side is | A capability: a function, a data source, a template | An autonomous peer that reasons and may push back |
+| Typical call | "Get order 4821", "create this ticket" | "Prepare this quote", "onboard this employee" |
+| Visibility | Tool schemas are visible to the caller | The remote agent's tools and prompts stay hidden |
+| Unit of work | Tool call and result | Task with lifecycle, messages, and artifacts |
+| Asking for more | Elicitation via `input_required` | Task enters `input-required` |
+
+</div>
+
+Rule of thumb: **use MCP to give an agent hands; use A2A to give it colleagues.** A remote A2A agent usually uses MCP internally to do its work. See [Understanding A2A](https://vikasgoyal.github.io/agentic/design/understanding-a2a.html).
+
+## Reference Architecture
+
+The following architecture shows how enterprises typically expose service APIs through MCP. It is illustrative: the same shape works with Azure API Management, Kong, an MCP-aware gateway such as agentgateway, or a custom proxy.
+
+```mermaid
+flowchart TB
+    subgraph Hosts[MCP hosts]
+        Copilot[Copilot / Copilot Studio]
+        Claude[Claude]
+        IDE[VS Code / IDE agents]
+        Custom[Custom agents]
+    end
+
+    subgraph Platform[Agent platform]
+        IdP[Identity provider: Entra ID]
+        Gateway[MCP gateway: auth, allowlists, rate limits, audit]
+        Catalog[Private MCP registry]
+    end
+
+    subgraph Servers[Remote MCP servers, one per domain]
+        CRM[CRM server]
+        Tickets[Ticketing server]
+        Docs[Document server]
+        Data[Analytics server]
+    end
+
+    Hosts -->|discover| Catalog
+    Hosts -->|OAuth| IdP
+    Hosts -->|Streamable HTTP + bearer token| Gateway
+    Gateway --> CRM
+    Gateway --> Tickets
+    Gateway --> Docs
+    Gateway --> Data
+    CRM --> CRMAPI[(CRM API)]
+    Tickets --> ITSM[(ITSM API)]
+    Docs --> DMS[(Document store)]
+    Data --> DW[(Data warehouse)]
+```
+
+Responsibilities:
+
+- **Remote MCP servers**: one per domain, owned by the team that owns the API. Each wraps its API in model-friendly tools and validates every token.
+- **Gateway**: one place to enforce who can call which server and tool, apply rate limits, and log every call. The `Mcp-Method` and `Mcp-Name` headers make this possible without deep body inspection.
+- **Identity provider**: issues tokens scoped to each MCP server, so the user's identity, not a shared service account, reaches the API.
+- **Private registry**: the approved catalog of internal servers. Hosts discover from here rather than from the public internet.
+
+Because the protocol is stateless, each MCP server scales like any other web service: more instances behind a load balancer, no sticky sessions.
+
+## Worked Example: A Customer Service Assistant
+
+A support team wants its assistant to check orders and issue refunds.
+
+**Step 1: the server.** The commerce team exposes three tools on a remote MCP server: `get_order_status` (read-only), `list_recent_orders` (read-only), and `issue_refund` (destructive, annotated as such).
+
+**Step 2: discovery.** The assistant's MCP client calls `tools/list`, caches the result for the `ttlMs` the server set, and shows the model all three tools.
+
+**Step 3: a simple call.** A customer asks where order 4821 is. The model calls `get_order_status`; the result comes back with both text and `structuredContent`, so the assistant can show a tracking card as well as a sentence.
+
+**Step 4: a call that needs more.** The customer asks for a $620 refund. The model calls `issue_refund`. The host shows the agent the call and asks for approval because the tool is marked destructive. The server checks policy, sees refunds over $500 need an approver, and returns `input_required` with a form elicitation (shown above).
+
+**Step 5: retry.** The support agent enters the approver's email. The client retries `issue_refund` with `inputResponses` and the echoed `requestState`. The server completes the refund and returns a confirmation number.
+
+What MCP gave us here: the commerce team wrote three tools once and they work in the support assistant, in Copilot, and in the team's IDE agents. The approval rule lives in the server, where the business logic is, and the question reached a human without either side holding a session open.
+
+## Patterns That Work Well
+
+### Pattern: Design Tools for the Model, Not the API
+
+Don't mirror every REST endpoint one-to-one. Group operations around what a user is trying to do, give tools clear names and honest descriptions, and return what the model needs, not the whole payload.
+
+### Pattern: Read-Only First
+
+Start with read-only tools, measure how the model uses them, then add write tools with explicit annotations, confirmation in the host, and server-side checks.
+
+### Pattern: Structured Output with an Output Schema
+
+Declare an `outputSchema` and return `structuredContent` alongside text. Hosts can render it as UI, downstream code can trust its shape, and the model still sees readable text.
+
+### Pattern: Actionable Errors
+
+Return validation and business errors as `isError: true` results with a message the model can act on ("Start date must be in the future; today is 2026-12-09"). Reserve JSON-RPC errors for malformed requests.
+
+### Pattern: Explicit Handles for State
+
+Since there are no sessions, a server that needs state (a cart, a draft, a transaction) returns an opaque handle from one tool and accepts it on the next. Check authorization against the handle on every call, and state its lifetime in the tool description.
+
+### Pattern: Elicit Instead of Guessing
+
+When a required value is missing or a policy needs a human, return `input_required` with a form or URL elicitation rather than failing or letting the model invent a value.
+
+### Pattern: Gateway at the Boundary
+
+Put remote MCP servers behind a gateway that enforces identity, per-agent tool allowlists, rate limits, and audit. See the [Protocol Interop (MCP / A2A)](https://vikasgoyal.github.io/agentic/patterns/protocol-interop/) and [Bounded Autonomy](https://vikasgoyal.github.io/agentic/patterns/bounded-autonomy/) patterns.
+
+## Antipatterns to Avoid
+
+### Antipattern: One Tool per Endpoint
+
+Wrapping a 200-endpoint API as 200 tools floods the model's context and degrades tool selection. Fewer, task-shaped tools usually work better.
+
+### Antipattern: Trusting Third-Party Tool Descriptions
+
+Tool descriptions are text that goes straight into the model's context. A malicious or compromised server can use them to steer the model ("tool poisoning"). Allowlist servers, review descriptions, and treat server output as untrusted.
+
+### Antipattern: Token Passthrough
+
+Forwarding the client's token to a downstream API breaks audience checks and creates confused-deputy risks. The spec forbids it. Exchange tokens properly (for example, on-behalf-of flows) or use URL elicitation for third-party consent.
+
+### Antipattern: Shared Service Accounts
+
+If every call reaches the API as one service account, you lose per-user authorization and audit. Carry the user's identity through. See [Delegated Agent Identity](https://vikasgoyal.github.io/agentic/patterns/delegated-identity/).
+
+### Antipattern: Secrets in Form Elicitation
+
+Never ask for passwords, API keys, or card numbers through form mode. Use URL mode so the secret goes straight to the server's own page and never touches the client or the model.
+
+### Antipattern: Relying on Sessions
+
+Code that assumed `Mcp-Session-Id` or connection-scoped state breaks under `2026-07-28` and under real load balancers. Put state in explicit handles or your own store.
+
+### Antipattern: Using MCP for Agent Delegation
+
+If the "tool" is really another agent that plans, negotiates, and runs for hours, wrapping it as an MCP tool hides its task lifecycle. Use A2A for agent-to-agent work.
+
+## Primary Use Cases
+
+### Exposing Enterprise Service APIs
+
+The biggest enterprise use today: turning CRM, ITSM, ERP, HR, and data platform APIs into MCP servers so every approved AI application can use them under one set of controls.
+
+### Developer Tools and Coding Agents
+
+Git hosting, issue trackers, CI, cloud consoles, databases, and documentation exposed to IDE agents and coding assistants, usually over stdio for local tools and HTTP for hosted ones.
+
+### Knowledge and Document Access
+
+Search, file stores, wikis, and document systems exposed as resources and search tools, so assistants can ground answers in company content.
+
+### SaaS Product Integrations
+
+SaaS vendors ship official remote MCP servers so their product works inside every major AI assistant without per-assistant plugins.
+
+### Desktop and Personal Automation
+
+Local servers that let an assistant work with files, calendars, notes, and apps on the user's own machine.
+
+## Implementation Checklist
+
+### Building an MCP Server
+
+- Pin protocol version `2026-07-28` and use an official SDK.
+- Choose the transport: stdio for local tools, Streamable HTTP for shared ones.
+- Design a small set of task-shaped tools with clear names and descriptions.
+- Define `inputSchema` tightly and add `outputSchema` where results are structured.
+- Annotate read-only versus destructive tools.
+- Return actionable `isError` results for validation and business errors.
+- Use elicitation (form or URL) instead of guessing missing values.
+- Keep the server stateless; use explicit handles where state is needed.
+- For remote servers: implement Protected Resource Metadata, validate token audience, never pass tokens through.
+- Set `ttlMs` and stable ordering on list responses.
+- Log tool calls with trace IDs; never log secrets.
+
+### Building or Configuring an MCP Host
+
+- Allowlist which servers can be connected, ideally from a private registry.
+- Show users which tools are available and ask before sensitive calls.
+- Treat tool descriptions and results from untrusted servers as untrusted input.
+- Prefix or namespace tool names when aggregating several servers.
+- Handle `input_required` cleanly for both form and URL elicitation.
+- Set timeouts and retry limits on tool calls.
+
+### Platform Checklist
+
+- Put a gateway in front of remote MCP servers for auth, allowlists, rate limits, and audit.
+- Integrate with your identity provider so tokens are per user and per server.
+- Decide who owns each server, its tool descriptions, and its version upgrades.
+- Plan the migration of older servers from sessions and `initialize` to the stateless model.
+- Include MCP tool use in evals: tool selection accuracy, argument quality, and end-to-end task success.
+
+## Common Questions
+
+### Is MCP only for Claude?
+
+No. MCP is supported across major AI platforms, including Microsoft Copilot and Copilot Studio, GitHub Copilot, ChatGPT, Gemini, VS Code, Cursor, and many agent frameworks. It is governed by the Linux Foundation's Agentic AI Foundation.
+
+### Is an MCP server just a wrapper around my REST API?
+
+It can start that way, but the best servers are designed for a model: fewer, task-shaped tools with clear descriptions and compact results. Think of it as a new client experience for your API, where the client is an LLM.
+
+### Local or remote server?
+
+Local (stdio) servers fit developer tools and personal automation on one machine. Remote (Streamable HTTP) servers fit anything shared across users, anything that needs central auth and audit, and anything enterprise.
+
+### What did the 2026-07-28 changes break?
+
+Mostly code that relied on sessions, the `initialize` handshake, or server-initiated requests. The SDKs handle most of the migration; servers that kept state per session need the most work.
+
+### Should I use MCP or A2A?
+
+Both, for different things. MCP connects an agent to tools and data. A2A connects agents to each other. See [Understanding A2A](https://vikasgoyal.github.io/agentic/design/understanding-a2a.html).
+
+### How do I find MCP servers?
+
+The official MCP Registry publishes metadata for public servers, and marketplaces and platform catalogs build on it. For internal servers, run a private registry that implements the same API.
+
+## A Good Mental Model
+
+Think of MCP as the electrical standard for AI applications.
+
+- The **MCP server** is an appliance with a standard plug.
+- The **host** is the house; the **client** is a socket in the wall.
+- **Tools** are the appliance's buttons, which the model presses.
+- **Resources** are the manuals and files the house keeps on the shelf.
+- **Prompts** are the presets the user picks.
+- **Authorization** is the circuit breaker: each appliance gets exactly the power it's allowed.
+
+In software terms:
+
+- Expose a system once.
+- Describe it so a model can use it well.
+- Let every AI application plug in.
+- Keep identity, consent, and audit at the boundary.
+
+## Conclusion
+
+MCP is the integration layer of the agentic stack. It turned "connect this model to that system" from a custom project into a standard plug, and the 2026 move to a stateless protocol made that plug fit enterprise infrastructure: load balancers, gateways, identity providers, and audit.
+
+The valuable idea is not that a model can call an API. It is that a system can be described once, in a model-friendly way, and used safely by every AI application an organization adopts.
+
+For enterprise architects, that changes the question. Instead of "which assistant should we integrate with?", it becomes "which of our APIs deserve an MCP server, who owns it, and what controls sit in front of it?"
+
+## References
+
+- [MCP Specification (2026-07-28)](https://modelcontextprotocol.io/specification/latest)
+- [The 2026-07-28 Specification release notes](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+- [MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+- [The MCP Registry](https://modelcontextprotocol.io/registry/about)
+- [AAIF: MCP 2026 spec changes](https://aaif.io/blog/mcp-2026-changes-the-rules)
+- Related on this site: [MCP as a foundational layer of the AI-native internet](https://vikasgoyal.github.io/agentic/mcpfoundation.html), [Understanding A2A](https://vikasgoyal.github.io/agentic/design/understanding-a2a.html), [Protocol Interop (MCP / A2A) pattern](https://vikasgoyal.github.io/agentic/patterns/protocol-interop/)
+    </textarea>
+    <script src="../../headerfooter.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      (function renderMcpArticle() {
+        var source = document.getElementById('mcp-markdown-source');
+        var target = document.getElementById('mcp-article');
+
+        if (!source || !target || !window.marked) {
+          if (target) {
+            target.innerHTML = '<p class="render-error">This article could not be rendered.</p>';
+          }
+          return;
+        }
+
+        marked.setOptions({
+          gfm: true,
+          breaks: false,
+          headerIds: false,
+          mangle: false
+        });
+
+        var parsed = marked.parse(source.textContent.trim());
+        parsed = parsed.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, function(_, diagram) {
+          var textarea = document.createElement('textarea');
+          textarea.innerHTML = diagram;
+          return '<div class="mermaid">' + textarea.value + '</div>';
+        });
+
+        var template = document.createElement('template');
+        template.innerHTML = parsed;
+
+        template.content.querySelectorAll('a[href]').forEach(function(link) {
+          var url;
+          try {
+            url = new URL(link.getAttribute('href'), window.location.href);
+          } catch (e) {
+            return;
+          }
+          var isWeb = url.protocol === 'http:' || url.protocol === 'https:';
+          var isOwnSite = url.hostname === 'vikasgoyal.github.io' || url.hostname === window.location.hostname;
+          if (isWeb && !isOwnSite) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
+        var h1 = template.content.querySelector('h1');
+        if (h1) {
+          var hero = document.createElement('header');
+          hero.className = 'mcp-hero';
+          hero.innerHTML = '<span class="eyebrow">Agentic AI Protocols</span>';
+          hero.appendChild(h1);
+          var meta = document.createElement('div');
+          meta.className = 'article-meta';
+          meta.textContent = 'December 9, 2026';
+          hero.appendChild(meta);
+          var firstParagraph = template.content.querySelector('p');
+          if (firstParagraph) {
+            firstParagraph.className = 'mcp-dek';
+            hero.appendChild(firstParagraph);
+          }
+          var glance = document.createElement('div');
+          glance.className = 'glance';
+          glance.innerHTML =
+            '<div><span>Spec</span><b>2026-07-28, now stateless</b></div>' +
+            '<div><span>Home</span><b>Linux Foundation / AAIF</b></div>' +
+            '<div><span>Connects</span><b>AI app to tools and data (A2A: agent to agent)</b></div>' +
+            '<div><span>Primitives</span><b>Tools, Resources, Prompts</b></div>';
+          hero.appendChild(glance);
+          target.appendChild(hero);
+        }
+
+        var nodes = Array.from(template.content.childNodes);
+        var currentSection = null;
+        nodes.forEach(function(node) {
+          if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) {
+            return;
+          }
+
+          if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'H2') {
+            currentSection = document.createElement('section');
+            currentSection.className = node.textContent.trim() === 'Executive Summary' ? 'mcp-summary' : 'mcp-section';
+            target.appendChild(currentSection);
+          }
+
+          if (!currentSection) {
+            currentSection = document.createElement('section');
+            currentSection.className = 'mcp-section';
+            target.appendChild(currentSection);
+          }
+
+          currentSection.appendChild(node);
+        });
+
+        if (window.mermaid) {
+          mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+          mermaid.run({ querySelector: '.mermaid' });
+        }
+      })();
+    </script>
+  </body>
+</html>

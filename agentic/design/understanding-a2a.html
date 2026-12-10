@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBXY60BLWE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ZBXY60BLWE');
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-8607681845167073">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Understanding A2A: A Primer on the Agent2Agent Protocol | Vikas Goyal</title>
+    <meta name="description" content="A practical primer on A2A (Agent2Agent), the open protocol that lets AI agents from different vendors discover each other, delegate tasks, and exchange results without exposing their internals.">
+    <meta name="keywords" content="A2A, Agent2Agent, agent-to-agent protocol, Agent Card, multi-agent systems, MCP, agentic AI, interoperability, AI agents">
+    <meta name="author" content="Vikas Goyal">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://vikasgoyal.github.io/agentic/design/understanding-a2a.html">
+
+    <meta property="og:title" content="Understanding A2A: A Primer on the Agent2Agent Protocol">
+    <meta property="og:description" content="How A2A lets independent agents discover each other through Agent Cards, delegate work as Tasks, and return Artifacts, while each agent stays opaque.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vikasgoyal.github.io/agentic/design/understanding-a2a.html">
+    <meta property="og:site_name" content="Vikas Goyal">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Understanding A2A: A Primer on the Agent2Agent Protocol">
+    <meta name="twitter:description" content="A practical guide to A2A, the open standard for agent-to-agent collaboration across vendors and frameworks.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Understanding A2A: A Primer on the Agent2Agent Protocol",
+      "description": "A practical primer on A2A (Agent2Agent), the open protocol that lets AI agents from different vendors discover each other, delegate tasks, and exchange results without exposing their internals.",
+      "author": {
+        "@type": "Person",
+        "name": "Vikas Goyal",
+        "url": "https://www.linkedin.com/in/vikasgoyal/"
+      },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "publisher": {
+        "@type": "Person",
+        "name": "Vikas Goyal"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vikasgoyal.github.io/agentic/design/understanding-a2a.html"
+      },
+      "keywords": "A2A, Agent2Agent, agent-to-agent protocol, Agent Card, multi-agent systems, MCP, agentic AI, interoperability"
+    }
+    </script>
+
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+      :root {
+        --a2a-ink: #121212;
+        --a2a-ink-soft: #505050;
+        --a2a-paper: #f6f4ee;
+        --a2a-surface: rgba(255, 255, 255, 0.92);
+        --a2a-line: rgba(18, 18, 18, 0.10);
+        --a2a-green: #0f5d44;
+        --a2a-green-deep: #0a3f30;
+        --a2a-blue: #173c73;
+        --a2a-red: #b42318;
+        --a2a-shadow: 0 20px 52px rgba(18, 18, 18, 0.10);
+        --a2a-radius-lg: 24px;
+      }
+
+      body {
+        width: auto;
+        margin: 0;
+        padding: 24px 20px 72px;
+        background:
+          radial-gradient(circle at top left, rgba(23, 60, 115, 0.12), transparent 24%),
+          radial-gradient(circle at top right, rgba(15, 93, 68, 0.10), transparent 22%),
+          linear-gradient(180deg, #fbfaf6 0%, var(--a2a-paper) 42%, #ffffff 100%);
+      }
+
+      .page-shell { max-width: 980px; margin: 0 auto; }
+      .article-shell { display: grid; gap: 1rem; padding-top: 0.25rem; }
+      #a2a-article { max-width: none; margin: 0; padding: 0; }
+
+      .a2a-hero,
+      .a2a-summary,
+      .a2a-section {
+        background: var(--a2a-surface);
+        border: 1px solid var(--a2a-line);
+        border-radius: var(--a2a-radius-lg);
+        box-shadow: var(--a2a-shadow);
+      }
+
+      .a2a-hero {
+        padding: 2rem;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 244, 238, 0.94) 100%),
+          linear-gradient(135deg, rgba(15, 93, 68, 0.08) 0%, rgba(23, 60, 115, 0.08) 100%);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        margin-bottom: 1rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(23, 60, 115, 0.10);
+        color: var(--a2a-blue);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .a2a-hero h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 4vw, 3.3rem);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .article-meta { margin-top: 0.9rem; color: #6b7280; font-size: 0.95rem; }
+
+      .a2a-dek {
+        margin: 1rem 0 0;
+        max-width: 52rem;
+        font-size: 1.15rem;
+        line-height: 1.72;
+        color: var(--a2a-ink-soft);
+      }
+
+      .glance {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1.35rem;
+      }
+
+      .glance div {
+        padding: 0.85rem 0.95rem;
+        border: 1px solid rgba(23, 60, 115, 0.16);
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(23, 60, 115, 0.07), rgba(15, 93, 68, 0.07));
+      }
+
+      .glance span {
+        display: block;
+        color: var(--a2a-green-deep);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .glance b { display: block; margin-top: 0.2rem; color: var(--a2a-ink); line-height: 1.35; }
+
+      .a2a-summary,
+      .a2a-section { padding: 1.35rem 1.5rem; }
+
+      .a2a-summary p {
+        margin: 0 0 0.9rem;
+        color: var(--a2a-green-deep);
+        font-weight: 600;
+        line-height: 1.72;
+      }
+
+      .a2a-summary p:last-child,
+      .a2a-section p:last-child,
+      .a2a-section ul:last-child,
+      .a2a-section ol:last-child,
+      .a2a-section pre:last-child { margin-bottom: 0; }
+
+      .a2a-section h2,
+      .a2a-section h3 { margin-top: 0; }
+
+      .a2a-section h3 { margin-top: 1.4rem; }
+
+      .a2a-section h2 { font-size: clamp(1.45rem, 2.5vw, 1.95rem); }
+
+      .a2a-section p,
+      .a2a-section li {
+        color: var(--a2a-ink-soft);
+        font-size: 1.03rem;
+        line-height: 1.8;
+      }
+
+      .a2a-section strong,
+      .a2a-summary strong { color: var(--a2a-ink); }
+
+      .a2a-section a { font-weight: 700; }
+
+      .a2a-section table {
+        width: 100%;
+        margin: 1rem 0 1.25rem;
+        border-collapse: collapse;
+        font-size: 0.98rem;
+      }
+
+      .a2a-section th,
+      .a2a-section td {
+        padding: 0.65rem 0.75rem;
+        border-bottom: 1px solid var(--a2a-line);
+        text-align: left;
+        vertical-align: top;
+        line-height: 1.55;
+      }
+
+      .a2a-section th {
+        color: var(--a2a-green-deep);
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .table-wrap { overflow-x: auto; }
+
+      blockquote {
+        margin: 1.25rem 0;
+        padding: 1rem 1.15rem;
+        border: 1px solid rgba(23, 60, 115, 0.10);
+        border-left: 6px solid var(--a2a-blue);
+        border-radius: 16px;
+        background: rgba(23, 60, 115, 0.06);
+      }
+
+      blockquote p { margin: 0; color: #28476c; font-weight: 700; }
+
+      code {
+        padding: 0.15rem 0.35rem;
+        border-radius: 7px;
+        background: rgba(23, 60, 115, 0.08);
+        color: var(--a2a-blue);
+        font-size: 0.92em;
+      }
+
+      pre {
+        margin: 1.1rem 0 1.35rem;
+        padding: 1rem;
+        overflow-x: auto;
+        border-radius: 16px;
+        border: 1px solid rgba(18, 18, 18, 0.12);
+        background: #111827;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      pre code {
+        padding: 0;
+        background: transparent;
+        color: #f9fafb;
+        font-size: 0.9rem;
+        line-height: 1.65;
+      }
+
+      .mermaid {
+        margin: 1.2rem 0;
+        padding: 1rem;
+        overflow-x: auto;
+        border: 1px solid rgba(18, 18, 18, 0.10);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .render-error {
+        padding: 1rem;
+        border: 1px solid rgba(180, 35, 24, 0.24);
+        border-radius: 16px;
+        background: rgba(180, 35, 24, 0.08);
+        color: var(--a2a-red);
+        font-weight: 700;
+      }
+
+      @media (max-width: 720px) {
+        body { padding: 16px 12px 56px; }
+        .a2a-hero,
+        .a2a-summary,
+        .a2a-section { padding: 1.15rem; }
+        .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div id="header-container"></div>
+      <main class="article-shell">
+        <article id="a2a-article" aria-live="polite"></article>
+      </main>
+      <div id="footer-container"></div>
+    </div>
+
+    <textarea hidden id="a2a-markdown-source">
+# Understanding A2A: A Primer on the Agent2Agent Protocol
+
+A2A (Agent2Agent) is an open protocol that lets AI agents built by different teams, on different frameworks, owned by different companies, find each other, hand off work, and return results, without either side exposing its prompts, tools, or memory.
+
+## Executive Summary
+
+Most agent work today happens inside one framework and one trust boundary. The moment an agent needs help from another team's agent, a vendor's agent, or a partner's agent, you are back to custom integrations: bespoke APIs, one-off auth, and no shared idea of what a "task" is.
+
+A2A standardizes that conversation. An agent publishes an **Agent Card** that says who it is, what skills it offers, where to reach it, and how to authenticate. A client agent sends it a **Message**. The remote agent either replies directly or opens a **Task**, works on it (possibly for hours, possibly asking for more input), and returns **Artifacts** as the result.
+
+The core idea is simple: agents collaborate as opaque peers. You delegate to another agent the way you would hire a firm: you read their brochure, issue a work order, and receive deliverables. You never see their staff or their tools.
+
+A2A complements MCP. MCP connects an agent to its tools and data. A2A connects an agent to other agents. Most serious multi-agent systems will use both.
+
+## What Is A2A?
+
+A2A is an application-level protocol for communication between independent, autonomous agents. Google introduced it in April 2025, donated it to the Linux Foundation in June 2025, and the first stable specification, **v1.0**, shipped in March 2026.
+
+At a high level, A2A defines:
+
+- **Discovery**: how a client finds an agent and learns what it can do (the Agent Card).
+- **A shared work model**: Messages, Tasks, Parts, and Artifacts, with a defined task lifecycle.
+- **Interaction modes**: request/response, streaming updates, and push notifications for long-running work.
+- **Bindings**: how all of that is carried over JSON-RPC, gRPC, or plain HTTP+JSON.
+- **Security**: standard schemes (API keys, OAuth 2.0, OpenID Connect, mutual TLS) declared up front in the Agent Card.
+
+A2A is not an agent framework, not an orchestration engine, and not a tool-calling standard. It does not tell you how to build an agent. It tells two agents how to work together once they exist.
+
+There are two roles at runtime:
+
+- **A2A client** (client agent): an app or agent acting for a user, which starts the request.
+- **A2A server** (remote agent): the agent that exposes an A2A endpoint, does the work, and reports back.
+
+The same agent can be both. An orchestrator is a server to the user's app and a client to the specialist agents it delegates to.
+
+## Why A2A Exists
+
+Picture an enterprise in 2026. HR runs an agent built on one platform. IT runs one built on another. Finance bought one from a vendor. A partner offers a logistics agent over the internet. Each one is useful alone. The valuable workflows, like onboarding a new hire, cross all of them.
+
+Without a standard, every connection is a project:
+
+- Each pair of agents needs a custom API contract.
+- Long-running work has no common shape, so everyone invents their own polling and callback scheme.
+- Auth is negotiated pair by pair.
+- One side often ends up wrapping the other agent as a "tool", which strips it of its ability to negotiate, ask clarifying questions, or run for hours.
+
+A2A exists to answer one question:
+
+> How can agents that don't share code, memory, or a vendor collaborate on real work as peers?
+
+The answer is a small, boring, web-native contract: a public card for discovery, a task for tracking work, and parts and artifacts for exchanging content.
+
+## Where A2A Stands Today
+
+As of December 2026:
+
+- **Spec**: v1.0 is the current stable release (March 2026). Earlier versions were 0.1, 0.2, and 0.3. Clients send the version they speak in an `A2A-Version` header.
+- **Governance**: Linux Foundation project, Apache 2.0 license. In August 2026 A2A joined the **Agentic AI Foundation (AAIF)** as a hosted project, alongside MCP, AGENTS.md, goose, and agentgateway.
+- **Adoption**: more than 150 supporting organizations as of the April 2026 one-year mark, including AWS, Cisco, Google, IBM, Microsoft, Salesforce, SAP, and ServiceNow.
+- **Platforms**: integrated into Azure AI Foundry and Copilot Studio on the Microsoft side and into Amazon Bedrock AgentCore Runtime on AWS, plus Google's agent stack.
+- **SDKs**: Python, JavaScript/TypeScript, Java, Go, and .NET, with a Rust SDK in the main repo as well.
+
+The practical takeaway: A2A has moved from "interesting Google proposal" to "the default vendor-neutral way agents talk to agents". It is reasonable to design for it now.
+
+## The Core Philosophy
+
+### Opaque Agents
+
+A remote agent does not share its prompts, tool list, memory, or reasoning. It exposes skills and returns results. This protects intellectual property, keeps security boundaries clean, and lets each team change its implementation without breaking callers.
+
+### Agents as Peers, Not Tools
+
+A tool is called with fixed inputs and returns a fixed output. An agent can push back, ask for missing information, negotiate, and work for a long time. A2A keeps those behaviors. The `input-required` and `auth-required` task states exist precisely so a remote agent can say "I need more from you" without failing.
+
+### Built on Existing Web Standards
+
+HTTP(S), JSON-RPC 2.0, gRPC, Server-Sent Events, OAuth 2.0, OpenID Connect, JSON Web Signatures. Nothing exotic. Your API gateway, identity provider, and observability stack already understand all of it.
+
+### Async-First
+
+Real agent work takes minutes, hours, or days, and may need a human in the loop. Tasks have IDs and a lifecycle, and clients can poll, stream, or receive webhooks. Nothing assumes the answer comes back in one HTTP round trip.
+
+### Modality-Agnostic
+
+Messages and artifacts are made of parts, and a part can be text, a file (inline bytes or a URL), or structured JSON data, each with a media type. The same protocol carries a chat reply, a PDF contract, a spreadsheet, or a JSON quote.
+
+## How A2A Works
+
+The common A2A interaction looks like this:
+
+1. **Discover.** The client fetches the remote agent's Agent Card, usually from `https://{domain}/.well-known/agent-card.json` or from a registry.
+2. **Authenticate.** The client reads the declared security schemes and gets credentials out of band (for example, an OAuth token from your identity provider).
+3. **Send.** The client calls `SendMessage` (or `SendStreamingMessage`) with a Message made of Parts.
+4. **Work.** The remote agent replies with a direct Message for quick answers, or creates a Task for anything stateful or long-running.
+5. **Update.** The client follows progress by polling `GetTask`, streaming status and artifact events, or receiving push notifications at a webhook.
+6. **Converse.** If the task enters `input-required`, the client sends another Message on the same task and context.
+7. **Complete.** The task reaches a terminal state (completed, failed, canceled, or rejected), and the client collects the Artifacts.
+
+```mermaid
+sequenceDiagram
+    participant C as Client agent
+    participant R as Remote agent
+    C->>R: GET /.well-known/agent-card.json
+    R-->>C: Agent Card (skills, endpoints, auth)
+    C->>R: SendMessage (Message with Parts)
+    R-->>C: Task (state: submitted / working)
+    R-->>C: Status update: input-required
+    C->>R: SendMessage (same taskId, more detail)
+    R-->>C: Artifact update (result parts)
+    R-->>C: Status update: completed
+```
+
+## Key Concepts of A2A
+
+### 1. Agent Card
+
+The Agent Card is a JSON document that acts as the agent's business card. It is how clients discover what an agent can do and how to talk to it. A simplified example:
+
+```json
+{
+  "name": "Pricing Agent",
+  "description": "Prepares customer price quotes using approved discount rules.",
+  "version": "2.3.0",
+  "provider": { "organization": "Contoso Sales Platform" },
+  "supportedInterfaces": [
+    {
+      "url": "https://pricing.contoso.example/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": true,
+    "extendedAgentCard": true
+  },
+  "securitySchemes": {
+    "entra": {
+      "openIdConnectSecurityScheme": {
+        "openIdConnectUrl": "https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration"
+      }
+    }
+  },
+  "security": [{ "entra": [] }],
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "application/pdf"],
+  "skills": [
+    {
+      "id": "prepare-quote",
+      "name": "Prepare quote",
+      "description": "Builds a priced quote for a list of SKUs, quantities and a customer tier.",
+      "tags": ["pricing", "quote", "sales"],
+      "examples": ["Quote 250 seats of Product X for a Tier 2 customer"]
+    }
+  ]
+}
+```
+
+What to notice:
+
+- **`supportedInterfaces`** lists where the agent lives and which binding (JSON-RPC, gRPC, or HTTP+JSON) each endpoint speaks.
+- **`capabilities`** tells clients whether streaming, push notifications, and an extended card are available.
+- **`securitySchemes`** and **`security`** say how to authenticate, in OpenAPI-style terms.
+- **`skills`** describe what the agent is good at. Client agents (and their LLMs) use these descriptions to decide where to route work.
+
+The JSON shape above is illustrative and abbreviated. Check the v1.0 specification for the exact schema before you build against it.
+
+### 2. Skills
+
+A skill is a named capability: `id`, `name`, `description`, and `tags` are required, and `examples`, `inputModes`, `outputModes`, and security requirements are optional. Skills are what the routing decision is made on, so write them the way you would write a tool description for an LLM: specific, scoped, and honest about limits.
+
+### 3. Messages and Parts
+
+A Message is one turn of communication. It has a role (user or agent), a message ID, and one or more Parts. A Part carries exactly one kind of content:
+
+- **text**: plain text
+- **raw**: inline file bytes (base64 in JSON)
+- **url**: a reference to a file
+- **data**: arbitrary structured JSON
+
+Each Part can also carry a `mediaType`, a `filename`, and `metadata`. Messages are for communication: instructions, questions, status, clarifications.
+
+### 4. Tasks
+
+A Task is the unit of stateful work. The server creates it, gives it an ID, and moves it through a lifecycle. Related tasks and messages share a `contextId`, which groups a multi-turn conversation.
+
+The v1.0 task states are:
+
+- `submitted`: accepted, not started
+- `working`: in progress
+- `input-required`: paused, waiting for the client
+- `auth-required`: paused, waiting for credentials
+- `completed`, `failed`, `canceled`, `rejected`: terminal
+
+On the wire these are enum values such as `TASK_STATE_WORKING` and `TASK_STATE_INPUT_REQUIRED`.
+
+```mermaid
+stateDiagram-v2
+    [*] --> submitted
+    submitted --> working
+    submitted --> rejected
+    working --> input_required: needs client input
+    input_required --> working: client replies
+    working --> auth_required: needs credentials
+    auth_required --> working: credentials provided
+    working --> completed
+    working --> failed
+    working --> canceled
+    completed --> [*]
+    failed --> [*]
+    canceled --> [*]
+    rejected --> [*]
+```
+
+Terminal tasks are not restarted. A follow-up request becomes a new task in the same context.
+
+### 5. Artifacts
+
+An Artifact is a deliverable: a report, a quote, an image, a dataset. Like messages, artifacts are made of parts, and they can be streamed in chunks. The split is deliberate: **Messages are for talking about the work; Artifacts are the work.** Keeping them separate lets a client store, render, or hand off results without parsing conversation text.
+
+### 6. Interaction Modes
+
+A2A supports three ways to follow a task, and the Agent Card says which ones an agent offers:
+
+- **Request/response**: `SendMessage`, then poll with `GetTask`. Simple and fine for short work.
+- **Streaming**: `SendStreamingMessage` keeps a connection open and pushes status and artifact updates as they happen (over SSE for the HTTP bindings). `SubscribeToTask` reattaches to a running task after a disconnect.
+- **Push notifications**: the client registers a webhook with `CreateTaskPushNotificationConfig`, and the server calls it on important changes. Best for work that takes hours or crosses a human approval.
+
+The other core operations are `ListTasks`, `CancelTask`, and `GetExtendedAgentCard`.
+
+### 7. Protocol Bindings
+
+The data model is defined once (in a protobuf file in the spec repo) and carried over three standard bindings:
+
+- **JSON-RPC 2.0 over HTTP(S)**: the original binding and still the most common.
+- **gRPC**: for high-throughput, service-to-service traffic.
+- **HTTP+JSON (REST-style)**: for teams that want plain resource-style endpoints.
+
+Custom bindings are allowed. An agent can expose several bindings at once, listed in `supportedInterfaces`.
+
+### 8. Security
+
+A2A deliberately reuses enterprise security rather than inventing its own:
+
+- **Transport**: HTTPS in production.
+- **Authentication**: declared in the Agent Card as API key, HTTP auth (for example, bearer), OAuth 2.0 (authorization code, client credentials, device code), OpenID Connect, or mutual TLS. Credentials are obtained out of band and sent in standard HTTP headers, never inside A2A message payloads.
+- **Authorization**: entirely the server's responsibility. Skills can declare their own security requirements.
+- **Extended Agent Card**: the public card can be minimal. Authenticated clients call `GetExtendedAgentCard` to see more skills or details meant only for them.
+- **Signed Agent Cards**: a card can carry JSON Web Signatures (canonicalized with JCS) so clients can verify that it really comes from the stated provider and hasn't been tampered with.
+
+### 9. Extensions
+
+Extensions let the community add capabilities without bloating the core. An agent declares extensions in its card; clients opt in with the `A2A-Extensions` header; an extension marked required causes a clear error if the client doesn't support it. A2UI, for example, can ride on A2A to carry agent-generated interface descriptions.
+
+## A2A and MCP
+
+This is the most common source of confusion, so it is worth being precise.
+
+<div class="table-wrap">
+
+| | MCP | A2A |
+|---|---|---|
+| Connects | An agent to tools, data, and prompts | An agent to other agents |
+| The other side is | A deterministic capability (a function, a resource) | An autonomous peer that reasons and may push back |
+| Typical call | "Run this query", "read this file" | "Prepare this quote", "onboard this employee" |
+| Duration | Usually short | Seconds to days, with human input in between |
+| Visibility | Tool schemas are visible to the caller | The remote agent's tools and prompts stay hidden |
+| Unit of work | Tool call and result | Task with lifecycle, messages, and artifacts |
+
+</div>
+
+Rule of thumb: **use MCP to give an agent hands; use A2A to give it colleagues.** For the MCP side in depth, see [Understanding MCP](https://vikasgoyal.github.io/agentic/design/understanding-mcp.html).
+
+```mermaid
+flowchart LR
+    User[User] --> App[Client app]
+    App -->|A2A| Orch[Orchestrator agent]
+    Orch -->|A2A| HR[HR agent]
+    Orch -->|A2A| IT[IT agent]
+    Orch -->|A2A| Partner[Partner logistics agent]
+    HR -->|MCP| HRIS[(HR system)]
+    IT -->|MCP| ITSM[(Ticketing)]
+    IT -->|MCP| Devices[(Device management)]
+    Partner -->|MCP| Ship[(Shipping APIs)]
+```
+
+The orchestrator never sees the HR system or the ticketing tools. It sees an HR agent with an "open onboarding case" skill and an IT agent with a "provision laptop" skill.
+
+## Reference Architecture
+
+The following architecture shows an enterprise orchestrator coordinating function agents. It is illustrative: the same shape works with Microsoft Agent Framework, Google ADK, LangGraph, or a custom stack, because A2A only fixes the contract between agents.
+
+```mermaid
+flowchart TB
+    subgraph Front[Experience layer]
+        Teams[Teams / Copilot / web app]
+    end
+
+    subgraph Control[Agent platform]
+        Gateway[Agent gateway: auth, policy, audit]
+        Registry[Agent registry: cached Agent Cards]
+        Orch[Orchestrator agent]
+    end
+
+    subgraph Functions[Function agents, owned by each team]
+        HR[HR agent]
+        IT[IT agent]
+        FIN[Finance agent]
+    end
+
+    subgraph External[Outside the company]
+        Vendor[Vendor agent]
+    end
+
+    Teams -->|A2A| Gateway
+    Gateway --> Orch
+    Orch -->|discover| Registry
+    Orch -->|A2A via gateway| HR
+    Orch -->|A2A via gateway| IT
+    Orch -->|A2A via gateway| FIN
+    Orch -->|A2A, signed card, OAuth| Vendor
+```
+
+Responsibilities:
+
+- **Registry**: stores and refreshes Agent Cards, so the orchestrator can route by skill. The spec doesn't standardize a registry API yet, so this is usually your own service or your platform's catalog.
+- **Gateway**: one place for authentication, per-agent allowlists, rate limits, and audit logs, the same way you front MCP servers.
+- **Orchestrator**: decomposes the user's goal, picks agents by skill, tracks tasks, and handles `input-required` by asking the user.
+- **Function agents**: owned and deployed by their teams. Each can change its model, prompts, and tools without telling anyone, as long as its card and skills stay honest.
+
+## Deciding What to Send
+
+A2A skills have no input schema. This is the biggest practical difference from MCP: an MCP tool declares an `inputSchema`, so the caller knows exactly which arguments to send. An A2A skill only has a description, tags, examples, and accepted input modes. The calling agent, usually its LLM reading the Agent Card, has to work out what to send.
+
+### What the caller uses
+
+- **Skill description and examples.** The caller's model reads them the way it reads a tool description and shapes the request to match. A line such as "Contractors need a named sponsoring manager" tells a careful caller to include a sponsor.
+- **Input modes.** `defaultInputModes` and per-skill `inputModes` list the media types the agent accepts (`text/plain`, `application/json`, `application/pdf`). They decide which part types to send: text, structured data, or files.
+- **Its own context.** The user's request, the conversation so far, and anything it has already retrieved.
+- **Policy.** What may leave the caller's boundary. Especially with external agents, send only what the task needs: no extra personal data, nothing above the allowed classification. A gateway can enforce this.
+
+### How gaps get filled
+
+The first message doesn't have to be perfect. If something is missing, the remote agent moves the task to `input-required` and asks. A2A is deliberately looser than MCP because the other side is an agent that can reason and ask questions, not a function that fails on a missing argument.
+
+### Making it reliable
+
+- **Remote agent owners:** write skill descriptions that name the required information, and add realistic examples.
+- **Callers:** send a short text instruction plus a structured `data` part with the facts you know. The text is for the model; the data part is for code.
+- **High-volume or cross-company integrations:** agree on a data shape out of band, or define it in an A2A extension, rather than relying on the model to infer it every time.
+- **Evals:** track how often tasks hit `input-required`. A high rate usually means skill descriptions are too thin or callers aren't reading them.
+
+## Worked Example: Onboarding a Contractor
+
+User prompt to the orchestrator:
+
+```text
+Onboard Alex Rivera as a contractor in the Chicago office starting Monday. Needs a laptop and Salesforce access.
+```
+
+**Step 1: read the Agent Card.** The IT team publishes one agent with several skills. The orchestrator has its card cached from `https://it-agent.contoso.example/.well-known/agent-card.json` (abbreviated):
+
+```json
+{
+  "name": "IT Service Agent",
+  "description": "Handles employee and contractor IT requests: devices, application access, accounts and offboarding.",
+  "version": "3.1.0",
+  "provider": { "organization": "Contoso IT" },
+  "supportedInterfaces": [
+    {
+      "url": "https://it-agent.contoso.example/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": { "streaming": true, "pushNotifications": true },
+  "securitySchemes": {
+    "entra": {
+      "openIdConnectSecurityScheme": {
+        "openIdConnectUrl": "https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration"
+      }
+    }
+  },
+  "security": [{ "entra": [] }],
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "provision-equipment",
+      "name": "Provision equipment",
+      "description": "Orders and ships laptops, monitors and phones for new or existing staff, based on role and location.",
+      "tags": ["onboarding", "laptop", "device", "hardware"],
+      "examples": ["Order a laptop for a new engineer in Chicago starting Monday"]
+    },
+    {
+      "id": "grant-app-access",
+      "name": "Grant application access",
+      "description": "Requests access to business applications such as Salesforce, ServiceNow and SAP. Contractors need a named sponsoring manager.",
+      "tags": ["access", "salesforce", "permissions", "onboarding"],
+      "examples": ["Give Alex read-only Salesforce access"]
+    },
+    {
+      "id": "reset-credentials",
+      "name": "Reset credentials",
+      "description": "Resets passwords and MFA for an existing account after identity verification.",
+      "tags": ["password", "mfa", "account"],
+      "examples": ["Reset MFA for jordan@contoso.example"]
+    },
+    {
+      "id": "offboard-user",
+      "name": "Offboard user",
+      "description": "Revokes access and schedules device return when someone leaves.",
+      "tags": ["offboarding", "revoke", "device return"],
+      "examples": ["Offboard Sam Lee effective Friday"]
+    }
+  ]
+}
+```
+
+**Step 2: route by skill.** The orchestrator breaks the request into "laptop" and "Salesforce access" and matches each against skill descriptions and tags across its cached cards. Both land on this one agent: `provision-equipment` and `grant-app-access`. It also notices from the `grant-app-access` description that contractors need a sponsor, so it could ask the user up front; here it doesn't, to show how the remote agent handles the gap. `reset-credentials` and `offboard-user` are ignored.
+
+Note what skills are for: they help the **client** decide *which agent* to call. An A2A message doesn't name a skill. The remote agent reads the message and decides internally which of its skills apply, which is part of what keeps it opaque.
+
+**Step 3: send one message covering both needs.** A JSON-RPC call to the IT agent (abbreviated):
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-1",
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "role": "ROLE_USER",
+      "messageId": "msg-001",
+      "parts": [
+        { "text": "Provision a laptop and Salesforce access for a new contractor." },
+        {
+          "data": {
+            "name": "Alex Rivera",
+            "employmentType": "contractor",
+            "office": "Chicago",
+            "startDate": "2026-12-14"
+          },
+          "mediaType": "application/json"
+        }
+      ]
+    }
+  }
+}
+```
+
+**Step 4: the agent asks for more.** The IT agent starts the laptop order, but the access part can't proceed: its own `grant-app-access` rule needs a sponsoring manager for contractors. It creates a task and pauses:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-1",
+  "result": {
+    "task": {
+      "id": "task-7f3a",
+      "contextId": "ctx-onboard-alex",
+      "status": {
+        "state": "TASK_STATE_INPUT_REQUIRED",
+        "message": {
+          "role": "ROLE_AGENT",
+          "messageId": "msg-002",
+          "parts": [{ "text": "Who is the sponsoring manager for Salesforce access? Contractors need a named sponsor." }]
+        }
+      }
+    }
+  }
+}
+```
+
+**Step 5: the orchestrator asks the user, then replies** on the same `taskId` and `contextId` with the manager's name.
+
+**Step 6: the task completes** with one artifact covering both skills, which the orchestrator can store and show:
+
+```json
+{
+  "artifactId": "art-provisioning-summary",
+  "name": "Provisioning summary",
+  "parts": [
+    {
+      "data": {
+        "laptop": { "model": "Surface Laptop 7", "ticket": "IT-48213", "shipBy": "2026-12-11" },
+        "salesforce": { "profile": "Contractor - Read Only", "sponsor": "Priya Shah", "status": "pending-approval" }
+      },
+      "mediaType": "application/json"
+    }
+  ]
+}
+```
+
+What A2A gave us here: the Agent Card let the orchestrator find the right agent by what it can do, and one agent with several skills handled a request that spanned two of them. The orchestrator never touched the device-management system or the Salesforce admin API. The IT agent's clarifying question came back as a first-class state, not an error. And the result is structured data, not a paragraph to parse.
+
+## Patterns That Work Well
+
+### Pattern: Skill-Based Routing
+
+Have the orchestrator's model choose agents from skill descriptions and tags, not hard-coded URLs. Keep the candidate list short by filtering on tags first. This is the agent-level version of tool selection.
+
+### Pattern: Message for Quick Answers, Task for Real Work
+
+Let agents reply with a plain Message for lookups and simple questions, and open a Task only for stateful or long-running work. Forcing everything into a task adds overhead; forcing everything into messages loses tracking.
+
+### Pattern: Treat `input-required` as a Feature
+
+Design the client to surface `input-required` to the user (or to another agent) cleanly. This is where A2A beats wrapping an agent as a tool: the remote agent can ask instead of guessing.
+
+### Pattern: Push Notifications for Human-Speed Work
+
+If a task waits on approvals or overnight batch jobs, register a webhook instead of holding a stream open. Validate every incoming notification, because a webhook is a new inbound attack surface.
+
+### Pattern: Gateway at the Protocol Boundary
+
+Route all A2A traffic through a gateway that checks identity, enforces which agents may call which skills, applies rate limits, and logs task IDs. Use the same gateway pattern you use for MCP.
+
+### Pattern: Pass User Identity, Not a Shared Account
+
+When the orchestrator acts for a user, propagate that user's delegated identity to the remote agent (for example, through OAuth on-behalf-of flows) so authorization decisions are made per user. See [Delegated Agent Identity](https://vikasgoyal.github.io/agentic/patterns/delegated-identity/).
+
+### Pattern: Artifacts as the Contract
+
+Agree on artifact schemas (for example, a JSON quote shape with a declared media type) between teams. The message text can change freely; the artifact shape is what downstream systems depend on.
+
+## Antipatterns to Avoid
+
+### Antipattern: A2A Between Every Function in One Codebase
+
+If two "agents" live in the same process, are owned by the same team, and are deployed together, in-process calls or a framework's built-in handoff are simpler. A2A earns its keep across team, vendor, or trust boundaries.
+
+### Antipattern: Wrapping Tools as Agents
+
+An "agent" whose only skill is "run SQL query" should be an MCP server. Putting a reasoning loop in front of a deterministic function adds cost, latency, and nondeterminism for nothing.
+
+### Antipattern: Trusting Agent Cards Blindly
+
+A card's skill descriptions are text that will be read by your orchestrator's LLM. Treat third-party cards like third-party tool descriptions: allowlist agents, prefer signed cards, and review descriptions before they go into routing.
+
+### Antipattern: Putting Credentials in Messages
+
+Secrets belong in HTTP headers obtained through the declared security schemes, never in message parts or artifacts, where they get logged, stored, and forwarded to models.
+
+### Antipattern: Unbounded Delegation Chains
+
+Agent A calls B, which calls C, which calls A again. Set depth limits, budgets, and timeouts on delegation, and carry a trace ID across hops so you can see the whole chain.
+
+### Antipattern: Ignoring Versions
+
+Pin the protocol version you speak, send it in the `A2A-Version` header, and test against each partner's version. v1.0 changed a lot of surface naming compared with 0.3, so older samples and SDK snippets may not match.
+
+## Primary Use Cases
+
+### Cross-Department Enterprise Workflows
+
+Onboarding, offboarding, procurement, month-end close, and incident response all cross HR, IT, Finance, Legal, and Security. Each team owns its agent; an orchestrator stitches the workflow.
+
+### Vendor and SaaS Agents
+
+Your CRM, ITSM, or ERP vendor ships an agent. A2A lets your own orchestrator delegate to it without a custom connector, and lets you swap vendors without rewriting the orchestrator.
+
+### Partner and B2B Collaboration
+
+A buyer's procurement agent negotiates with a supplier's sales agent; an insurer's claims agent asks a repair shop's estimating agent for a quote. Opaque agents and signed cards matter most here.
+
+### Multi-Framework Teams
+
+One team builds on Microsoft Agent Framework, another on LangGraph, another on Google ADK. A2A is the common language, so nobody has to standardize on one framework.
+
+### Long-Running and Human-in-the-Loop Work
+
+Research tasks, approvals, document review, and anything that pauses for a person. The task lifecycle, `input-required`, and push notifications were designed for this.
+
+## Implementation Checklist
+
+### Building an A2A Server (Remote Agent)
+
+- Pick the binding(s) you will expose and pin protocol version 1.0.
+- Write skills with clear descriptions, tags, examples, and input/output modes.
+- Publish the Agent Card at `/.well-known/agent-card.json` or register it in your catalog.
+- Declare security schemes and enforce authorization on every call.
+- Decide when to reply with a Message versus open a Task.
+- Implement `input-required` for missing information instead of guessing.
+- Return results as Artifacts with explicit media types and stable schemas.
+- Support cancellation and set timeouts.
+- Add streaming or push notifications if work takes more than a few seconds.
+- Consider an extended card for authenticated clients and signing the card.
+
+### Building an A2A Client (Orchestrator)
+
+- Maintain a registry or cache of Agent Cards and refresh them.
+- Allowlist which agents may be called, and verify signatures where available.
+- Route by skill, with a fallback when no agent fits.
+- Track task IDs and context IDs; handle every terminal and paused state.
+- Surface `input-required` and `auth-required` to the user cleanly.
+- Set delegation depth limits, budgets, and timeouts.
+- Propagate user identity, not a shared service account.
+- Log task lifecycle events with a trace ID across hops.
+
+### Platform Checklist
+
+- Put a gateway in front of A2A traffic for auth, policy, rate limits, and audit.
+- Decide who owns each agent's card and skill descriptions.
+- Agree artifact schemas between teams for anything downstream systems consume.
+- Include A2A flows in evals: routing accuracy, clarification quality, end-to-end task success.
+
+## Common Questions
+
+### Is A2A a replacement for MCP?
+
+No. MCP connects agents to tools and data; A2A connects agents to agents. A remote A2A agent typically uses MCP internally to do its work.
+
+### Does A2A require Google's stack?
+
+No. It is a Linux Foundation project under the Agentic AI Foundation, with SDKs in five-plus languages and support in Microsoft, AWS, and Google platforms.
+
+### Can my agent built on Microsoft Agent Framework talk to one built on LangGraph?
+
+Yes, if both expose or consume A2A. That is the point of the protocol.
+
+### Do I need A2A for a single multi-agent app?
+
+Usually not. If all agents live in one codebase and one trust boundary, use your framework's native orchestration. Reach for A2A when agents are owned, deployed, or governed separately.
+
+### How does an agent find other agents?
+
+Through Agent Cards: fetched from a well-known URL, configured directly, or looked up in a registry. The spec defines the card, not the registry API, so registries are platform-specific today.
+
+### What about A2UI?
+
+A2UI describes agent-generated user interfaces. It can travel over A2A as an extension, so a remote agent can return a form or approval screen rather than only text. See [Understanding A2UI](https://vikasgoyal.github.io/agentic/design/understanding-a2ui.html).
+
+## A Good Mental Model
+
+Think of A2A as the way companies work with contractors.
+
+- The **Agent Card** is the contractor's brochure and credentials: services offered, contact details, and how to verify who they are.
+- A **Message** is a conversation: a request, a question, a clarification.
+- A **Task** is a work order with a tracking number and a status.
+- **`input-required`** is the contractor calling back to say "I need the floor plan before I can quote."
+- An **Artifact** is the deliverable: the quote, the report, the finished drawing.
+- **Opacity** means you never manage their staff or their tools. You manage the work order.
+
+In software terms:
+
+- MCP gives an agent hands.
+- A2A gives an agent colleagues.
+- The orchestrator is the project manager.
+
+## Conclusion
+
+A2A is the missing layer between single agents and real multi-agent enterprises. It doesn't make agents smarter. It makes them composable across the boundaries that actually exist in organizations: teams, vendors, frameworks, and trust zones.
+
+The valuable idea is not that one agent can call another. It is that agents can delegate work to peers they don't control, through a contract that handles discovery, long-running state, clarification, results, and security in a standard way.
+
+For enterprise architects, that changes the design question. Instead of "which framework should every team use?", the question becomes "what skills does each team's agent publish, and what artifacts does it promise?" That is a much easier question to govern.
+
+## References
+
+- [A2A Protocol Specification (v1.0)](https://a2a-protocol.org/latest/specification/)
+- [A2A on GitHub (a2aproject/A2A)](https://github.com/a2aproject/A2A)
+- [Linux Foundation: A2A surpasses 150 organizations in first year](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)
+- [AAIF: A2A joins the Agentic AI Foundation](https://aaif.io/blog/a2a-joins-aaif)
+
+### Building A2A Agents with Popular Frameworks
+
+- **Microsoft Agent Framework**: [Agent-to-Agent (A2A) overview](https://learn.microsoft.com/agent-framework/journey/agent-to-agent), [Call a remote A2A agent (A2A Agent)](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a), [Host your agents as A2A servers](https://learn.microsoft.com/agent-framework/hosting/self-hosting/a2a/server), and in Foundry, [Connect to an A2A agent endpoint from Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent)
+- **LangChain / LangGraph**: [A2A endpoint in Agent Server](https://docs.langchain.com/langsmith/server-a2a), which exposes each LangGraph assistant at `/a2a/{assistant_id}` with its own Agent Card
+- **OpenAI Agents SDK**: no native A2A support as of December 2026 ([feature request](https://github.com/openai/openai-agents-python/issues/1374)). Wrap the agent in an `AgentExecutor` from the [A2A Python SDK](https://github.com/a2aproject/a2a-python) to serve it over A2A. See the [OpenAI Agents SDK docs](https://openai.github.io/openai-agents-python/) for the agent side.
+- **Claude Agent SDK**: no built-in A2A support documented as of December 2026. Use the same approach with the [A2A Python SDK](https://github.com/a2aproject/a2a-python) or [JavaScript SDK](https://github.com/a2aproject/a2a-js). See the [Claude Agent SDK docs](https://platform.claude.com/docs/en/agent-sdk/overview) for the agent side.
+- **Samples for any framework**: [a2aproject/a2a-samples](https://github.com/a2aproject/a2a-samples), with Python, JavaScript, Java, Go and .NET agents
+- Related on this site: [Understanding MCP](https://vikasgoyal.github.io/agentic/design/understanding-mcp.html), [MCP as a foundational layer of the AI-native internet](https://vikasgoyal.github.io/agentic/mcpfoundation.html), [Protocol Interop (MCP / A2A) pattern](https://vikasgoyal.github.io/agentic/patterns/protocol-interop/), [Multi-Agent Systems Reference Architecture](https://vikasgoyal.github.io/agentic/refarchmas.html)
+    </textarea>
+    <script src="../../headerfooter.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      (function renderA2aArticle() {
+        var source = document.getElementById('a2a-markdown-source');
+        var target = document.getElementById('a2a-article');
+
+        if (!source || !target || !window.marked) {
+          if (target) {
+            target.innerHTML = '<p class="render-error">This article could not be rendered.</p>';
+          }
+          return;
+        }
+
+        marked.setOptions({
+          gfm: true,
+          breaks: false,
+          headerIds: false,
+          mangle: false
+        });
+
+        var parsed = marked.parse(source.textContent.trim());
+        parsed = parsed.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, function(_, diagram) {
+          var textarea = document.createElement('textarea');
+          textarea.innerHTML = diagram;
+          return '<div class="mermaid">' + textarea.value + '</div>';
+        });
+
+        var template = document.createElement('template');
+        template.innerHTML = parsed;
+
+        template.content.querySelectorAll('a[href]').forEach(function(link) {
+          var url;
+          try {
+            url = new URL(link.getAttribute('href'), window.location.href);
+          } catch (e) {
+            return;
+          }
+          var isWeb = url.protocol === 'http:' || url.protocol === 'https:';
+          var isOwnSite = url.hostname === 'vikasgoyal.github.io' || url.hostname === window.location.hostname;
+          if (isWeb && !isOwnSite) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
+        var h1 = template.content.querySelector('h1');
+        if (h1) {
+          var hero = document.createElement('header');
+          hero.className = 'a2a-hero';
+          hero.innerHTML = '<span class="eyebrow">Agentic AI Protocols</span>';
+          hero.appendChild(h1);
+          var meta = document.createElement('div');
+          meta.className = 'article-meta';
+          meta.textContent = 'December 9, 2026';
+          hero.appendChild(meta);
+          var firstParagraph = template.content.querySelector('p');
+          if (firstParagraph) {
+            firstParagraph.className = 'a2a-dek';
+            hero.appendChild(firstParagraph);
+          }
+          var glance = document.createElement('div');
+          glance.className = 'glance';
+          glance.innerHTML =
+            '<div><span>Spec</span><b>v1.0, stable since March 2026</b></div>' +
+            '<div><span>Home</span><b>Linux Foundation / AAIF</b></div>' +
+            '<div><span>Connects</span><b>Agent to agent (MCP: agent to tool)</b></div>' +
+            '<div><span>Core objects</span><b>Agent Card, Task, Message, Artifact</b></div>';
+          hero.appendChild(glance);
+          target.appendChild(hero);
+        }
+
+        var nodes = Array.from(template.content.childNodes);
+        var currentSection = null;
+        nodes.forEach(function(node) {
+          if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) {
+            return;
+          }
+
+          if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'H2') {
+            currentSection = document.createElement('section');
+            currentSection.className = node.textContent.trim() === 'Executive Summary' ? 'a2a-summary' : 'a2a-section';
+            target.appendChild(currentSection);
+          }
+
+          if (!currentSection) {
+            currentSection = document.createElement('section');
+            currentSection.className = 'a2a-section';
+            target.appendChild(currentSection);
+          }
+
+          currentSection.appendChild(node);
+        });
+
+        if (window.mermaid) {
+          mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+          mermaid.run({ querySelector: '.mermaid' });
+        }
+      })();
+    </script>
+  </body>
+</html>

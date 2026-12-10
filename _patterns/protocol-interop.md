@@ -26,7 +26,9 @@ solution: >-
   For agent-to-agent work, use an agent-to-agent protocol such as A2A, where agents publish
   what they can do and exchange tasks and results. Put auth, rate limits and audit at these
   protocol boundaries, through a gateway where possible, so every connection follows the
-  same rules.
+  same rules. For deeper walkthroughs of each side, see the
+  [MCP primer](/agentic/design/understanding-mcp.html) and the
+  [A2A primer](/agentic/design/understanding-a2a.html).
 
 diagram: protocol-interop
 diagram_caption: "Integrations go from many-to-many to many-to-one: each system is exposed once, and each agent speaks one protocol."
