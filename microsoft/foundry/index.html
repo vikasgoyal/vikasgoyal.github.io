@@ -103,7 +103,7 @@ main{position:relative;min-height:0;display:grid;padding:clamp(.9rem,2.4vh,1.8re
 .scrim[hidden]{display:none}
 .panel{
   position:absolute;z-index:11;inset:clamp(.6rem,2vh,1.4rem) clamp(.8rem,3vw,2.6rem);
-  display:grid;grid-template-columns:15.5rem minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(1rem,2vw,1.8rem);row-gap:clamp(.6rem,1.6vh,1rem);
+  display:grid;grid-template-columns:17.5rem minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(1rem,2vw,1.8rem);row-gap:clamp(.6rem,1.6vh,1rem);
   background:var(--surface);border:1px solid var(--line);border-radius:1rem;
   box-shadow:0 18px 50px rgba(19,32,58,.14);padding:clamp(.9rem,2.2vh,1.5rem) clamp(1rem,2vw,1.8rem);
 }
@@ -116,18 +116,19 @@ main{position:relative;min-height:0;display:grid;padding:clamp(.9rem,2.4vh,1.8re
 
 /* mini diagram */
 .nd-m{display:none}
-.dg.mini{--gut:.55rem;row-gap:.45rem;height:clamp(13rem,36vh,17rem);max-height:none;align-self:auto;margin:0;
-  grid-template-columns:minmax(0,1fr) var(--gut) minmax(0,1.3fr) var(--gut) minmax(0,1fr)}
+.dg.mini{--gut:.6rem;row-gap:.5rem;height:clamp(13rem,44vh,20rem);max-height:none;align-self:auto;margin:0;
+  grid-template-columns:minmax(0,1fr) var(--gut) minmax(0,1.45fr) var(--gut) minmax(0,1fr)}
 .dg.mini .dg-col{gap:.35rem}
 .dg.mini .dg-center{gap:.45rem}
-.dg.mini .dg-pair{gap:.3rem}
+.dg.mini .dg-pair{gap:.3rem;grid-template-columns:1.55fr 1fr}
 .dg.mini .dg-base{padding:.25rem;gap:.3rem;grid-template-columns:1fr 1fr;border-radius:.45rem}
 .dg.mini .dg-cap,.dg.mini .nd-c,.dg.mini .nd-f,.dg.mini .loop{display:none}
-.dg.mini .nd{padding:.3rem .15rem;border-radius:.35rem;align-items:center;justify-content:center;text-align:center;min-height:1.8rem}
-.dg.mini .nd-m{display:block;font-size:.64rem;font-weight:600;line-height:1.1;color:var(--graphite)}
+.dg.mini .nd{padding:.3rem .1rem;border-radius:.35rem;align-items:center;justify-content:center;text-align:center;min-height:1.8rem}
+.dg.mini .nd-m{display:block;white-space:nowrap;font-size:.62rem;font-weight:600;line-height:1.1;color:var(--graphite)}
 .dg.mini .nd.lit{box-shadow:none;border:2px solid var(--signal)}
 .dg.mini .nd.lit .nd-m{color:var(--ink)}
 .dg.mini .dg-lines .lit{stroke-width:2}
+.dg.mini .dg-lines circle{r:2px}
 .p-head{display:flex;align-items:flex-start;gap:1rem}
 .p-where{font-size:.8rem;color:var(--graphite)}
 .p-head h2{font-family:var(--display);font-weight:750;letter-spacing:-.015em;font-size:clamp(1.5rem,2.5vw,2.3rem);line-height:1.05;margin:.1rem 0 0}
@@ -546,8 +547,8 @@ function drawLines(dg){
   ["evaluation","observability","guardrails"].forEach(id => { const b = box(id), y1 = clampY(b.cy), mx = (rt.r+b.l)/2;
     P.push([id, `M${rt.r} ${y1} C${mx} ${y1} ${mx} ${b.cy} ${b.l} ${b.cy}`, b.l, b.cy]); });
   const m = box("models"); P.push(["models", `M${m.cx} ${m.b} L${rt.cx} ${rt.t}`, rt.cx, rt.t]);
-  ["workflows","a2a"].forEach(id => { const b = box(id), my = (rt.b+b.t)/2;
-    P.push([id, `M${rt.cx} ${rt.b} C${rt.cx} ${my} ${b.cx} ${my} ${b.cx} ${b.t}`, b.cx, b.t]); });
+  ["workflows","a2a"].forEach(id => { const b = box(id);
+    P.push([id, `M${b.cx} ${rt.b} L${b.cx} ${b.t}`, b.cx, b.t]); });
   svg.innerHTML = P.map(([id,d,ex,ey]) => `<path data-e="${id}" d="${d}"/><circle data-e="${id}" cx="${ex}" cy="${ey}" r="3"/>`).join("");
   paint();
 }
