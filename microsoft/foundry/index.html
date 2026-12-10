@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Concept to Capability: Microsoft Foundry</title>
-<meta name="description" content="The architecture every agentic AI platform needs, and the Microsoft Foundry capability behind each part, followed through one insurance claim.">
+<meta name="description" content="The architecture every agentic AI platform needs, and the Microsoft Foundry capability behind each part.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -53,54 +53,15 @@ a{color:inherit}
 .topbar nav a:hover{color:var(--ink);text-decoration:underline}
 .brand{font-family:var(--display);font-weight:650;font-size:1rem;margin-right:auto;white-space:nowrap}
 .brand b{color:var(--foundry);font-weight:650}
-.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--paper)}
-.seg button{padding:.28rem .85rem;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--graphite);white-space:nowrap}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.hint{font-size:.8rem;color:var(--graphite)}
 
-/* ---------- views ---------- */
-main{position:relative;min-height:0}
-.view{position:absolute;inset:0;min-height:0}
-.view[hidden]{display:none !important}
+/* ---------- map ---------- */
+main{position:relative;min-height:0;display:grid;padding:clamp(.9rem,2.4vh,1.8rem) clamp(1rem,3.5vw,3rem)}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border-radius:.55rem;border:1px solid var(--line);font-size:.88rem;font-weight:600;background:var(--surface);white-space:nowrap}
-.btn:hover{border-color:var(--ink)}
-.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.btn.gold{border-color:var(--signal);background:var(--signal-soft)}
-.btn svg{width:1rem;height:1rem;flex:none}
-.btn:disabled{opacity:.4;cursor:default}
-
-/* ---------- MAP ---------- */
-#map{display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(.9rem,2.4vh,1.8rem) clamp(1rem,3.5vw,3rem) clamp(.8rem,2vh,1.4rem);gap:clamp(.8rem,2.2vh,1.6rem)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end;min-height:clamp(6.5rem,15vh,8.5rem)}
-.hero h1{font-family:var(--display);font-weight:750;letter-spacing:-.02em;font-size:clamp(1.55rem,2.6vw,2.5rem);line-height:1.05;margin:0;max-width:26ch}
-.hero p{margin:.55rem 0 0;max-width:68ch;color:var(--graphite);font-size:.95rem}
-.hero-ctl{display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
-.lens{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--graphite)}
-.hero-btns{display:flex;gap:.5rem}
-.hero[hidden]{display:none}
-
-/* flow caption card (replaces hero while playing) */
-.flowcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.2rem;align-items:center;min-height:clamp(6.5rem,15vh,8.5rem);
-  background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--signal);border-radius:.8rem;padding:.9rem 1.2rem}
-.flowcard[hidden]{display:none}
-.fc-step{font-family:var(--display);font-weight:750;font-size:2.4rem;line-height:1;color:var(--signal);text-align:center;min-width:3.2rem}
-.fc-step small{display:block;font-family:var(--body);font-size:.7rem;font-weight:600;color:var(--graphite);margin-top:.2rem}
-.fc-head{font-size:.82rem;color:var(--graphite);margin:0 0 .25rem}
-.fc-head b{color:var(--ink)}
-.fc-head i{font-style:normal;color:var(--foundry);font-weight:600}
-.fc-text{font-size:1.08rem;margin:0;max-width:70ch;line-height:1.4}
-.fc-ctl{display:flex;gap:.4rem;align-items:center}
-.icon-btn{width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--paper)}
-.icon-btn:hover{border-color:var(--ink)}
-.icon-btn svg{width:1rem;height:1rem}
-.fc-bar{grid-column:1 / -1;height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:-.3rem}
-.fc-bar i{display:block;height:100%;background:var(--signal);transition:width .3s}
-
-/* ---------- DIAGRAM ---------- */
+/* ---------- diagram ---------- */
 .dg{
   --gut:clamp(2.2rem,5vw,5rem);
-  position:relative;min-height:0;display:grid;width:100%;max-width:82rem;max-height:40rem;margin:auto;
+  position:relative;min-height:0;display:grid;width:100%;max-width:82rem;max-height:48rem;height:100%;margin:0 auto;align-self:center;
   grid-template-columns:minmax(0,1fr) var(--gut) minmax(0,1.1fr) var(--gut) minmax(0,1fr);
   grid-template-rows:minmax(0,1fr) auto;row-gap:clamp(.7rem,2vh,1.2rem);
 }
@@ -109,8 +70,6 @@ main{position:relative;min-height:0}
 .dg-lines circle{fill:#A9B4C2}
 .dg-lines .lit{stroke:var(--signal);fill:none;stroke-width:3;stroke-dasharray:none}
 .dg-lines circle.lit{fill:var(--signal);stroke:none}
-.lens-foundry .dg-lines path{stroke-dasharray:none;stroke:#8FB0D6}
-.lens-foundry .dg-lines circle{fill:#8FB0D6}
 
 .dg-col{grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(.5rem,1.6vh,.9rem);min-height:0;position:relative;z-index:1}
 .dg-in{grid-column:1}
@@ -124,108 +83,87 @@ main{position:relative;min-height:0}
 .dg-base > .dg-cap{align-self:center;padding:0 .4rem 0 .3rem;max-width:6.5rem;line-height:1.2}
 
 .nd{
-  position:relative;display:flex;flex-direction:column;justify-content:center;gap:.2rem;text-align:left;
-  padding:.55rem .8rem;border-radius:.6rem;border:1.5px dashed #8E99A8;background:var(--paper);
-  transition:border-color .2s, background .2s, opacity .25s, box-shadow .2s;min-width:0;
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:.25rem;text-align:left;
+  padding:.6rem .8rem;border-radius:.6rem;border:1.5px dashed #8E99A8;background:var(--paper);
+  transition:border-color .2s, background .2s, box-shadow .2s;min-width:0;
 }
 .nd:hover{border-color:var(--signal);background:#F6EEDC}
+.nd.lit{border:2px solid var(--signal);background:#FBF3E2;box-shadow:0 0 0 5px var(--signal-soft)}
 .nd-c{font-family:var(--display);font-weight:650;font-size:1rem;line-height:1.15}
-.nd-q{font-size:.76rem;color:var(--graphite);line-height:1.25}
 .nd-f{font-size:.8rem;font-weight:600;color:var(--foundry);line-height:1.2;align-self:flex-start;background:var(--foundry-wash);padding:.22rem .45rem;border-radius:.35rem}
-.nd-m{display:none}
 .nd.hub{align-items:center;justify-content:center;text-align:center;gap:.45rem;padding:1rem}
 .nd.hub .nd-c{font-size:clamp(1.3rem,2.1vw,1.8rem)}
 .nd.hub .nd-f{align-self:center;font-size:.9rem}
 .loop{width:min(8.5rem,55%);height:auto;color:var(--graphite)}
 .loop text{font-family:var(--body);font-size:11px;font-weight:600;fill:var(--graphite)}
 .loop .rep{font-size:9px;font-weight:500}
-@media (min-height:700px){ .lens-both .nd-q{display:block} }
 
-/* lenses */
-.lens-concept .nd-f{display:none}
-.lens-both .nd-q{display:none}
-.lens-both .nd.hub .nd-q{display:block}
-.lens-foundry .nd{border:1.5px solid var(--line);border-top:3px solid var(--foundry);background:var(--surface)}
-.lens-foundry .nd-q{display:none}
-.lens-foundry .nd-f{order:-1;background:none;padding:0;font-family:var(--display);font-size:1rem;font-weight:650}
-.lens-foundry .nd-c{font-family:var(--body);font-size:.76rem;font-weight:500;color:var(--graphite)}
-.lens-foundry .nd.hub .nd-f{font-size:clamp(1.2rem,1.9vw,1.6rem)}
-.lens-foundry .nd.hub .nd-c{font-size:.85rem}
-.lens-foundry .nd:hover{background:#F6EEDC}
+/* ---------- detail panel ---------- */
+.scrim{position:absolute;inset:0;z-index:10;background:rgba(237,240,243,.72);backdrop-filter:blur(2px)}
+.scrim[hidden]{display:none}
+.panel{
+  position:absolute;z-index:11;inset:clamp(.6rem,2vh,1.4rem) clamp(.8rem,3vw,2.6rem);
+  display:grid;grid-template-columns:15.5rem minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(1rem,2vw,1.8rem);row-gap:clamp(.6rem,1.6vh,1rem);
+  background:var(--surface);border:1px solid var(--line);border-radius:1rem;
+  box-shadow:0 18px 50px rgba(19,32,58,.14);padding:clamp(.9rem,2.2vh,1.5rem) clamp(1rem,2vw,1.8rem);
+}
+.panel[hidden]{display:none}
+.p-map{grid-column:1;grid-row:1 / 4;display:flex;flex-direction:column;gap:.7rem;min-height:0;padding-right:clamp(1rem,2vw,1.8rem);border-right:1px solid var(--line)}
+.p-map-h{font-size:.74rem;font-weight:700;color:var(--graphite);margin:0}
+.p-map-keys{margin-top:auto;font-size:.72rem;color:var(--graphite);line-height:1.7}
+.p-map-keys kbd{font-family:var(--body);font-size:.7rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3rem;background:var(--paper)}
+.p-head,.stations,.p-foot{grid-column:2}
 
-/* flow states */
-.dg.flowing .nd{opacity:.35}
-.dg.flowing .nd.done{opacity:.7}
-.dg.flowing .nd.hub{opacity:1}
-.dg .nd.lit{opacity:1;border:2px solid var(--signal);background:#FBF3E2;box-shadow:0 0 0 5px var(--signal-soft)}
-
-/* mini diagram (walk rail) */
-.dg.mini{--gut:.6rem;row-gap:.45rem;height:clamp(12rem,32vh,15rem);grid-template-columns:minmax(0,1fr) var(--gut) minmax(0,1.3fr) var(--gut) minmax(0,1fr)}
+/* mini diagram */
+.nd-m{display:none}
+.dg.mini{--gut:.55rem;row-gap:.45rem;height:clamp(13rem,36vh,17rem);max-height:none;align-self:auto;margin:0;
+  grid-template-columns:minmax(0,1fr) var(--gut) minmax(0,1.3fr) var(--gut) minmax(0,1fr)}
 .dg.mini .dg-col{gap:.35rem}
 .dg.mini .dg-center{gap:.45rem}
 .dg.mini .dg-pair{gap:.3rem}
 .dg.mini .dg-base{padding:.25rem;gap:.3rem;grid-template-columns:1fr 1fr;border-radius:.45rem}
-.dg.mini .dg-cap,.dg.mini .nd-c,.dg.mini .nd-q,.dg.mini .nd-f,.dg.mini .loop{display:none}
-.dg.mini .nd{padding:.28rem .2rem;border-radius:.35rem;align-items:center;justify-content:center;text-align:center;min-height:1.7rem}
+.dg.mini .dg-cap,.dg.mini .nd-c,.dg.mini .nd-f,.dg.mini .loop{display:none}
+.dg.mini .nd{padding:.3rem .15rem;border-radius:.35rem;align-items:center;justify-content:center;text-align:center;min-height:1.8rem}
 .dg.mini .nd-m{display:block;font-size:.64rem;font-weight:600;line-height:1.1;color:var(--graphite)}
-.dg.mini .nd.cur{border:2px solid var(--signal);background:#FBF3E2}
-.dg.mini .nd.cur .nd-m{color:var(--ink)}
-.dg.mini .nd.seen:not(.cur){border-style:solid;border-color:var(--foundry)}
-.dg.mini .nd.seen:not(.cur) .nd-m{color:var(--foundry)}
+.dg.mini .nd.lit{box-shadow:none;border:2px solid var(--signal)}
+.dg.mini .nd.lit .nd-m{color:var(--ink)}
+.dg.mini .dg-lines .lit{stroke-width:2}
+.p-head{display:flex;align-items:flex-start;gap:1rem}
+.p-where{font-size:.8rem;color:var(--graphite)}
+.p-head h2{font-family:var(--display);font-weight:750;letter-spacing:-.015em;font-size:clamp(1.5rem,2.5vw,2.3rem);line-height:1.05;margin:.1rem 0 0}
+.p-nav{margin-left:auto;display:flex;gap:.4rem}
+.icon-btn{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--paper)}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn svg{width:1.05rem;height:1.05rem}
+.p-foot{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--graphite)}
+.p-foot kbd{font-family:var(--body);font-size:.7rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3rem;background:var(--paper)}
 
-/* ---------- WALK ---------- */
-#walk{display:grid;grid-template-columns:17.5rem minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-.rail{grid-row:1 / 3;border-right:1px solid var(--line);background:var(--surface);padding:1rem .9rem;display:flex;flex-direction:column;gap:.8rem;min-height:0;overflow:hidden}
-.rail-h{font-size:.74rem;font-weight:700;color:var(--graphite);margin:0}
-.rail .seg{align-self:flex-start}
-.rail .seg button{padding:.25rem .7rem;font-size:.76rem}
-.order-note{font-size:.78rem;color:var(--graphite);margin:-.3rem 0 0;line-height:1.35}
-.rail-foot{margin-top:auto;font-size:.72rem;color:var(--graphite);line-height:1.6}
-.rail-foot kbd,.keys kbd{font-family:var(--body);font-size:.7rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3rem;background:var(--paper)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+.panel.enter{animation:pop .25s ease both}
+@media (prefers-reduced-motion: reduce){ .panel.enter{animation:none} }
 
-.stage{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;padding:clamp(.8rem,2.2vh,1.5rem) clamp(1rem,2.4vw,2rem) .6rem;gap:clamp(.6rem,1.6vh,1rem)}
-.stage-head{display:flex;align-items:flex-end;gap:1.5rem}
-.stage-head .where{font-size:.8rem;color:var(--graphite)}
-.stage-head h2{font-family:var(--display);font-weight:750;letter-spacing:-.015em;font-size:clamp(1.5rem,2.5vw,2.3rem);line-height:1.05;margin:.1rem 0 0}
-.stage-head .opts{margin-left:auto;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--graphite);white-space:nowrap}
-.stage-head .opts input{accent-color:var(--foundry)}
-
-.stations{display:grid;gap:0;min-height:0;grid-template-columns:var(--cols, 1fr 5.5rem 5.5rem);transition:grid-template-columns .45s cubic-bezier(.3,.7,.2,1);position:relative}
+/* three steps */
+.stations{display:grid;min-height:0;grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1.18fr);position:relative}
 .station{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;padding-left:2.6rem}
 .station:first-of-type{padding-left:0}
-.station:not(:first-of-type)::before{content:"";position:absolute;left:.4rem;top:1.05rem;width:1.8rem;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 9px)}
-.station.open:not(:first-of-type)::before{background:var(--signal)}
-.station:not(:first-of-type)::after{content:"";position:absolute;left:2rem;top:calc(1.05rem - 3px);width:8px;height:8px;border-radius:50%;background:var(--line)}
-.station.open:not(:first-of-type)::after{background:var(--signal)}
+.station:not(:first-of-type)::before{content:"";position:absolute;left:.4rem;top:1.05rem;width:1.8rem;height:2px;background:var(--signal)}
+.station:not(:first-of-type)::after{content:"";position:absolute;left:2rem;top:calc(1.05rem - 3px);width:8px;height:8px;border-radius:50%;background:var(--signal)}
 .st-head{display:flex;align-items:center;gap:.6rem;height:2.1rem;min-width:0}
-.st-num{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;border:1.5px solid var(--line);color:var(--graphite);background:var(--paper)}
-.station.open .st-num{border-color:var(--signal);color:var(--ink);background:var(--signal-soft)}
-.station.active .st-num{background:var(--signal);color:#13203A;border-color:var(--signal)}
+.st-num{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;border:1.5px solid var(--signal);color:var(--ink);background:var(--signal-soft)}
 .st-label{font-weight:700;font-size:.85rem;white-space:nowrap}
-.station.folded .st-label{display:none}
 .st-body{margin-top:.6rem;min-height:0;border-radius:.8rem;padding:clamp(.8rem,1.8vh,1.25rem) clamp(.8rem,1.2vw,1.2rem);overflow:auto;scrollbar-width:none}
 .st-body::-webkit-scrollbar{display:none}
-.station[data-k="need"] .st-body{border:1.5px solid var(--line)}
-.station[data-k="concept"] .st-body{border:1.5px dashed var(--graphite)}
-.station[data-k="foundry"] .st-body{background:var(--surface);border:1.5px solid var(--line);border-top:4px solid var(--foundry)}
-.station.active .st-body{box-shadow:0 0 0 3px var(--signal-soft)}
-.fold{display:none;width:100%;height:100%;margin-top:.6rem;border-radius:.8rem;border:1.5px dashed var(--line);color:var(--graphite);align-items:center;justify-content:center;flex-direction:column;gap:.6rem;padding:1rem;text-align:center}
-.fold strong{font-family:var(--display);font-weight:650;font-size:1.15rem;color:var(--ink)}
-.fold span{font-size:.84rem;max-width:22ch;line-height:1.35}
-.fold em{font-style:normal;font-size:.8rem;font-weight:700;padding:.35rem .8rem;border-radius:999px;border:1.5px solid var(--signal);color:var(--ink)}
-.station[data-i="3"] .fold strong{color:var(--foundry)}
-.fold:hover{border-color:var(--signal);background:var(--signal-soft)}
-.station.folded .fold{display:flex}
-.station.folded .st-body{display:none}
+.station[data-k="need"] .st-body{border:1.5px solid var(--line);background:var(--paper)}
+.station[data-k="concept"] .st-body{border:1.5px dashed var(--graphite);background:var(--paper)}
+.station[data-k="foundry"] .st-body{background:#F4F8FD;border:1.5px solid var(--line)}
+.tabs{display:none;gap:.4rem}
+.tab{padding:.4rem .75rem;border-radius:.5rem;border:1px solid var(--line);font-size:.82rem;font-weight:600;background:var(--paper)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 .need-q{font-family:var(--display);font-weight:650;font-size:clamp(1.45rem,2.3vw,2.3rem);line-height:1.1;letter-spacing:-.01em;margin:0 0 1rem;max-width:18ch}
-.eg{border-left:3px solid var(--signal);padding:.1rem 0 .1rem .8rem;margin:0 0 1rem;max-width:44ch}
-.eg b,.moment b{display:block;font-size:.74rem;color:var(--graphite);font-weight:600;margin-bottom:.2rem}
+.eg{margin:0;max-width:44ch}
+.eg b{display:block;font-size:.74rem;color:var(--graphite);font-weight:600;margin-bottom:.2rem}
 .eg p{margin:0;font-size:1rem}
-.moment{max-width:44ch;padding:.6rem .75rem;border-radius:.55rem;background:var(--surface);border:1px solid var(--line)}
-.moment p{margin:.25rem 0 0;font-size:.86rem;line-height:1.38}
-.moment .sn{font-weight:700;color:var(--signal);margin-right:.3rem}
-.moment button{margin-top:.5rem;font-size:.78rem;font-weight:600;color:var(--foundry);text-decoration:underline}
 .k-h{font-size:.74rem;font-weight:700;color:var(--graphite);margin:0 0 .3rem}
 .def{font-size:1rem;margin:0 0 .9rem;line-height:1.45}
 .breaks{font-size:.88rem;margin:0 0 .9rem;padding:.5rem .7rem;border-radius:.5rem;background:var(--surface);border:1px solid var(--line)}
@@ -241,198 +179,107 @@ main{position:relative;min-height:0}
 .tag{display:inline-block;font-size:.66rem;font-weight:700;padding:.05rem .35rem;border-radius:.3rem;margin-left:.3rem;vertical-align:1px;background:var(--signal-soft);color:var(--ink);border:1px solid var(--signal)}
 .note{font-size:.8rem;margin:.7rem 0 0;padding:.45rem .6rem;border-radius:.45rem;background:var(--foundry-wash)}
 .links{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin-top:.8rem}
-.links a{font-size:.78rem;font-weight:600;color:var(--foundry);text-decoration:none;padding:.25rem .55rem;border-radius:999px;border:1px solid var(--line)}
+.links a{font-size:.78rem;font-weight:600;color:var(--foundry);text-decoration:none;padding:.25rem .55rem;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .links a:hover{border-color:var(--foundry);text-decoration:underline}
-
-.walk-foot{display:flex;align-items:center;gap:1rem;padding:.55rem clamp(1rem,2.4vw,2rem) .8rem}
-.progress{flex:1;display:flex;gap:3px;align-items:center;min-width:0}
-.progress button{flex:1;height:.55rem;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
-.progress button i{position:absolute;inset:0 auto 0 0;background:var(--signal);transition:width .3s}
-.progress button.gap{margin-left:7px}
-.keys{font-size:.74rem;color:var(--graphite);white-space:nowrap}
-.stamp{font-size:.72rem;color:var(--graphite)}
-.rail-toggle{display:none}
-.tabs{display:none;position:absolute;gap:.4rem;z-index:2}
-
-@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.st-body.enter{animation:rise .35s ease both}
-@media (prefers-reduced-motion: reduce){
-  .stations{transition:none}
-  .st-body.enter{animation:none}
-}
 
 /* ---------- narrow screens ---------- */
 @media (max-width: 900px), (max-height: 560px){
   .topbar{gap:.6rem;padding:.5rem .8rem}
-  .topbar nav{display:none}
+  .topbar nav,.hint{display:none}
   .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+  main{padding:.9rem .9rem .7rem}
 
-  #map{padding:.9rem .9rem .7rem;gap:.8rem}
-  .hero{grid-template-columns:1fr;gap:.7rem;min-height:0}
-  .hero p{font-size:.84rem}
-  .hero-ctl{align-items:flex-start}
-  .flowcard{grid-template-columns:auto minmax(0,1fr);gap:.7rem;padding:.7rem .8rem;min-height:0}
-  .fc-step{font-size:1.7rem;min-width:2.2rem}
-  .fc-text{font-size:.9rem}
-  .fc-ctl{grid-column:1 / -1}
+  #dg{display:flex;flex-direction:column;gap:.45rem;justify-content:flex-start;height:auto;align-self:start}
+  #dg .dg-lines,#dg .dg-cap,#dg .loop{display:none}
+  #dg .dg-center{display:contents}
+  #dg .dg-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+  #dg .dg-in{order:3}
+  #dg [data-node="models"]{order:1}
+  #dg .nd.hub{order:2;padding:.6rem}
+  #dg .dg-pair{order:4}
+  #dg .dg-out{order:5}
+  #dg .dg-base{order:6;grid-template-columns:1fr 1fr;padding:.35rem}
+  #dg .nd{padding:.4rem .5rem}
+  #dg .nd-c{font-size:.84rem}
+  #dg .nd-f{font-size:.68rem}
 
-  .dg:not(.mini){display:flex;flex-direction:column;gap:.45rem;justify-content:flex-start}
-  .dg:not(.mini) .dg-lines,.dg:not(.mini) .dg-cap,.dg:not(.mini) .nd-q,.dg:not(.mini) .loop{display:none}
-  .dg:not(.mini) .dg-center{display:contents}
-  .dg:not(.mini) .dg-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
-  .dg:not(.mini) .dg-in{order:3}
-  .dg:not(.mini) [data-node="models"]{order:1}
-  .dg:not(.mini) .nd.hub{order:2;padding:.6rem}
-  .dg:not(.mini) .dg-pair{order:4}
-  .dg:not(.mini) .dg-out{order:5}
-  .dg:not(.mini) .dg-base{order:6;grid-template-columns:1fr 1fr;padding:.35rem}
-  .dg:not(.mini) .nd{padding:.4rem .5rem}
-  .dg:not(.mini) .nd-c{font-size:.84rem}
-  .dg:not(.mini) .nd-f{font-size:.68rem}
-
-  #walk{grid-template-columns:minmax(0,1fr)}
-  .rail{position:absolute;z-index:20;left:0;top:0;bottom:0;width:min(18rem,86vw);transform:translateX(-105%);transition:transform .25s}
-  #walk.rail-open .rail{transform:none;box-shadow:0 0 0 100vmax rgba(10,15,25,.35)}
-  .rail-toggle{display:inline-flex}
-  .stage{padding:.7rem .8rem .4rem}
-  .stage-head .opts{display:none}
-  .stations{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:auto minmax(0,1fr)}
-  .station{padding-left:0 !important;grid-row:1 / 3;grid-column:1;display:none;grid-template-rows:auto minmax(0,1fr)}
-  .station.active{display:grid}
-  .station::before,.station::after{display:none}
-  .station .fold{display:none !important}
-  .station.folded .st-body{display:block}
+  .panel{inset:.4rem;padding:.8rem;grid-template-columns:minmax(0,1fr)}
+  .p-map{display:none}
+  .p-head,.stations,.p-foot{grid-column:1}
+  .p-head h2{font-size:1.4rem}
   .tabs{display:flex}
-  .station .st-head{display:none}
-  .st-body{margin-top:2.8rem}
-  .walk-foot{padding:.5rem .8rem .7rem;gap:.6rem}
-  .walk-foot .btn{padding:.45rem .7rem}
-  .keys,.stamp{display:none}
+  .stations{grid-template-columns:minmax(0,1fr)}
+  .station{padding-left:0 !important;display:none}
+  .station.active{display:grid}
+  .station::before,.station::after,.st-head{display:none}
+  .st-body{margin-top:0}
+  .p-foot{display:none}
 }
 </style>
 </head>
 <body>
 <header class="topbar">
   <span class="brand">Concept to Capability: <b>Microsoft Foundry</b></span>
+  <span class="hint">Select any box for details</span>
   <nav aria-label="Site">
     <a href="https://vikasgoyal.github.io/">Home</a>
     <a href="https://vikasgoyal.github.io/agentic/">Agentic AI</a>
     <a href="https://www.linkedin.com/in/vikasgoyal/" target="_blank" rel="noreferrer noopener">LinkedIn</a>
   </nav>
-  <div class="seg" role="group" aria-label="View">
-    <button type="button" id="btn-map" aria-pressed="true">Map</button>
-    <button type="button" id="btn-walk" aria-pressed="false">Walk</button>
-  </div>
 </header>
 
 <main>
-  <!-- MAP -->
-  <section class="view" id="map" aria-labelledby="map-title">
-    <div class="hero" id="hero">
-      <div>
-        <h1 id="map-title">What every agent platform needs, and what Foundry ships for it</h1>
-        <p>Read the diagram as concepts first: they hold on any platform. Then switch the names to Foundry to see the capability behind each box. A fictional claims agent at Northwind Insurance runs through all twelve.</p>
-      </div>
-      <div class="hero-ctl">
-        <div class="lens">Names
-          <div class="seg" role="group" aria-label="Names shown on the diagram" id="lens">
-            <button type="button" data-lens="concept" aria-pressed="true">Concept</button>
-            <button type="button" data-lens="both" aria-pressed="false">Both</button>
-            <button type="button" data-lens="foundry" aria-pressed="false">Foundry</button>
-          </div>
-        </div>
-        <div class="hero-btns">
-          <button class="btn gold" type="button" id="play">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Follow one claim
-          </button>
-          <button class="btn primary" type="button" id="start">Start the walk
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
+  <h1 class="sr">Agent platform architecture, from concept to Microsoft Foundry capability</h1>
+  <div class="dg" id="dg"></div>
 
-    <div class="flowcard" id="flowcard" hidden aria-live="polite">
-      <div class="fc-step" id="fc-step">1<small>of 13</small></div>
-      <div>
-        <p class="fc-head" id="fc-head"></p>
-        <p class="fc-text" id="fc-text"></p>
-      </div>
-      <div class="fc-ctl">
-        <button class="icon-btn" type="button" id="fc-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="icon-btn" type="button" id="fc-pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-        <button class="icon-btn" type="button" id="fc-next" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="btn" type="button" id="fc-open">Open this concept</button>
-        <button class="btn" type="button" id="fc-stop">Close</button>
-      </div>
-      <div class="fc-bar"><i id="fc-bar"></i></div>
-    </div>
-
-    <div class="dg lens-concept" id="dg-main"></div>
-  </section>
-
-  <!-- WALK -->
-  <section class="view" id="walk" hidden aria-label="Concept walk">
-    <aside class="rail" id="rail" aria-label="Where you are">
-      <p class="rail-h">Where you are</p>
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <aside class="p-map" aria-label="Where this sits in the architecture">
+      <p class="p-map-h">Where it sits</p>
       <div class="dg mini" id="dg-mini"></div>
-      <p class="rail-h">Walk order</p>
-      <div class="seg" role="group" aria-label="Walk order" id="order">
-        <button type="button" data-order="layer" aria-pressed="true">By layer</button>
-        <button type="button" data-order="claim" aria-pressed="false">Follow the claim</button>
-      </div>
-      <p class="order-note" id="order-note"></p>
-      <div class="rail-foot">
-        <kbd>←</kbd> <kbd>→</kbd> step &nbsp; <kbd>↑</kbd> <kbd>↓</kbd> concept<br><kbd>M</kbd> back to the map
-      </div>
+      <div class="p-map-keys">Select another box to switch.<br><kbd>←</kbd> <kbd>→</kbd> other boxes<br><kbd>Esc</kbd> back to the full diagram</div>
     </aside>
-
-    <div class="stage">
-      <div class="stage-head">
-        <button class="btn rail-toggle" type="button" id="rail-toggle" aria-controls="rail" aria-expanded="false">Diagram</button>
-        <div>
-          <div class="where" id="where"></div>
-          <h2 id="c-title"></h2>
-        </div>
-        <label class="opts"><input type="checkbox" id="show-all"> Open all three steps</label>
+    <div class="p-head">
+      <div>
+        <div class="p-where" id="p-where"></div>
+        <h2 id="p-title"></h2>
       </div>
-
-      <div class="stations" id="stations">
-        <div class="tabs" id="tabs" role="tablist" aria-label="Steps"></div>
-        <section class="station" data-k="need" data-i="1" aria-labelledby="st1">
-          <div class="st-head"><span class="st-num">1</span><span class="st-label" id="st1">The need</span></div>
-          <button class="fold" type="button" data-open="1"><strong>The need</strong></button>
-          <div class="st-body" id="b-need"></div>
-        </section>
-        <section class="station" data-k="concept" data-i="2" aria-labelledby="st2">
-          <div class="st-head"><span class="st-num">2</span><span class="st-label" id="st2">The concept</span></div>
-          <button class="fold" type="button" data-open="2"><strong>The concept</strong><span>What any platform has to provide, and what breaks without it.</span><em>Reveal</em></button>
-          <div class="st-body" id="b-concept"></div>
-        </section>
-        <section class="station" data-k="foundry" data-i="3" aria-labelledby="st3">
-          <div class="st-head"><span class="st-num">3</span><span class="st-label" id="st3">In Microsoft Foundry</span></div>
-          <button class="fold" type="button" data-open="3"><strong>In Microsoft Foundry</strong><span>The capability that delivers it, linked to current docs.</span><em>Reveal</em></button>
-          <div class="st-body" id="b-foundry"></div>
-        </section>
+      <div class="p-nav">
+        <button class="icon-btn" type="button" id="p-prev" aria-label="Previous box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn" type="button" id="p-next" aria-label="Next box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn" type="button" id="p-close" aria-label="Close and return to the diagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
       </div>
     </div>
 
-    <footer class="walk-foot">
-      <button class="btn" type="button" id="prev">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back
-      </button>
-      <div class="progress" id="progress" aria-label="Progress"></div>
-      <button class="btn primary" type="button" id="next"><span id="next-label">Next</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <span class="stamp">Checked against Microsoft Learn, Dec 9, 2026</span>
-    </footer>
+    <div class="stations" id="stations">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Steps">
+        <button class="tab" type="button" role="tab" data-tab="1">1. The need</button>
+        <button class="tab" type="button" role="tab" data-tab="2">2. The concept</button>
+        <button class="tab" type="button" role="tab" data-tab="3">3. In Foundry</button>
+      </div>
+      <section class="station" data-k="need" data-i="1">
+        <div class="st-head"><span class="st-num">1</span><span class="st-label">The need</span></div>
+        <div class="st-body" id="b-need"></div>
+      </section>
+      <section class="station" data-k="concept" data-i="2">
+        <div class="st-head"><span class="st-num">2</span><span class="st-label">The concept</span></div>
+        <div class="st-body" id="b-concept"></div>
+      </section>
+      <section class="station" data-k="foundry" data-i="3">
+        <div class="st-head"><span class="st-num">3</span><span class="st-label">In Microsoft Foundry</span></div>
+        <div class="st-body" id="b-foundry"></div>
+      </section>
+    </div>
+
+    <div class="p-foot">
+      <span></span>
+      <span>Checked against Microsoft Learn, Dec 9, 2026</span>
+    </div>
   </section>
 </main>
 
 <script>
 const LEARN = "https://learn.microsoft.com/azure/foundry/";
-
 const LAYERS = [
   {id:"reason", name:"Reason"},
   {id:"know",   name:"Know"},
@@ -642,50 +489,17 @@ const C = [
 }
 ];
 
-/* One claim, in the order it touches the platform */
-const FLOW = [
-  ["guardrails","A claim email arrives. Guardrails scan the input first and catch hidden text telling the agent to approve the payout."],
-  ["runtime","Foundry Agent Service starts the agent loop for this claim and holds the conversation state."],
-  ["models","A small, fast model triages the email: water damage, medium value. Harder coverage questions go to a stronger model."],
-  ["memory","Memory recalls that this customer called last week and prefers text updates."],
-  ["knowledge","Foundry IQ retrieves the customer's policy and coverage rules, trimmed to what this agent may see, with citations."],
-  ["identity","Before acting, the agent uses its own Entra Agent ID. It can write case notes, but it can't change payouts."],
-  ["tools","Through its toolbox, the agent books a damage inspection and opens a case in the claims system."],
-  ["a2a","Over A2A, it asks the fraud team's screening agent to review the claim."],
-  ["workflows","The amount is above the approval threshold, so the workflow pauses for a human adjuster to sign off."],
-  ["guardrails","Guardrails scan the reply before it reaches the customer."],
-  ["observability","Every model call, tool call and handoff is recorded as one trace in Application Insights."],
-  ["evaluation","Overnight, a sample of the day's traces is scored for task adherence and groundedness."],
-  ["governance","The fleet view shows this agent's cost, health and compliance next to the insurer's other agents."]
-];
 
 const IDX = Object.fromEntries(C.map((c,i)=>[c.id,i]));
-const ORDERS = {
-  layer: C.map((c,i)=>i),
-  claim: [...new Set(FLOW.map(f=>f[0]))].map(id=>IDX[id])
-};
-const ORDER_NOTE = {
-  layer:"From the reasoning core outward: think, know, act, assure, govern.",
-  claim:"In the order one Northwind claim touches the platform, from the inbox to the fleet view."
-};
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const store = {
-  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
-  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-};
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const pv = '<span class="tag">Preview</span>';
 const narrowMQ = window.matchMedia("(max-width: 900px), (max-height: 560px)");
-const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let state = {view:"map", i:0, step:1, order: store.get("c2c-order")==="claim" ? "claim" : "layer"};
-let lens = ["concept","both","foundry"].includes(store.get("c2c-lens")) ? store.get("c2c-lens") : "concept";
-let showAll = store.get("c2c-showall")==="1";
-const seen = new Set();
-$("#show-all").checked = showAll;
+let cur = -1, tab = 1, lastFocus = null;
 
 /* ---------- diagram ---------- */
 const LOOP = `<svg class="loop" viewBox="0 0 140 116" aria-hidden="true">
@@ -703,10 +517,9 @@ const LOOP = `<svg class="loop" viewBox="0 0 140 116" aria-hidden="true">
 
 function node(id, hub){
   const c = C[IDX[id]];
-  return `<button class="nd${hub?' hub':''}" type="button" data-node="${id}" data-go="${IDX[id]}" aria-label="${esc(c.name)}, in Foundry: ${esc(c.short)}">
+  return `<button class="nd${hub?' hub':''}" type="button" data-node="${id}" aria-label="${esc(c.name)}, in Foundry: ${esc(c.short)}. Show details">
     <span class="nd-c">${esc(c.name)}</span>
     ${hub ? LOOP : ""}
-    <span class="nd-q">${esc(c.need)}</span>
     <span class="nd-f">${esc(c.short)}</span>
     <span class="nd-m">${esc(c.mini)}</span>
   </button>`;
@@ -718,7 +531,6 @@ function diagram(el){
     <div class="dg-col dg-out"><span class="dg-cap">Checked by</span>${node("evaluation")}${node("observability")}${node("guardrails")}</div>
     <div class="dg-base"><span class="dg-cap">Governed by, across every agent</span>${node("identity")}${node("governance")}</div>`;
 }
-
 function drawLines(dg){
   const svg = dg.querySelector(".dg-lines");
   if(!svg || getComputedStyle(svg).display==="none") return;
@@ -736,115 +548,23 @@ function drawLines(dg){
   const m = box("models"); P.push(["models", `M${m.cx} ${m.b} L${rt.cx} ${rt.t}`, rt.cx, rt.t]);
   ["workflows","a2a"].forEach(id => { const b = box(id), my = (rt.b+b.t)/2;
     P.push([id, `M${rt.cx} ${rt.b} C${rt.cx} ${my} ${b.cx} ${my} ${b.cx} ${b.t}`, b.cx, b.t]); });
-  const base = dg.querySelector(".dg-base").getBoundingClientRect(), by = base.top-R.top;
-  [["identity",rt.l+ (rt.r-rt.l)*.3],["governance",rt.l+(rt.r-rt.l)*.7]].forEach(([id,x]) => {
-    const b = box(id); P.push([id, `M${x} ${by} L${x} ${by-6}`, x, by]); });
-  svg.innerHTML = P.filter(p=>p[0]!=="identity" && p[0]!=="governance")
-    .map(([id,d,ex,ey]) => `<path data-e="${id}" d="${d}"/><circle data-e="${id}" cx="${ex}" cy="${ey}" r="3"/>`).join("");
-  paint(dg);
+  svg.innerHTML = P.map(([id,d,ex,ey]) => `<path data-e="${id}" d="${d}"/><circle data-e="${id}" cx="${ex}" cy="${ey}" r="3"/>`).join("");
+  paint();
 }
-function paint(dg){
-  const lit = dg._lit || [];
-  dg.querySelectorAll(".dg-lines [data-e]").forEach(e => e.classList.toggle("lit", lit.includes(e.dataset.e)));
-}
-const ro = new ResizeObserver(entries => entries.forEach(e => drawLines(e.target)));
-
-/* ---------- map lens ---------- */
-function setLens(l){
-  lens = l; store.set("c2c-lens", l);
-  const dg = $("#dg-main");
-  dg.classList.remove("lens-concept","lens-both","lens-foundry");
-  dg.classList.add("lens-"+l);
-  $$("#lens button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lens===l));
-  requestAnimationFrame(() => drawLines(dg));
+function paint(){
+  const id = cur>=0 ? C[cur].id : null;
+  $$(".dg .nd").forEach(n => n.classList.toggle("lit", n.dataset.node===id));
+  $$(".dg .dg-lines [data-e]").forEach(e => e.classList.toggle("lit", e.dataset.e===id));
 }
 
-/* ---------- flow player ---------- */
-const flow = {on:false, k:0, playing:false, timer:null};
-const STEP_MS = 4200;
-function flowShow(k){
-  flow.k = Math.max(0, Math.min(FLOW.length-1, k));
-  const [id, text] = FLOW[flow.k], c = C[IDX[id]];
-  $("#fc-step").innerHTML = `${flow.k+1}<small>of ${FLOW.length}</small>`;
-  $("#fc-head").innerHTML = `<b>${esc(c.name)}</b>&nbsp;&nbsp;<i>${esc(c.short)}</i>`;
-  $("#fc-text").textContent = text;
-  $("#fc-bar").style.width = ((flow.k+1)/FLOW.length*100)+"%";
-  const dg = $("#dg-main");
-  const done = FLOW.slice(0, flow.k).map(f=>f[0]);
-  dg.querySelectorAll(".nd").forEach(n => {
-    n.classList.toggle("lit", n.dataset.node===id);
-    n.classList.toggle("done", done.includes(n.dataset.node) && n.dataset.node!==id);
-  });
-  dg._lit = [id];
-  paint(dg);
-  $("#fc-prev").disabled = flow.k===0;
-}
-function flowTick(){
-  clearTimeout(flow.timer);
-  if(!flow.playing) return;
-  flow.timer = setTimeout(() => {
-    if(flow.k < FLOW.length-1){ flowShow(flow.k+1); flowTick(); }
-    else setPlaying(false);
-  }, STEP_MS);
-}
-function setPlaying(p){
-  flow.playing = p;
-  $("#fc-pause").setAttribute("aria-label", p ? "Pause" : "Play");
-  $("#fc-pause").innerHTML = p
-    ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
-    : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-  flowTick();
-}
-function flowStart(k=0){
-  if(state.view!=="map"){ setView("map"); writeHash(); }
-  flow.on = true;
-  $("#hero").hidden = true; $("#flowcard").hidden = false;
-  $("#dg-main").classList.add("flowing");
-  flowShow(k);
-  setPlaying(!reduceMQ.matches);
-  requestAnimationFrame(() => drawLines($("#dg-main")));
-}
-function flowStop(){
-  flow.on = false; setPlaying(false);
-  $("#hero").hidden = false; $("#flowcard").hidden = true;
-  const dg = $("#dg-main");
-  dg.classList.remove("flowing"); dg._lit = [];
-  dg.querySelectorAll(".nd").forEach(n => n.classList.remove("lit","done"));
-  paint(dg);
-  requestAnimationFrame(() => drawLines(dg));
-}
-
-/* ---------- walk ---------- */
-const order = () => ORDERS[state.order];
-const pos = () => order().indexOf(state.i);
-
-function buildProgress(){
-  let p = "", last = null;
-  order().forEach(i => {
-    const c = C[i];
-    const gap = state.order==="layer" && last && last!==c.layer;
-    p += `<button type="button" data-go="${i}" class="${gap?'gap':''}" aria-label="${esc(c.name)}"><i></i></button>`;
-    last = c.layer;
-  });
-  $("#progress").innerHTML = p;
-  $("#order-note").textContent = ORDER_NOTE[state.order];
-  $$("#order button").forEach(b => b.setAttribute("aria-pressed", b.dataset.order===state.order));
-}
-
-function renderContent(){
-  const c = C[state.i], L = LAYERS.find(l=>l.id===c.layer);
-  $("#where").textContent = `Concept ${pos()+1} of ${C.length}, ` + (state.order==="claim" ? "in claim order" : `${L.name} layer`);
-  $("#c-title").textContent = c.name;
-
-  const moments = FLOW.map((f,k)=>({f,k})).filter(o=>o.f[0]===c.id);
+/* ---------- detail panel ---------- */
+function render(){
+  const c = C[cur], L = LAYERS.find(l=>l.id===c.layer);
+  $("#p-where").textContent = `${L.name} layer, ${cur+1} of ${C.length}`;
+  $("#p-title").textContent = c.name;
   $("#b-need").innerHTML = `
       <p class="need-q">${esc(c.need)}</p>
-      <div class="eg"><b>At Northwind Insurance</b><p>${esc(c.eg)}</p></div>
-      <div class="moment"><b>Where it shows up in one claim</b>
-        ${moments.map(o=>`<p><span class="sn">Step ${o.k+1} of ${FLOW.length}</span>${esc(o.f[1])}</p>`).join("")}
-        <button type="button" data-flow="${moments[0].k}">Play the claim from here</button>
-      </div>`;
-
+      <div class="eg"><b>At Northwind Insurance, a fictional example</b><p>${esc(c.eg)}</p></div>`;
   $("#b-concept").innerHTML = `
       <p class="k-h">What it is</p>
       <p class="def">${esc(c.def)}</p>
@@ -852,7 +572,6 @@ function renderContent(){
       <p class="breaks">${esc(c.breaks)}</p>
       <p class="k-h">Questions to ask before choosing a platform</p>
       <ul class="qs">${c.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`;
-
   const f = c.f;
   $("#b-foundry").innerHTML = `
       <p class="f-name-big">${esc(f.name)}${f.tag?pv:""}</p>
@@ -860,178 +579,71 @@ function renderContent(){
       <ul class="parts">${f.parts.map(p=>`<li><span><b>${esc(p[0])}</b>${p[2]?pv:""}: ${esc(p[1])}</span></li>`).join("")}</ul>
       ${f.note?`<p class="note">${esc(f.note)}</p>`:""}
       <div class="links">${f.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div>`;
+  $$(".st-body").forEach(b => b.scrollTop = 0);
+  setTab(tab);
+  paint();
 }
-
-function renderSteps(animateStep){
-  const narrow = narrowMQ.matches;
-  const reveal = narrow ? 3 : (showAll ? 3 : state.step);
-  const cols = {1:"minmax(0,1fr) minmax(0,.55fr) minmax(0,.55fr)", 2:"minmax(0,.85fr) minmax(0,1.1fr) minmax(0,.5fr)", 3:"minmax(0,.82fr) minmax(0,1fr) minmax(0,1.18fr)"}[reveal];
-  $("#stations").style.setProperty("--cols", cols);
-  $$(".station").forEach(s => {
-    const n = +s.dataset.i;
-    s.classList.toggle("open", n<=reveal);
-    s.classList.toggle("folded", n>reveal);
-    s.classList.toggle("active", n===state.step);
-  });
-  $$("#tabs button").forEach(b => { const on = +b.dataset.tab===state.step; b.setAttribute("aria-selected", on); b.classList.toggle("primary", on); });
-  if(animateStep){
-    const body = document.querySelector(`.station[data-i="${animateStep}"] .st-body`);
-    if(body){ body.classList.remove("enter"); void body.offsetWidth; body.classList.add("enter"); }
+function setTab(t){
+  tab = t;
+  $$(".station").forEach(s => s.classList.toggle("active", +s.dataset.i===t));
+  $$(".tab").forEach(b => b.setAttribute("aria-selected", +b.dataset.tab===t ? "true" : "false"));
+}
+function open(i, opts={}){
+  const wasOpen = !$("#panel").hidden;
+  cur = (i + C.length) % C.length;
+  if(!wasOpen){
+    lastFocus = document.activeElement;
+    tab = 1;
+    $("#scrim").hidden = false; $("#panel").hidden = false;
+    const p = $("#panel"); p.classList.remove("enter"); void p.offsetWidth; p.classList.add("enter");
   }
-  if(state.step===3) seen.add(state.i);
-  const p = pos();
-  $$("#progress button").forEach((b,j) => {
-    const i = order()[j];
-    const w = j===p ? state.step/3*100 : (seen.has(i)?100:0);
-    b.querySelector("i").style.width = w+"%";
-    b.setAttribute("aria-current", j===p ? "step" : "false");
-  });
-  const mini = $("#dg-mini");
-  mini.querySelectorAll(".nd").forEach(n => {
-    const i = +n.dataset.go;
-    n.classList.toggle("cur", i===state.i);
-    n.classList.toggle("seen", seen.has(i));
-    n.setAttribute("aria-current", i===state.i ? "true" : "false");
-  });
-  mini._lit = [C[state.i].id]; paint(mini);
-  $("#prev").disabled = p===0 && state.step===1;
-  const atEnd = p===C.length-1 && state.step===3;
-  $("#next-label").textContent = atEnd ? "Back to map" : (state.step<3 && !showAll && !narrow ? "Reveal next" : "Next");
+  render();
+  if(!wasOpen){ $("#p-close").focus(); requestAnimationFrame(() => drawLines($("#dg-mini"))); }
+  if(!opts.noHash) history.replaceState(null, "", "#"+C[cur].id);
 }
-
-function setView(v){
-  if(v!=="map" && flow.on) flowStop();
-  state.view = v;
-  $("#map").hidden = v!=="map";
-  $("#walk").hidden = v!=="walk";
-  $("#btn-map").setAttribute("aria-pressed", v==="map");
-  $("#btn-walk").setAttribute("aria-pressed", v==="walk");
-  closeRail();
+function close(){
+  if($("#panel").hidden) return;
+  $("#scrim").hidden = true; $("#panel").hidden = true;
+  const id = C[cur].id;
+  cur = -1; paint();
+  history.replaceState(null, "", location.pathname + location.search);
+  const back = document.querySelector(`#dg [data-node="${id}"]`) || lastFocus;
+  if(back) back.focus();
 }
-
-function go(i, step, opts={}){
-  const changed = i!==state.i || state.view!=="walk";
-  state.i = Math.max(0, Math.min(C.length-1, i));
-  state.step = step;
-  if(state.view!=="walk") setView("walk");
-  if(changed) renderContent();
-  renderSteps(changed ? null : step);
-  if(changed) $$(".st-body").forEach(b=>{b.classList.remove("enter"); void b.offsetWidth; b.classList.add("enter");});
-  if(!opts.noHash) writeHash();
-}
-const firstStep = () => (showAll && !narrowMQ.matches) ? 3 : 1;
-function next(){
-  if(state.step<3) return go(state.i, state.step+1);
-  const p = pos();
-  if(p<C.length-1) return go(order()[p+1], firstStep());
-  setView("map"); writeHash();
-}
-function prev(){
-  if(state.step>1) return go(state.i, state.step-1);
-  const p = pos();
-  if(p>0) return go(order()[p-1], 3);
-}
-function setOrder(o){
-  state.order = o; store.set("c2c-order", o);
-  buildProgress();
-  if(state.view==="walk"){ renderContent(); renderSteps(); }
-}
-
-/* ---------- hash ---------- */
-function writeHash(){
-  const h = state.view==="map" ? "#map" : `#${C[state.i].id}/${state.step}`;
-  if(location.hash!==h) history.replaceState(null,"",h);
-}
-function readHash(){
-  const h = location.hash.slice(1);
-  if(!h || h==="map"){ setView("map"); return; }
-  const [id, s] = h.split("/");
-  if(!(id in IDX)){ setView("map"); return; }
-  state.i = -1;
-  go(IDX[id], Math.min(3, Math.max(1, +s||1)), {noHash:true});
-}
-
-function closeRail(){ $("#walk").classList.remove("rail-open"); $("#rail-toggle").setAttribute("aria-expanded","false"); }
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
-  const fl = e.target.closest("[data-flow]");
-  if(fl){ flowStart(+fl.dataset.flow); return; }
-  const g = e.target.closest("[data-go]");
-  if(g){
-    const i = +g.dataset.go;
-    if(flow.on && g.closest("#dg-main")){ const k = FLOW.findIndex(f=>f[0]===C[i].id); flowShow(k); setPlaying(false); return; }
-    go(i, (i===state.i && state.view==="walk") ? state.step : firstStep());
-    closeRail(); return;
-  }
-  const o = e.target.closest("[data-open]"); if(o){ go(state.i, +o.dataset.open); return; }
-  const t = e.target.closest("[data-tab]"); if(t){ go(state.i, +t.dataset.tab); return; }
-  const ln = e.target.closest("[data-lens]"); if(ln){ setLens(ln.dataset.lens); return; }
-  const od = e.target.closest("[data-order]"); if(od){ setOrder(od.dataset.order); return; }
-  if($("#walk").classList.contains("rail-open") && !e.target.closest("#rail") && !e.target.closest("#rail-toggle")) closeRail();
+  const n = e.target.closest(".dg [data-node]"); if(n){ open(IDX[n.dataset.node]); return; }
+  const t = e.target.closest("[data-tab]"); if(t){ setTab(+t.dataset.tab); return; }
 });
-$("#start").addEventListener("click", ()=>{ state.i=-1; go(order()[0], firstStep()); });
-$("#play").addEventListener("click", ()=>flowStart(0));
-$("#fc-prev").addEventListener("click", ()=>{ setPlaying(false); flowShow(flow.k-1); });
-$("#fc-next").addEventListener("click", ()=>{ setPlaying(false); flowShow(flow.k+1); });
-$("#fc-pause").addEventListener("click", ()=>{
-  if(!flow.playing && flow.k===FLOW.length-1) flowShow(0);
-  setPlaying(!flow.playing);
-});
-$("#fc-stop").addEventListener("click", flowStop);
-$("#fc-open").addEventListener("click", ()=>{ const id = FLOW[flow.k][0]; state.i=-1; go(IDX[id], firstStep()); });
-$("#btn-map").addEventListener("click", ()=>{ setView("map"); writeHash(); });
-$("#btn-walk").addEventListener("click", ()=>{ const i = state.i; state.i=-1; go(i, state.step||1); });
-$("#next").addEventListener("click", next);
-$("#prev").addEventListener("click", prev);
-$("#rail-toggle").addEventListener("click", ()=>{
-  const open = !$("#walk").classList.contains("rail-open");
-  $("#walk").classList.toggle("rail-open", open);
-  $("#rail-toggle").setAttribute("aria-expanded", open);
-  if(open) requestAnimationFrame(()=>drawLines($("#dg-mini")));
-});
-$("#show-all").addEventListener("change", e => {
-  showAll = e.target.checked; store.set("c2c-showall", showAll?"1":"0");
-  if(showAll) state.step = 3;
-  renderSteps(); writeHash();
-});
+$("#scrim").addEventListener("click", close);
+$("#p-close").addEventListener("click", close);
+$("#p-prev").addEventListener("click", () => open(cur-1));
+$("#p-next").addEventListener("click", () => open(cur+1));
 document.addEventListener("keydown", e => {
-  if(e.altKey||e.ctrlKey||e.metaKey) return;
-  if(e.target.matches("input,textarea")) return;
-  const k = e.key;
-  if(state.view==="map"){
-    if(flow.on){
-      if(k==="ArrowRight"){ setPlaying(false); flowShow(flow.k+1); e.preventDefault(); }
-      else if(k==="ArrowLeft"){ setPlaying(false); flowShow(flow.k-1); e.preventDefault(); }
-      else if(k===" "){ setPlaying(!flow.playing); e.preventDefault(); }
-      else if(k==="Escape"){ flowStop(); }
-      return;
-    }
-    if(document.activeElement===document.body){
-      if(k==="Enter"||k==="ArrowRight"){ state.i=-1; go(order()[0], firstStep()); e.preventDefault(); }
-      if(k==="p"||k==="P"){ flowStart(0); }
-    }
-    return;
+  if($("#panel").hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.key==="Escape"){ close(); }
+  else if(e.key==="ArrowRight"){ open(cur+1); e.preventDefault(); }
+  else if(e.key==="ArrowLeft"){ open(cur-1); e.preventDefault(); }
+  else if(e.key==="Tab"){
+    const f = [...$("#panel").querySelectorAll("button, a")].filter(x => x.offsetParent);
+    if(!f.length) return;
+    if(e.shiftKey && document.activeElement===f[0]){ f[f.length-1].focus(); e.preventDefault(); }
+    else if(!e.shiftKey && document.activeElement===f[f.length-1]){ f[0].focus(); e.preventDefault(); }
   }
-  if(k==="ArrowRight"){ next(); e.preventDefault(); }
-  else if(k==="ArrowLeft"){ prev(); e.preventDefault(); }
-  else if(k==="ArrowDown"||k==="PageDown"){ const p=pos(); if(p<C.length-1) go(order()[p+1], firstStep()); e.preventDefault(); }
-  else if(k==="ArrowUp"||k==="PageUp"){ const p=pos(); if(p>0) go(order()[p-1], firstStep()); e.preventDefault(); }
-  else if(k==="1"||k==="2"||k==="3"){ go(state.i, +k); }
-  else if(k==="m"||k==="M"||k==="Escape"){ setView("map"); writeHash(); }
 });
-narrowMQ.addEventListener("change", ()=>{ if(state.view==="walk") renderSteps(); });
-window.addEventListener("hashchange", readHash);
+function fromHash(){
+  const id = location.hash.slice(1);
+  if(id in IDX) open(IDX[id], {noHash:true}); else close();
+}
+window.addEventListener("hashchange", fromHash);
 
 /* ---------- init ---------- */
-diagram($("#dg-main")); diagram($("#dg-mini"));
-ro.observe($("#dg-main")); ro.observe($("#dg-mini"));
-$("#tabs").innerHTML = ["The need","The concept","In Foundry"].map((t,k)=>`<button class="btn" type="button" role="tab" data-tab="${k+1}">${k+1}. ${t}</button>`).join("");
-setLens(lens);
-buildProgress();
-state.i = 0; renderContent();
-readHash();
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ drawLines($("#dg-main")); drawLines($("#dg-mini")); });
+diagram($("#dg")); diagram($("#dg-mini"));
+const ro = new ResizeObserver(es => es.forEach(e => drawLines(e.target)));
+ro.observe($("#dg")); ro.observe($("#dg-mini"));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawLines($("#dg")); drawLines($("#dg-mini")); });
+fromHash();
 </script>
 </body>
 </html>
