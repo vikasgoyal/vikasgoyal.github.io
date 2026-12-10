@@ -87,9 +87,71 @@
 
       .article-shell {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
+        min-width: 0;
         padding-top: 0.25rem;
       }
+
+      /* Contents rail: sticky list on the left on wide screens, hidden on narrow ones */
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      nav.toc { display: none; }
+      .a2ui-hero,
+      .a2ui-summary,
+      .a2ui-section { scroll-margin-top: 24px; }
+
+      @media (min-width: 1000px) {
+        .page-shell { max-width: 1260px; }
+        .layout { grid-template-columns: 220px minmax(0, 980px); gap: 40px; justify-content: center; }
+        nav.toc {
+          display: block;
+          position: sticky;
+          top: 24px;
+          align-self: start;
+          max-height: calc(100vh - 48px);
+          overflow-y: auto;
+          padding: 8px 0 16px;
+          counter-reset: toc;
+        }
+      }
+
+      .toc-label {
+        margin: 0 0 8px;
+        color: #6b7280;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .toc ol + .toc-label { margin-top: 18px; }
+
+      .toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+
+      .toc a {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        align-items: baseline;
+        padding: 6px 8px;
+        border-radius: 8px;
+        color: var(--a2ui-ink-soft);
+        font-size: 0.88rem;
+        font-weight: 500;
+        line-height: 1.35;
+        text-decoration: none;
+      }
+
+      .toc a::before {
+        counter-increment: toc;
+        content: counter(toc);
+        color: #9ca3af;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.74rem;
+      }
+
+      .toc a:hover { background: rgba(23, 60, 115, 0.06); color: var(--a2ui-ink); }
+      .toc a.active { background: rgba(23, 60, 115, 0.10); color: var(--a2ui-blue); font-weight: 700; }
+      .toc a.active::before { color: var(--a2ui-blue); }
 
       #a2ui-article {
         max-width: none;
@@ -220,6 +282,7 @@
         margin-bottom: 0;
       }
 
+      .a2ui-summary h2,
       .a2ui-section h2,
       .a2ui-section h3 {
         margin-top: 0;
@@ -325,9 +388,12 @@
   <body>
     <div class="page-shell">
       <div id="header-container"></div>
-      <main class="article-shell">
-        <article id="a2ui-article" aria-live="polite"></article>
-      </main>
+      <div class="layout">
+        <nav class="toc" id="toc" aria-label="Contents"></nav>
+        <main class="article-shell">
+          <article id="a2ui-article" aria-live="polite"></article>
+        </main>
+      </div>
       <div id="footer-container"></div>
     </div>
 
@@ -1000,7 +1066,7 @@ Structured outputs help models return predictable JSON. A2UI uses structured mes
 
 ### AG-UI, A2A, and MCP
 
-Other protocols and transports can carry agent events, tool calls, or app interactions. A2UI can sit alongside them as the UI description layer.
+Other protocols and transports can carry agent events, tool calls, or app interactions. A2UI can sit alongside them as the UI description layer. MCP connects agents to tools and data, and A2A connects agents to other agents; A2UI messages can travel over A2A as an extension. For the details of each, see [Understanding MCP](https://vikasgoyal.github.io/agentic/design/understanding-mcp.html) and [Understanding A2A](https://vikasgoyal.github.io/agentic/design/understanding-a2a.html).
 
 ## Example: Enterprise IT Request Assistant
 
@@ -1144,6 +1210,10 @@ For enterprise applications, this is especially compelling. Many business workfl
 An enterprise IT request assistant illustrates the pattern well: a user asks naturally, the backend agent generates A2UI-compatible messages, the backend validates them, the frontend renders them, and user actions continue the workflow.
 
 That is the core promise of A2UI: agents that do not just answer, but assemble the right interface for the task at hand.
+
+## References
+
+- Related on this site: [Understanding MCP](https://vikasgoyal.github.io/agentic/design/understanding-mcp.html), [Understanding A2A](https://vikasgoyal.github.io/agentic/design/understanding-a2a.html), [MCP as a foundational layer of the AI-native internet](https://vikasgoyal.github.io/agentic/mcpfoundation.html), [Protocol Interop (MCP / A2A) pattern](https://vikasgoyal.github.io/agentic/patterns/protocol-interop/)
     </textarea>
     <script src="../../headerfooter.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -1177,6 +1247,21 @@ That is the core promise of A2UI: agents that do not just answer, but assemble t
         var template = document.createElement('template');
         template.innerHTML = parsed;
 
+        template.content.querySelectorAll('a[href]').forEach(function(link) {
+          var url;
+          try {
+            url = new URL(link.getAttribute('href'), window.location.href);
+          } catch (e) {
+            return;
+          }
+          var isWeb = url.protocol === 'http:' || url.protocol === 'https:';
+          var isOwnSite = url.hostname === 'vikasgoyal.github.io' || url.hostname === window.location.hostname;
+          if (isWeb && !isOwnSite) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
         var h1 = template.content.querySelector('h1');
         if (h1) {
           var hero = document.createElement('header');
@@ -1199,12 +1284,19 @@ That is the core promise of A2UI: agents that do not just answer, but assemble t
           target.appendChild(hero);
         }
 
+        var tocEntries = [];
         var nodes = Array.from(template.content.childNodes);
         var currentSection = null;
         nodes.forEach(function(node) {
+          if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) {
+            return;
+          }
+
           if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'H2') {
             currentSection = document.createElement('section');
             currentSection.className = node.textContent.trim() === 'Executive Summary' ? 'a2ui-summary' : 'a2ui-section';
+            currentSection.id = node.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            tocEntries.push({ id: currentSection.id, title: node.textContent.trim() });
             target.appendChild(currentSection);
           }
 
@@ -1216,6 +1308,53 @@ That is the core promise of A2UI: agents that do not just answer, but assemble t
 
           currentSection.appendChild(node);
         });
+
+        var toc = document.getElementById('toc');
+        if (toc && tocEntries.length) {
+          var groups = {
+            'Executive Summary': 'Overview',
+            'The Core Philosophy': 'How it works',
+            'Patterns That Work Well': 'In practice',
+            'Security Model': 'Building it',
+            'Common Questions': 'Wrap-up'
+          };
+          var list = null;
+          tocEntries.forEach(function(entry) {
+            if (groups[entry.title] || !list) {
+              var label = document.createElement('p');
+              label.className = 'toc-label';
+              label.textContent = groups[entry.title] || 'Contents';
+              toc.appendChild(label);
+              list = document.createElement('ol');
+              toc.appendChild(list);
+            }
+            var item = document.createElement('li');
+            var link = document.createElement('a');
+            link.href = '#' + entry.id;
+            var shortTitle = entry.title.split(':')[0];
+            link.textContent = (shortTitle.indexOf(' ') > -1 ? shortTitle : entry.title).replace(/\?$/, '');
+            item.appendChild(link);
+            list.appendChild(item);
+          });
+
+          var tocLinks = Array.from(toc.querySelectorAll('a'));
+          var tocSections = tocLinks.map(function(link) {
+            return document.getElementById(link.getAttribute('href').slice(1));
+          });
+          var highlightToc = function() {
+            var current = 0;
+            tocSections.forEach(function(section, i) {
+              if (section && section.getBoundingClientRect().top < window.innerHeight * 0.35) {
+                current = i;
+              }
+            });
+            tocLinks.forEach(function(link, i) {
+              link.classList.toggle('active', i === current);
+            });
+          };
+          window.addEventListener('scroll', highlightToc, { passive: true });
+          highlightToc();
+        }
 
         if (window.mermaid) {
           mermaid.initialize({ startOnLoad: false, theme: 'neutral' });

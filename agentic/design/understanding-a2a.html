@@ -81,7 +81,67 @@
       }
 
       .page-shell { max-width: 980px; margin: 0 auto; }
-      .article-shell { display: grid; gap: 1rem; padding-top: 0.25rem; }
+
+      /* Contents rail: sticky list on the left on wide screens, hidden on narrow ones */
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      nav.toc { display: none; }
+      .a2a-hero,
+      .a2a-summary,
+      .a2a-section { scroll-margin-top: 24px; }
+
+      @media (min-width: 1000px) {
+        .page-shell { max-width: 1260px; }
+        .layout { grid-template-columns: 220px minmax(0, 980px); gap: 40px; justify-content: center; }
+        nav.toc {
+          display: block;
+          position: sticky;
+          top: 24px;
+          align-self: start;
+          max-height: calc(100vh - 48px);
+          overflow-y: auto;
+          padding: 8px 0 16px;
+          counter-reset: toc;
+        }
+      }
+
+      .toc-label {
+        margin: 0 0 8px;
+        color: #6b7280;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .toc ol + .toc-label { margin-top: 18px; }
+
+      .toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+
+      .toc a {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        align-items: baseline;
+        padding: 6px 8px;
+        border-radius: 8px;
+        color: var(--a2a-ink-soft);
+        font-size: 0.88rem;
+        font-weight: 500;
+        line-height: 1.35;
+        text-decoration: none;
+      }
+
+      .toc a::before {
+        counter-increment: toc;
+        content: counter(toc);
+        color: #9ca3af;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.74rem;
+      }
+
+      .toc a:hover { background: rgba(23, 60, 115, 0.06); color: var(--a2a-ink); }
+      .toc a.active { background: rgba(23, 60, 115, 0.10); color: var(--a2a-blue); font-weight: 700; }
+      .toc a.active::before { color: var(--a2a-blue); }
+      .article-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; padding-top: 0.25rem; }
       #a2a-article { max-width: none; margin: 0; padding: 0; }
 
       .a2a-hero,
@@ -171,6 +231,7 @@
       .a2a-section ol:last-child,
       .a2a-section pre:last-child { margin-bottom: 0; }
 
+      .a2a-summary h2,
       .a2a-section h2,
       .a2a-section h3 { margin-top: 0; }
 
@@ -282,9 +343,12 @@
   <body>
     <div class="page-shell">
       <div id="header-container"></div>
-      <main class="article-shell">
-        <article id="a2a-article" aria-live="polite"></article>
-      </main>
+      <div class="layout">
+        <nav class="toc" id="toc" aria-label="Contents"></nav>
+        <main class="article-shell">
+          <article id="a2a-article" aria-live="polite"></article>
+        </main>
+      </div>
       <div id="footer-container"></div>
     </div>
 
@@ -961,7 +1025,7 @@ For enterprise architects, that changes the design question. Instead of "which f
 - **OpenAI Agents SDK**: no native A2A support as of December 2026 ([feature request](https://github.com/openai/openai-agents-python/issues/1374)). Wrap the agent in an `AgentExecutor` from the [A2A Python SDK](https://github.com/a2aproject/a2a-python) to serve it over A2A. See the [OpenAI Agents SDK docs](https://openai.github.io/openai-agents-python/) for the agent side.
 - **Claude Agent SDK**: no built-in A2A support documented as of December 2026. Use the same approach with the [A2A Python SDK](https://github.com/a2aproject/a2a-python) or [JavaScript SDK](https://github.com/a2aproject/a2a-js). See the [Claude Agent SDK docs](https://platform.claude.com/docs/en/agent-sdk/overview) for the agent side.
 - **Samples for any framework**: [a2aproject/a2a-samples](https://github.com/a2aproject/a2a-samples), with Python, JavaScript, Java, Go and .NET agents
-- Related on this site: [Understanding MCP](https://vikasgoyal.github.io/agentic/design/understanding-mcp.html), [MCP as a foundational layer of the AI-native internet](https://vikasgoyal.github.io/agentic/mcpfoundation.html), [Protocol Interop (MCP / A2A) pattern](https://vikasgoyal.github.io/agentic/patterns/protocol-interop/), [Multi-Agent Systems Reference Architecture](https://vikasgoyal.github.io/agentic/refarchmas.html)
+- Related on this site: [Understanding MCP](https://vikasgoyal.github.io/agentic/design/understanding-mcp.html), [Understanding A2UI](https://vikasgoyal.github.io/agentic/design/understanding-a2ui.html), [MCP as a foundational layer of the AI-native internet](https://vikasgoyal.github.io/agentic/mcpfoundation.html), [Protocol Interop (MCP / A2A) pattern](https://vikasgoyal.github.io/agentic/patterns/protocol-interop/), [Multi-Agent Systems Reference Architecture](https://vikasgoyal.github.io/agentic/refarchmas.html)
     </textarea>
     <script src="../../headerfooter.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -1036,6 +1100,7 @@ For enterprise architects, that changes the design question. Instead of "which f
           target.appendChild(hero);
         }
 
+        var tocEntries = [];
         var nodes = Array.from(template.content.childNodes);
         var currentSection = null;
         nodes.forEach(function(node) {
@@ -1046,6 +1111,8 @@ For enterprise architects, that changes the design question. Instead of "which f
           if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'H2') {
             currentSection = document.createElement('section');
             currentSection.className = node.textContent.trim() === 'Executive Summary' ? 'a2a-summary' : 'a2a-section';
+            currentSection.id = node.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            tocEntries.push({ id: currentSection.id, title: node.textContent.trim() });
             target.appendChild(currentSection);
           }
 
@@ -1057,6 +1124,51 @@ For enterprise architects, that changes the design question. Instead of "which f
 
           currentSection.appendChild(node);
         });
+
+        var toc = document.getElementById('toc');
+        if (toc && tocEntries.length) {
+          var groups = {
+            'Executive Summary': 'Overview',
+            'The Core Philosophy': 'How it works',
+            'Reference Architecture': 'In practice',
+            'Common Questions': 'Wrap-up'
+          };
+          var list = null;
+          tocEntries.forEach(function(entry) {
+            if (groups[entry.title] || !list) {
+              var label = document.createElement('p');
+              label.className = 'toc-label';
+              label.textContent = groups[entry.title] || 'Contents';
+              toc.appendChild(label);
+              list = document.createElement('ol');
+              toc.appendChild(list);
+            }
+            var item = document.createElement('li');
+            var link = document.createElement('a');
+            link.href = '#' + entry.id;
+            link.textContent = entry.title.split(':')[0].replace(/\?$/, '');
+            item.appendChild(link);
+            list.appendChild(item);
+          });
+
+          var tocLinks = Array.from(toc.querySelectorAll('a'));
+          var tocSections = tocLinks.map(function(link) {
+            return document.getElementById(link.getAttribute('href').slice(1));
+          });
+          var highlightToc = function() {
+            var current = 0;
+            tocSections.forEach(function(section, i) {
+              if (section && section.getBoundingClientRect().top < window.innerHeight * 0.35) {
+                current = i;
+              }
+            });
+            tocLinks.forEach(function(link, i) {
+              link.classList.toggle('active', i === current);
+            });
+          };
+          window.addEventListener('scroll', highlightToc, { passive: true });
+          highlightToc();
+        }
 
         if (window.mermaid) {
           mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
