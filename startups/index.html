@@ -240,6 +240,15 @@
       overflow: hidden;
       border-radius: var(--radius-xl);
       padding: 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-main {
+      position: relative;
+      min-width: 0;
     }
 
     .hero-panel::before {
@@ -283,9 +292,10 @@
 
     .hero h1 {
       position: relative;
-      max-width: 12ch;
+      max-width: 18ch;
       margin-top: 16px;
-      font-size: clamp(2.6rem, 5vw, 4.9rem);
+      font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+      line-height: 1.1;
     }
 
     .hero-copy,
@@ -361,8 +371,8 @@
 
     .hero-metrics {
       position: relative;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-top: 28px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
     .metric,
@@ -510,8 +520,18 @@
       line-height: 1.8;
     }
 
+    @media (max-width: 960px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1080px) {
-      .hero-metrics,
       .signal-grid,
       .feature-grid,
       .topic-grid,
@@ -529,6 +549,15 @@
       .section-heading {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .brand {
+        flex: 0 0 auto;
+        min-width: 0;
+      }
+
+      .topnav {
+        justify-content: flex-start;
       }
 
       .hero-panel,
@@ -567,13 +596,14 @@
         <a class="nav-highlight" href="./" aria-current="page">Startups</a>
         <a href="../ecp/">Career Guidance</a>
         <a href="../showcase/">Showcase</a>
-        <a href="https://www.linkedin.com/in/vikasgoyal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/vikasgoyal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <button type="button" class="site-search-btn" data-site-search aria-keyshortcuts="/" aria-label="Search the site" title="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       </nav>
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-panel">
+        <div class="hero-main">
         <div class="eyebrow">Startup Hub</div>
         <h1 id="hero-title">Startup writing for founders, mentors, and early-stage builders.</h1>
         <p class="hero-copy">
@@ -584,6 +614,7 @@
           <a class="button button-primary" href="#featured">Start with the featured guides</a>
           <a class="button button-secondary" href="https://vikasgoyal.github.io/industries/startups/index.html">AI startups report</a>
           <a class="button button-secondary" href="#topics">Browse by topic</a>
+        </div>
         </div>
         <div class="hero-metrics" aria-label="Collection signals">
           <div class="metric">
@@ -602,24 +633,6 @@
       </div>
     </section>
 
-    <section class="signal-grid" aria-label="What this collection covers">
-      <article class="signal-card">
-        <strong>Early-stage judgment</strong>
-        <p>How founders frame the problem, define the company they want to build, and avoid shallow narratives about AI and work.</p>
-      </article>
-      <article class="signal-card">
-        <strong>Funding decisions</strong>
-        <p>How rounds, investor expectations, and stage-specific trade-offs shape what a company can responsibly do next.</p>
-      </article>
-      <article class="signal-card">
-        <strong>Mentorship quality</strong>
-        <p>How first meetings become more useful when questions are structured around motivation, challenges, growth, and vision.</p>
-      </article>
-      <article class="signal-card">
-        <strong>AI startup perspective</strong>
-        <p>How to think about product direction when the temptation is to chase automation rhetoric instead of real value creation.</p>
-      </article>
-    </section>
 
     <section class="section-card" id="featured" aria-labelledby="featured-title">
       <div class="section-heading">
