@@ -265,6 +265,15 @@
       overflow: hidden;
       border-radius: var(--radius-xl);
       padding: 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-main {
+      position: relative;
+      min-width: 0;
     }
 
     .hero-panel::before {
@@ -297,10 +306,10 @@
       position: relative;
       margin: 0 0 18px;
       font-family: 'Libre Baskerville', Georgia, serif;
-      font-size: clamp(2.25rem, 4.6vw, 4.15rem);
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      max-width: 10ch;
+      font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
     }
 
     .hero-copy {
@@ -309,7 +318,7 @@
       font-size: 1.08rem;
       line-height: 1.8;
       color: var(--ink-soft);
-      margin-bottom: 28px;
+      margin-bottom: 0;
     }
 
     .hero-actions {
@@ -317,7 +326,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 28px;
     }
 
     .button {
@@ -351,7 +359,7 @@
     .hero-metrics {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
     }
 
@@ -564,6 +572,17 @@
       font-size: 0.9rem;
     }
 
+    @media (max-width: 960px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1100px) {
       .resource-grid,
       .footer-grid,
@@ -583,6 +602,15 @@
       .section-heading {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .brand {
+        flex: 0 0 auto;
+        min-width: 0;
+      }
+
+      .topnav {
+        justify-content: flex-start;
       }
 
       .hero-panel,
@@ -621,21 +649,19 @@
         <a href="../startups/">Startups</a>
         <a class="nav-highlight" href="./" aria-current="page">Career Guidance</a>
         <a href="../showcase/">Showcase</a>
-        <a href="https://www.linkedin.com/in/vikasgoyal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/vikasgoyal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <button type="button" class="site-search-btn" data-site-search aria-keyshortcuts="/" aria-label="Search the site" title="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       </nav>
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-panel">
+        <div class="hero-main">
         <div class="eyebrow">Career Growth Hub</div>
         <h1 id="hero-title">Early career guidance for people building judgment, not just resumes.</h1>
         <p class="hero-copy">
           This page brings together practical writing for students and early career professionals who want to get stronger at work: how to build trust, how to think about software and AI, how to learn faster, and how to develop the kind of judgment that compounds over time.
         </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#featured">Start with the featured pieces</a>
-          <a class="button button-secondary" href="#topics">Browse by topic</a>
         </div>
         <div class="hero-metrics" aria-label="Topic signals">
           <div class="metric">
@@ -652,25 +678,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="signal-grid" aria-label="What this collection covers">
-      <article class="signal-card">
-        <strong>Professional growth</strong>
-        <p>Career habits, mindset shifts, and the difference between looking polished and becoming capable.</p>
-      </article>
-      <article class="signal-card">
-        <strong>Workplace judgment</strong>
-        <p>Trust, culture, closeout discipline, and the kinds of behaviors that quietly shape reputation.</p>
-      </article>
-      <article class="signal-card">
-        <strong>Software foundations</strong>
-        <p>How development practices, systems thinking, and learning patterns matter early in your career.</p>
-      </article>
-      <article class="signal-card">
-        <strong>Student pathways</strong>
-        <p>Accessible material for high school and college learners who are entering technical work.</p>
-      </article>
     </section>
 
     <section class="section-card" id="featured" aria-labelledby="featured-title">
