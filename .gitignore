@@ -28,6 +28,7 @@ md/
 *copy.html
 # Agent-readable Markdown twins of pages
 !agentic/*.md
+!agentic/observe/stop-counting-agents.md
 
 # Built in CI by tools/build-search-index.py
 search-index.json

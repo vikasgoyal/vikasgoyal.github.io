@@ -11,6 +11,8 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 - [Agentic Pattern Library JSON](https://vikasgoyal.github.io/agentic/patterns/patterns.json): structured fields per pattern
 - [Agentic Pattern Library agent skill](https://vikasgoyal.github.io/agentic/patterns/skill/SKILL.md): drop-in SKILL.md for coding agents
 - [Rego primer (Markdown)](https://vikasgoyal.github.io/agentic/rego-primer.md): Rego and OPA policy as code, with agent tool-call guardrails and Microsoft Foundry Agent Controls
+- [Stop Counting Agents. Start Proving Outcomes. (Markdown)](https://vikasgoyal.github.io/agentic/observe/stop-counting-agents.md): perspective on why advantage in AI comes from proving agent outcomes in production, not from agent count
+- [AI Agents Won't Pay Off Until You Build the Roads (Markdown)](https://vikasgoyal.github.io/agentic/design/agents-need-roads.md): perspective on why AI's value gap is organizational; agents need redesigned workflows, roles, handoffs and real management, like cars needed roads
 
 ## Agentic AI
 
@@ -28,6 +30,7 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 - [System 1 Models: a practical guide to decision models](https://vikasgoyal.github.io/agentic/design/system-1-models.html)
 - [Multi-Agent Systems (MAS) Reference Architecture](https://vikasgoyal.github.io/agentic/refarchmas.html)
 - [Agentic AI: a strategic overview for CXOs](https://vikasgoyal.github.io/agentic/agenticai.html)
+- [AI Agents Won't Pay Off Until You Build the Roads](https://vikasgoyal.github.io/agentic/design/agents-need-roads.html): AI value comes from complements (goal-based workflows, redrawn roles and handoffs, agent management, learning loops), not the technology alone
 
 ## Evaluation and governance
 
@@ -37,6 +40,7 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 - [Eval content map](https://vikasgoyal.github.io/agentic/observe/eval-content-map.html)
 - [Runtime Governance: 10 policies no agent should reach production without](https://vikasgoyal.github.io/agentic/observe/runtime-governance.html)
 - [Safety evals and red teaming](https://vikasgoyal.github.io/agentic/observe/safety-evals-red-teaming.html)
+- [Stop Counting Agents. Start Proving Outcomes.](https://vikasgoyal.github.io/agentic/observe/stop-counting-agents.html): agents are cheap to build and expensive to trust; autonomy raises the burden of proof, so fund evaluation, monitoring, governance and reliability first
 
 ## Other sections
 

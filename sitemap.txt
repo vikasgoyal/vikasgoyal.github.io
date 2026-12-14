@@ -45,6 +45,7 @@ https://vikasgoyal.github.io/agentic/teachableagents.html
 https://vikasgoyal.github.io/agentic/whynowagentic.html
 https://vikasgoyal.github.io/agentic/rego-primer.html
 https://vikasgoyal.github.io/agentic/security/agent-controls-service.html
+https://vikasgoyal.github.io/agentic/design/agents-need-roads.html
 https://vikasgoyal.github.io/agentic/design/system-1-models.html
 https://vikasgoyal.github.io/agentic/observe/build-time-evals.html
 https://vikasgoyal.github.io/agentic/observe/business-metrics-evals.html
@@ -58,6 +59,7 @@ https://vikasgoyal.github.io/agentic/observe/rag-evals.html
 https://vikasgoyal.github.io/agentic/observe/runtime-governance.html
 https://vikasgoyal.github.io/agentic/observe/runtime-evals-observability.html
 https://vikasgoyal.github.io/agentic/observe/safety-evals-red-teaming.html
+https://vikasgoyal.github.io/agentic/observe/stop-counting-agents.html
 https://vikasgoyal.github.io/agentic/observe/whatareevals.html
 https://vikasgoyal.github.io/blog/
 https://vikasgoyal.github.io/blog/2025/12/cofounder-intention-intuition-intelligence.html
