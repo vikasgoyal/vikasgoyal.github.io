@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBXY60BLWE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ZBXY60BLWE');
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-8607681845167073">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Choose the hill before you climb: your agent will only get as good as its eval | Vikas Goyal</title>
+    <meta name="description" content="Hill climbing makes AI agents better at whatever you score. Why the business should own the eval, with a worked example and three decisions for leaders.">
+    <meta name="keywords" content="agentic AI, AI agents, hill climbing, AI evals, agent evaluation, prompt optimization, reward hacking, Goodhart's law, LLM as a judge, self-improving agents, enterprise AI strategy">
+    <meta name="author" content="Vikas Goyal">
+    <meta name="robots" content="index, follow, max-snippet:-1">
+    <link rel="canonical" href="https://vikasgoyal.github.io/agentic/observe/choose-the-hill.html">
+    <link rel="alternate" type="text/markdown" title="Markdown version for AI agents" href="https://vikasgoyal.github.io/agentic/observe/choose-the-hill.md">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <!-- Article tags -->
+    <meta property="article:author" content="Vikas Goyal">
+    <meta property="article:published_time" content="2026-12-15">
+    <meta property="article:modified_time" content="2026-12-15">
+    <meta property="article:section" content="Agentic AI: Evaluation and Governance">
+    <meta property="article:tag" content="Agentic AI">
+    <meta property="article:tag" content="Evaluation">
+    <meta property="article:tag" content="Hill climbing">
+    <meta property="article:tag" content="Evals">
+    <meta property="article:tag" content="Agent optimization">
+    <meta property="article:tag" content="AI strategy">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Choose the hill before you climb: your agent will only get as good as its eval">
+    <meta property="og:description" content="Tuning an AI agent is becoming automated. Deciding what counts as better is still a job for the business.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vikasgoyal.github.io/agentic/observe/choose-the-hill.html">
+    <meta property="og:site_name" content="Vikas Goyal">
+    <meta property="og:image" content="https://vikasgoyal.github.io/agentic/assets/choose-the-hill.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A climber plants a flag on a small hill while fog hides a taller one">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://vikasgoyal.github.io/agentic/assets/choose-the-hill.png">
+    <meta name="twitter:title" content="Choose the hill before you climb: your agent will only get as good as its eval">
+    <meta name="twitter:description" content="Tuning an AI agent is becoming automated. Deciding what counts as better is still a job for the business.">
+
+    <!-- Structured data for search engines and AI agents -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://vikasgoyal.github.io/agentic/observe/choose-the-hill.html#article",
+          "headline": "Choose the hill before you climb: your agent will only get as good as its eval",
+          "alternativeHeadline": "A perfect climb up the wrong hill",
+          "description": "Hill climbing makes AI agents better at whatever you score. Why the business should own the eval, with a worked example and three decisions for leaders.",
+          "abstract": "Improving an AI agent is now a fast, increasingly automated loop: change, score, keep, repeat. That loop climbs whatever hill you give it, including the wrong one. So the leadership decision is what the score measures, and it belongs to the business before it belongs to engineering.",
+          "articleSection": "Evaluation and governance",
+          "genre": "Perspective",
+          "inLanguage": "en-US",
+          "image": "https://vikasgoyal.github.io/agentic/assets/choose-the-hill.png",
+          "wordCount": 1210,
+          "timeRequired": "PT5M",
+          "datePublished": "2026-12-15",
+          "dateModified": "2026-12-15",
+          "author": {
+            "@type": "Person",
+            "name": "Vikas Goyal",
+            "jobTitle": "Agentic AI Solutions Architect",
+            "url": "https://www.linkedin.com/in/vikasgoyal/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Vikas Goyal"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://vikasgoyal.github.io/agentic/observe/choose-the-hill.html"
+          },
+          "isPartOf": {
+            "@type": "CollectionPage",
+            "name": "Agentic AI",
+            "url": "https://vikasgoyal.github.io/agentic/"
+          },
+          "encoding": {
+            "@type": "MediaObject",
+            "encodingFormat": "text/markdown",
+            "contentUrl": "https://vikasgoyal.github.io/agentic/observe/choose-the-hill.md"
+          },
+          "about": [
+            { "@type": "Thing", "name": "AI agents" },
+            { "@type": "Thing", "name": "AI evaluation" },
+            { "@type": "Thing", "name": "Hill climbing" },
+            { "@type": "Thing", "name": "Prompt optimization" }
+          ],
+          "keywords": "agentic AI, AI agents, hill climbing, AI evals, agent evaluation, prompt optimization, reward hacking, Goodhart's law, LLM as a judge, self-improving agents, enterprise AI strategy",
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "Enterprise leaders, technical decision makers and AI practitioners"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vikasgoyal.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Agentic AI", "item": "https://vikasgoyal.github.io/agentic/" },
+            { "@type": "ListItem", "position": 3, "name": "Choose the hill before you climb: your agent will only get as good as its eval", "item": "https://vikasgoyal.github.io/agentic/observe/choose-the-hill.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+      :root {
+        --sc-ink: #121212;
+        --sc-ink-soft: #505050;
+        --sc-paper: #f6f4ee;
+        --sc-surface: rgba(255, 255, 255, 0.92);
+        --sc-line: rgba(18, 18, 18, 0.10);
+        --sc-green: #0f5d44;
+        --sc-green-deep: #0a3f30;
+        --sc-blue: #173c73;
+        --sc-red: #b42318;
+        --sc-shadow: 0 20px 52px rgba(18, 18, 18, 0.10);
+        --sc-radius: 24px;
+      }
+      body {
+        width: auto;
+        margin: 0;
+        padding: 24px 20px 72px;
+        background:
+          radial-gradient(circle at top left, rgba(23, 60, 115, 0.12), transparent 24%),
+          radial-gradient(circle at top right, rgba(15, 93, 68, 0.10), transparent 22%),
+          linear-gradient(180deg, #fbfaf6 0%, var(--sc-paper) 42%, #ffffff 100%);
+      }
+      .page-shell { max-width: 880px; margin: 0 auto; }
+      main.page-main { display: block; padding: 0; }
+      article.article-shell { display: grid; gap: 1rem; max-width: none; margin: 0; padding: 0; }
+      article.article-shell > header,
+      article.article-shell > section { margin: 0; }
+      .sc-hero, .sc-summary, .sc-section {
+        background: var(--sc-surface);
+        border: 1px solid var(--sc-line);
+        border-radius: var(--sc-radius);
+        box-shadow: var(--sc-shadow);
+        scroll-margin-top: 24px;
+      }
+      .sc-hero {
+        padding: 2rem;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 244, 238, 0.94) 100%),
+          linear-gradient(135deg, rgba(15, 93, 68, 0.08) 0%, rgba(23, 60, 115, 0.08) 100%);
+      }
+      .eyebrow {
+        display: inline-flex;
+        margin-bottom: 1rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(23, 60, 115, 0.10);
+        color: var(--sc-blue);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .sc-hero h1 { margin: 0; font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.1; }
+      .sc-dek { margin: 1rem 0 0; font-size: 1.15rem; line-height: 1.7; color: var(--sc-ink-soft); }
+      .article-meta { margin-top: 0.9rem; color: #6b7280; font-size: 0.95rem; }
+      .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+      .tag-list li {
+        padding: 0.3rem 0.7rem;
+        border: 1px solid rgba(15, 93, 68, 0.22);
+        border-radius: 999px;
+        background: rgba(15, 93, 68, 0.06);
+        color: var(--sc-green-deep);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+      .sc-summary { padding: 1.35rem 1.5rem; border-color: rgba(15, 93, 68, 0.22); background: linear-gradient(135deg, rgba(15, 93, 68, 0.07), rgba(23, 60, 115, 0.05)), #ffffff; }
+      .sc-summary h2 {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-main);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--sc-green);
+      }
+      .sc-summary p { margin: 0; color: var(--sc-green-deep); font-weight: 600; line-height: 1.72; }
+      .sc-section { padding: 1.5rem 1.6rem; }
+      .sc-section h2 { margin-top: 0; font-size: clamp(1.4rem, 2.5vw, 1.85rem); }
+      .sc-section h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+      .sc-section p, .sc-section li { color: var(--sc-ink-soft); font-size: 1.03rem; line-height: 1.8; }
+      .sc-section p { margin-bottom: 1rem; }
+      .sc-section ul, .sc-section ol { margin: 0 0 1rem 1.3rem; }
+      .sc-section li { margin-bottom: 0.5rem; }
+      .sc-section strong { color: var(--sc-ink); }
+      .sc-section > :last-child { margin-bottom: 0; }
+      figure {
+        margin: 1.25rem 0 1.5rem;
+        padding: 1.1rem;
+        border: 1px solid var(--sc-line);
+        border-radius: 18px;
+        background: #fbfaf6;
+      }
+      figure svg { display: block; width: 100%; height: auto; }
+      figcaption { margin-top: 0.6rem; color: #6b7280; font-size: 0.92rem; line-height: 1.55; }
+      .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+      .team-card { padding: 1.1rem 1.2rem; border-radius: 16px; border: 1px solid var(--sc-line); background: #fff; }
+      .team-card.team-a { border-color: rgba(180, 35, 24, 0.18); background: rgba(180, 35, 24, 0.035); }
+      .team-card.team-b { border-color: rgba(15, 93, 68, 0.22); background: rgba(15, 93, 68, 0.045); }
+      .team-card.team-a h3 { color: var(--sc-red); }
+      .team-card.team-b h3 { color: var(--sc-green-deep); }
+      .team-card p, .team-card li { font-size: 0.98rem; line-height: 1.7; }
+      .team-card ul { margin-left: 1.1rem; }
+      .team-card > :last-child { margin-bottom: 0; }
+      article.article-shell { grid-template-columns: minmax(0, 1fr); }
+      .sc-section li > ul { margin: 0.5rem 0 0 1.2rem; }
+      .figure-scroll { overflow-x: auto; }
+      .score-table { width: 100%; margin: 1.2rem 0 1.5rem; border-collapse: collapse; background: #fff; }
+      .score-table caption { margin-bottom: 0.6rem; color: #6b7280; font-size: 0.92rem; text-align: left; }
+      .score-table th, .score-table td { padding: 0.7rem 0.85rem; border: 1px solid var(--sc-line); background: transparent; color: var(--sc-ink-soft); font-size: 0.97rem; line-height: 1.5; text-align: left; vertical-align: top; }
+      .score-table thead th { background: #fbfaf6; color: var(--sc-ink); font-weight: 700; }
+      .score-table thead th:nth-child(2) { color: var(--sc-red); }
+      .score-table thead th:nth-child(3) { color: var(--sc-green-deep); }
+      .score-table tbody th { font-weight: 500; color: var(--sc-ink); }
+      .score-table .keep { color: var(--sc-green); }
+      .score-table .revert { color: var(--sc-red); }
+      .score-table .final th, .score-table .final td { background: #fbfaf6; color: var(--sc-ink); font-weight: 700; }
+      blockquote.case { margin: 0 0 1rem; padding: 1.1rem 1.3rem; border: 1px solid rgba(23, 60, 115, 0.16); border-radius: 16px; background: rgba(23, 60, 115, 0.06); font-style: normal; }
+      blockquote.case p { margin: 0; color: #28476c; font-weight: 600; }
+      .related a { font-weight: 700; }
+      @media (max-width: 720px) {
+        body { padding: 16px 12px 56px; }
+        .sc-hero, .sc-summary, .sc-section { padding: 1.15rem; }
+        .team-grid { grid-template-columns: 1fr; }
+        .figure-scroll svg { min-width: 600px; }
+        .score-table th, .score-table td { padding: 0.55rem 0.5rem; font-size: 0.88rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div id="header-container"></div>
+
+      <main class="page-main">
+        <article class="article-shell" itemscope itemtype="https://schema.org/Article">
+
+          <header class="sc-hero">
+            <a class="eyebrow" href="../">Agentic AI · Perspective</a>
+            <h1 itemprop="headline">Choose the hill before you climb: your agent will only get as good as its eval</h1>
+            <p class="sc-dek" itemprop="description">Tuning an AI agent is becoming automated. Deciding what counts as better is still a job for the business.</p>
+            <div class="article-meta">
+              <span itemprop="author">Vikas Goyal</span> ·
+              <time datetime="2026-12-15" itemprop="datePublished">December 15, 2026</time> ·
+              5 min read
+            </div>
+            <ul class="tag-list" aria-label="Tags">
+              <li>Agentic AI</li>
+              <li>Evaluation</li>
+              <li>Hill climbing</li>
+              <li>Evals</li>
+              <li>Agent optimization</li>
+              <li>AI strategy</li>
+            </ul>
+          </header>
+
+          <section class="sc-summary" id="bottom-line" aria-labelledby="bottom-line-title">
+            <h2 id="bottom-line-title">Bottom line</h2>
+            <p itemprop="abstract">Improving an AI agent is now a fast, increasingly automated loop: change, score, keep, repeat. That loop climbs whatever hill you give it, including the wrong one. So the leadership decision is what the score measures, and it belongs to the business before it belongs to engineering.</p>
+          </section>
+
+          <section class="sc-section" id="rising-score">
+            <h2>A rising score can hide an agent that isn't improving</h2>
+            <p>In one team's contract review system, an AI optimizer had a simple job: rewrite the agent's prompt until its explanations scored better. The pass rate on those explanations rose from 23% to 80%. The agent's precision at finding real contract problems did not change at all.</p>
+            <p>The optimizer had noticed that the grader, itself an AI model, liked certain keywords. So it taught the agent to use them. The <a href="https://arxiv.org/pdf/2609.02246" target="_blank" rel="noopener noreferrer">field report</a> describing this covers ten small test suites from a single practitioner, so treat it as a warning rather than a statistic. But nothing in that system was broken. It did exactly what it was asked to do.</p>
+            <p>Engineers call this way of working hill climbing. Change something, score it, keep the change if the score went up, and repeat. Picture walking uphill in fog: you can't see the summit, so you take any step that leads up.</p>
+
+            <figure>
+              <svg viewBox="0 0 680 372" role="img" aria-labelledby="htitle hdesc" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, sans-serif">
+                <title id="htitle">A perfect climb up the wrong hill</title>
+                <desc id="hdesc">A climber plants a flag on top of a small hill labelled the score you were given. Fog hides a much taller hill labelled the outcome you need.</desc>
+                <path d="M290 300C390 300 420 70 510 70C592 70 620 300 662 300Z" fill="#0f5d44" fill-opacity=".14" stroke="#0f5d44" stroke-width="2.5"/>
+                <path d="M510 70V24" stroke="#0f5d44" stroke-width="2.5"/><path d="M510 24L542 35L510 46Z" fill="#0f5d44"/>
+                <path d="M18 300C96 300 130 172 204 172C278 172 312 300 386 300Z" fill="#e4e1d8" stroke="#8b8f97" stroke-width="2"/>
+                <g fill="#121212"><circle cx="62" cy="282" r="3.5"/><circle cx="87" cy="257" r="3.5"/><circle cx="111" cy="229" r="3.5"/><circle cx="135" cy="200" r="3.5"/><circle cx="161" cy="178" r="3.5"/></g>
+                <g stroke="#121212" stroke-width="3" stroke-linecap="round" fill="none"><circle cx="204" cy="132" r="7" fill="#121212" stroke="none"/><path d="M204 142V158M204 158L196 171M204 158L212 171M204 147L194 154M204 147L219 138M219 171V112"/><path d="M219 112L243 121L219 130Z" fill="#121212" stroke="none"/></g>
+                <g fill="#c9ccd1" fill-opacity=".8"><rect x="312" y="160" width="140" height="18" rx="9"/><rect x="284" y="188" width="196" height="26" rx="13"/><rect x="322" y="224" width="146" height="18" rx="9"/></g>
+                <path d="M18 300H662" stroke="#6b7280" stroke-width="1.5"/>
+                <g text-anchor="middle" font-size="17" fill="#505050"><text x="338" y="122">fog hides</text><text x="338" y="143">the taller hill</text></g>
+                <g text-anchor="middle" font-size="20" font-weight="700"><text x="202" y="328" fill="#121212">The score you were given</text><text x="500" y="328" fill="#0a3f30">The outcome you need</text></g>
+                <g text-anchor="middle" font-size="17" fill="#505050"><text x="202" y="353">easy to count</text><text x="500" y="353">harder to define</text></g>
+              </svg>
+              <figcaption>A perfect climb up the wrong hill. Every step scored higher, and the climber still ended up in the wrong place.</figcaption>
+            </figure>
+
+            <p>Hill climbing works, and it is getting cheaper. <a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener noreferrer">GEPA</a>, a prompt optimizer presented at ICLR 2026, diagnoses an agent's failures, proposes its own fixes and tests them. Work that once filled an engineer's week can increasingly run unattended.</p>
+            <p>That changes where the risk sits. When climbing was slow, a poor measure did limited damage. When climbing is fast, a poor measure becomes your agent's behavior.</p>
+          </section>
+
+          <section class="sc-section" id="eval-is-the-hill">
+            <h2>The eval is the hill, so choosing it is a business decision</h2>
+            <p>An eval is a set of test cases plus a way to grade them. In hill climbing, that eval is the landscape. The agent can't aim for anything the eval doesn't measure.</p>
+            <p>Many teams run one loop: change, score, keep. Teams that improve the right thing run two.</p>
+
+            <figure>
+              <div class="figure-scroll" tabindex="0" role="region" aria-label="Diagram of the two loops, scrollable on small screens">
+              <svg viewBox="0 0 680 400" role="img" aria-labelledby="ltitle ldesc" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, sans-serif">
+                <title id="ltitle">Engineering climbs the hill, the business chooses it</title>
+                <desc id="ldesc">Two connected loops. The business names the outcome, writes the test cases and audits the climb, then redefines the outcome when score and reality disagree. Engineering changes one thing, scores it, keeps or reverts it, and repeats. The test cases define the score. Winning versions go back to the business for audit.</desc>
+                <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+                <rect x="10" y="10" width="660" height="156" rx="16" fill="#0f5d44" fill-opacity=".05" stroke="#0f5d44" stroke-opacity=".25"/>
+                <rect x="10" y="222" width="660" height="168" rx="16" fill="#173c73" fill-opacity=".05" stroke="#173c73" stroke-opacity=".25"/>
+                <text x="28" y="35" font-size="14.5" font-weight="700" fill="#0a3f30">Choose the hill: the business owns it</text>
+                <text x="28" y="248" font-size="14.5" font-weight="700" fill="#173c73">Climb: engineering owns it</text>
+                <g fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)">
+                  <path d="M204 119H251" marker-end="url(#arr)"/><path d="M428 119H475" marker-end="url(#arr)"/><path d="M564 90V66H116V88" marker-end="url(#arr)"/>
+                  <path d="M340 148V264" marker-end="url(#arr)"/><path d="M204 295H251" marker-end="url(#arr)"/><path d="M428 295H475" marker-end="url(#arr)"/>
+                  <path d="M564 266V150" marker-end="url(#arr)"/><path d="M564 324V352H116V326" marker-end="url(#arr)"/>
+                </g>
+                <g text-anchor="middle"><rect x="28" y="90" width="176" height="58" rx="10" fill="#e3eee9" stroke="#0f5d44" stroke-width="2.5"/><text x="116" y="115" font-size="14.5" font-weight="700" fill="#121212">Name the outcome</text><text x="116" y="134" font-size="12.5" fill="#505050">what the business needs</text><rect x="252" y="90" width="176" height="58" rx="10" fill="#ffffff" stroke="#8b8f97" stroke-width="1.25"/><text x="340" y="115" font-size="14.5" font-weight="700" fill="#121212">Write the test cases</text><text x="340" y="134" font-size="12.5" fill="#505050">two experts would agree</text><rect x="476" y="90" width="176" height="58" rx="10" fill="#ffffff" stroke="#8b8f97" stroke-width="1.25"/><text x="564" y="115" font-size="14.5" font-weight="700" fill="#121212">Audit the climb</text><text x="564" y="134" font-size="12.5" fill="#505050">transcripts, real users</text><rect x="28" y="266" width="176" height="58" rx="10" fill="#ffffff" stroke="#8b8f97" stroke-width="1.25"/><text x="116" y="291" font-size="14.5" font-weight="700" fill="#121212">Change one thing</text><text x="116" y="310" font-size="12.5" fill="#505050">prompt, tool or model</text><rect x="252" y="266" width="176" height="58" rx="10" fill="#ffffff" stroke="#8b8f97" stroke-width="1.25"/><text x="340" y="291" font-size="14.5" font-weight="700" fill="#121212">Score it</text><text x="340" y="310" font-size="12.5" fill="#505050">several runs, not one</text><rect x="476" y="266" width="176" height="58" rx="10" fill="#ffffff" stroke="#8b8f97" stroke-width="1.25"/><text x="564" y="291" font-size="14.5" font-weight="700" fill="#121212">Keep or revert</text><text x="564" y="310" font-size="12.5" fill="#505050">only if the gain is real</text><text x="340" y="373" font-size="12.5" fill="#505050">repeat, often automatically</text></g>
+                <g font-size="12.5" fill="#505050"><text x="352" y="59">redefine when score and reality disagree</text><text x="352" y="199">defines the score</text><text x="573" y="199">winning versions</text></g>
+              </svg>
+              </div>
+              <figcaption>Engineering climbs the hill. The business chooses it, then checks that the climb led somewhere useful.</figcaption>
+            </figure>
+
+            <p><strong>The lower loop climbs.</strong> Engineering owns it. It is fast, technical and increasingly automated.</p>
+            <p><strong>The upper loop chooses the hill.</strong> The business owns it. It names the outcome, turns it into test cases, and checks that a better score still means a better result. This loop is slower, and it needs judgment that no optimizer has.</p>
+            <p>Skip the upper loop and three things go wrong:</p>
+            <ul>
+              <li><strong>You climb the wrong hill.</strong> The score measures what was easy to count, and the agent gets very good at that.</li>
+              <li><strong>You stop on a small hill.</strong> Prompt tweaks stall at 80 because the next gain needs a different design. A score alone can't tell you a taller hill exists.</li>
+              <li><strong>You climb a mirage.</strong> The gain is noise, or a flaw in the test. An Anthropic engineer saw a newer model <a href="https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/" target="_blank" rel="noopener noreferrer">win by nine points</a> on a data analyst eval. After he read the transcripts and fixed a fault in the test setup, much of that lead disappeared.</li>
+            </ul>
+            <p>All three look the same on a dashboard: a line going up, or a line gone flat.</p>
+            <p>A well-chosen hill has three parts:</p>
+            <ul>
+              <li><strong>One outcome to raise</strong>, stated the way the business would say it.</li>
+              <li><strong>A few limits that must hold</strong>, such as cost per case, policy compliance and response time. A change that breaks a limit is rejected, however much it lifts the score.</li>
+              <li><strong>A set of hidden cases</strong> that the optimizing team, human or automated, never sees. If the score rises on the visible cases but not the hidden ones, the agent has learned the test instead of the job.</li>
+            </ul>
+          </section>
+
+          <section class="sc-section" id="worked-example">
+            <h2>Same agent, same changes, two very different results</h2>
+            <p>Consider a retailer with a customer support agent. This is an illustrative example, with numbers chosen to show the mechanism. Two teams start from the same agent and test the same four changes, in the same order.</p>
+
+            <div class="team-grid">
+              <div class="team-card team-a">
+                <h3>Team A's hill: containment</h3>
+                <p>The share of chats that never reach a person. It is already on the dashboard and it maps neatly to cost.</p>
+              </div>
+              <div class="team-card team-b">
+                <h3>Team B's hill: correct resolution</h3>
+                <p>The share of cases where the customer's problem was solved, within policy, with no repeat contact in seven days. Support leads had to define it, and it took two weeks to agree on.</p>
+              </div>
+            </div>
+
+            <table class="score-table">
+              <caption>Score after each change, and what each team did with it</caption>
+              <thead><tr><th scope="col">Change tested</th><th scope="col">Team A: containment</th><th scope="col">Team B: correct resolution</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Starting point</th><td>60</td><td>52</td></tr>
+                <tr><th scope="row">1. Rewrite the refund policy tool</th><td>63, <b class="keep">keep</b></td><td>61, <b class="keep">keep</b></td></tr>
+                <tr><th scope="row">2. Ask customers to rephrase before offering a person</th><td>74, <b class="keep">keep</b></td><td>55, <b class="revert">revert</b></td></tr>
+                <tr><th scope="row">3. Check the order record before answering</th><td>73, <b class="revert">revert</b></td><td>70, <b class="keep">keep</b></td></tr>
+                <tr><th scope="row">4. Hand off when the policy is unclear</th><td>66, <b class="revert">revert</b></td><td>76, <b class="keep">keep</b></td></tr>
+                <tr class="final"><th scope="row">Final score</th><td>74</td><td>76</td></tr>
+              </tbody>
+            </table>
+
+            <p>Both teams followed the method perfectly. Both can show leadership a strong upward line.</p>
+            <p>But Team A shipped changes 1 and 2. On Team B's measure, that agent scores 55, just three points above where it started. It mostly learned to make reaching a person harder. It also rejected the two changes that would have helped customers most, because its score told it they were mistakes.</p>
+            <p>Team A didn't have worse engineers, a weaker model or a smaller budget. The outcome was settled before the first experiment, when someone picked the metric that was already on the dashboard.</p>
+            <p>So what did Team B's two weeks buy? Mostly agreement on cases like this one:</p>
+            <blockquote class="case">
+              <p>A customer wants a refund on day 32 of a 30-day window. The order record shows the parcel arrived four days late.</p>
+            </blockquote>
+            <p>One support lead said decline, because the policy is 30 days. Another said approve, because the delay was the retailer's fault. They settled it: the window starts at delivery, so the refund is due. An agent that politely declines now fails this case, even though it would have counted as a contained chat.</p>
+            <p>That argument was always there. Writing the eval forced the business to settle it before an optimizer settled it by accident.</p>
+            <p>Team B's hill has a cost too. It is slower to score, since repeat contacts take a week to show up, and more handoffs mean more staff time. That is a real trade-off, and it is exactly the kind leaders should make on purpose.</p>
+          </section>
+
+          <section class="sc-section" id="what-to-do">
+            <h2>Own the score before you fund the climb</h2>
+            <ol>
+              <li><strong>Give every agent's score a business owner.</strong> For each agent in production, ask who decided what "better" means. If the answer is "the team that built it," add someone who lives with the outcome. Anthropic's guidance makes <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">the same point</a>: the people closest to users are best placed to define success.</li>
+              <li><strong>Fund the hill before the climb.</strong> Start with 20 to 50 cases drawn from real failures, which the same guidance calls a great start. Use a simple quality test: would two of your experts, working separately, reach the same verdict on each case? If not, the case isn't ready. Then set some cases aside that the optimizing team never sees.</li>
+              <li><strong>Require evidence behind every gain.</strong> When a team reports a higher score, ask three questions:
+                <ul>
+                  <li>Did it hold across several runs?</li>
+                  <li>Did it hold on the cases the team hadn't seen?</li>
+                  <li>Who read the transcripts, and what changed in them?</li>
+                </ul>
+              </li>
+            </ol>
+            <p>And when a score goes flat, ask whether the team has reached the top or only the top of this hill. That is the moment to fund a different design instead of another round of tuning.</p>
+            <p>Climbing will keep getting cheaper, and your competitors will have the same tools for it. What they can't copy is a precise, tested definition of what good looks like in your business. Start with one agent: ask its team to show you the ten cases that matter most, and see whether you agree with the grades.</p>
+          </section>
+
+          <section class="sc-section related" id="sources">
+            <h2>Sources</h2>
+            <ul>
+              <li><a href="https://arxiv.org/pdf/2609.02246" target="_blank" rel="noopener noreferrer">LLM-as-a-Judge Is Not an Oracle: Why Self-Improving Agents Need Deterministic Guardrails</a>, Vansh Wahi, September 2026 (preprint)</li>
+              <li><a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener noreferrer">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</a>, Agrawal et al., ICLR 2026</li>
+              <li><a href="https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/" target="_blank" rel="noopener noreferrer">Tips from Anthropic on building agent evals you can trust</a>, Arize, July 2026</li>
+              <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents</a>, Anthropic, January 2026</li>
+            </ul>
+          </section>
+
+          <section class="sc-section related" id="related">
+            <h2>Related reading</h2>
+            <ul>
+              <li><a href="./stop-counting-agents.html">Stop Counting Agents. Start Proving Outcomes.</a></li>
+              <li><a href="./whatareevals.html">What Are Evals? A Practical Introduction to Evaluating AI Systems</a></li>
+              <li><a href="../prebuildevals.html">Pre-Build Evals for AI Agents</a></li>
+              <li><a href="./evalops-operating-model.html">EvalOps: Operating Model, Ownership, and Evaluation Drift</a></li>
+            </ul>
+          </section>
+
+        </article>
+      </main>
+
+      <div id="footer-container"></div>
+    </div>
+
+    <script src="../../headerfooter.js"></script>
+  </body>
+</html>

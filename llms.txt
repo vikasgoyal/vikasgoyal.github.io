@@ -12,6 +12,7 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 - [Agentic Pattern Library agent skill](https://vikasgoyal.github.io/agentic/patterns/skill/SKILL.md): drop-in SKILL.md for coding agents
 - [Rego primer (Markdown)](https://vikasgoyal.github.io/agentic/rego-primer.md): Rego and OPA policy as code, with agent tool-call guardrails and Microsoft Foundry Agent Controls
 - [Stop Counting Agents. Start Proving Outcomes. (Markdown)](https://vikasgoyal.github.io/agentic/observe/stop-counting-agents.md): perspective on why advantage in AI comes from proving agent outcomes in production, not from agent count
+- [Choose the hill before you climb: your agent will only get as good as its eval (Markdown)](https://vikasgoyal.github.io/agentic/observe/choose-the-hill.md): perspective on why hill climbing only improves what the eval measures, so the business should own the eval
 - [AI Agents Won't Pay Off Until You Build the Roads (Markdown)](https://vikasgoyal.github.io/agentic/design/agents-need-roads.md): perspective on why AI's value gap is organizational; agents need redesigned workflows, roles, handoffs and real management, like cars needed roads
 
 ## Agentic AI
@@ -43,6 +44,7 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 - [Runtime Governance: 10 policies no agent should reach production without](https://vikasgoyal.github.io/agentic/observe/runtime-governance.html)
 - [Safety evals and red teaming](https://vikasgoyal.github.io/agentic/observe/safety-evals-red-teaming.html)
 - [Stop Counting Agents. Start Proving Outcomes.](https://vikasgoyal.github.io/agentic/observe/stop-counting-agents.html): agents are cheap to build and expensive to trust; autonomy raises the burden of proof, so fund evaluation, monitoring, governance and reliability first
+- [Choose the hill before you climb: your agent will only get as good as its eval](https://vikasgoyal.github.io/agentic/observe/choose-the-hill.html): agent optimization climbs whatever score it is given, so choose the eval first; two-loop model, worked example and three decisions for leaders
 
 ## Other sections
 

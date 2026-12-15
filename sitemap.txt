@@ -52,6 +52,7 @@ https://vikasgoyal.github.io/agentic/design/system-1-models.html
 https://vikasgoyal.github.io/agentic/observe/build-time-evals.html
 https://vikasgoyal.github.io/agentic/observe/business-metrics-evals.html
 https://vikasgoyal.github.io/agentic/observe/cx-evals.html
+https://vikasgoyal.github.io/agentic/observe/choose-the-hill.html
 https://vikasgoyal.github.io/agentic/observe/data-design-evals.html
 https://vikasgoyal.github.io/agentic/observe/eval-content-map.html
 https://vikasgoyal.github.io/agentic/observe/evalops-operating-model.html
