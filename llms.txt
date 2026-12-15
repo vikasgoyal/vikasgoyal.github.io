@@ -20,6 +20,7 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 - [Agentic AI Design Patterns](https://vikasgoyal.github.io/agentic/patterns/): pattern library with diagrams, trade-offs and worked examples
 - [Agentic Math Models](https://vikasgoyal.github.io/agentic/patterns/math/): interactive pages on the math behind agent reliability, evals and multi-model routing (compounding error, pass@k, conformal prediction, bandits, Elo and more)
 - [Use the Pattern Library from your coding agent](https://vikasgoyal.github.io/agentic/patterns/for-agents/)
+- [Claude Agent SDK primer](https://vikasgoyal.github.io/agentic/tools/claude-agent-sdk-primer.html): Claude Code's agent harness as a Python and TypeScript library; loop, tools, permissions, hooks, subagents, sessions, patterns and production controls
 - [Rego, Explained by Example](https://vikasgoyal.github.io/agentic/rego-primer.html): policy as code for APIs, Kubernetes, Terraform and AI agents
 - [Agent Controls primer](https://vikasgoyal.github.io/agentic/security/agent-controls-service.html): Microsoft Foundry agent controls explained: intervention points, manifest plus Rego policies, allow, deny and transform verdicts, annotators and the enforcement boundary
 - [Reference Architecture for Agentic AI](https://vikasgoyal.github.io/agentic/refarchagentic.html)
