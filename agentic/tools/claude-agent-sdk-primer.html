@@ -199,7 +199,6 @@ footer.page .in{max-width:1180px;margin:0 auto;padding:24px 16px}
     <li><a href="#production">Six production controls</a></li>
     <li><a href="#compare">Harness, not toolkit</a></li>
     <li><a href="#pitfalls">First-agent mistakes</a></li>
-    <li><a href="#next">What to do this quarter</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
 </nav>
@@ -499,17 +498,9 @@ async with ClaudeSDKClient(options=options) as client:
   </ul>
 </section>
 
-<section id="next">
-  <h2><span class="n">10</span>What to do this quarter</h2>
-  <ol class="steps">
-    <li><b>Replace one hand-rolled tool loop.</b> Pick an internal agent that already works, port it to the SDK with the same tools, and compare lines of code, cost per task and failure modes.</li>
-    <li><b>Write your production defaults once.</b> A shared options builder with <code>dontAsk</code>, deny rules, audit and redaction hooks, and budget caps, so every new agent starts safe.</li>
-    <li><b>Add a verifier and twenty eval tasks</b> to the first agent that faces a customer, and track success rate and cost per task before you widen its tools.</li>
-  </ol>
-</section>
 
 <section id="sources">
-  <h2><span class="n">11</span>Sources</h2>
+  <h2><span class="n">10</span>Sources</h2>
   <p class="muted">SDK behaviour is from Anthropic's documentation as of December 2026. Scenarios and code are illustrative and simplified; the CRM, ticket and audit clients are placeholders.</p>
   <ul>
     <li><a href="https://code.claude.com/docs/en/agent-sdk/overview">Agent SDK overview</a></li>
