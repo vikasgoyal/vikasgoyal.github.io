@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Showcase | Vikas Goyal</title>
-  <meta name="description" content="Experiments with time, light and place. Interactive pages by Vikas Goyal: an illustrated atlas of world history, a live Route 66 road trip, the sunrise crossing the Earth, seasonal dot art, a 3D hovercraft, and more.">
+  <title>Software for One | Vikas Goyal</title>
+  <meta name="description" content="Things Vikas Goyal built because he wanted them to exist. Now they’re yours too. Experiments with time, light and place: an illustrated atlas of world history, a live Route 66 road trip, the sunrise crossing the Earth, seasonal dot art, a 3D hovercraft, and more.">
   <link rel="canonical" href="https://vikasgoyal.github.io/showcase/">
   <link rel="icon" href="../favicon.ico">
   <meta name="theme-color" content="#f4f3f6">
@@ -51,7 +51,8 @@
 
     .intro{padding:72px 0 56px}
     h1{margin:0;font-size:clamp(30px,3.4vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.015em}
-    .now{margin:14px 0 0;font-size:15.5px;color:var(--muted)}
+    .lede{margin:14px 0 0;max-width:36em;font-size:clamp(18px,1.6vw,21px);line-height:1.45}
+    .now{margin:18px 0 0;font-size:15.5px;color:var(--muted)}
     .now a{text-decoration-color:var(--rule)}
     .now a:hover{color:var(--ink);text-decoration-color:currentColor}
     .now .dot{display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:#ff8a5c;vertical-align:1px}
@@ -65,6 +66,7 @@
     .lab{margin-top:12px}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .lab p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+    .lab .why{margin-bottom:2px;font-size:16.5px;color:var(--ink)}
     .note{grid-column:1/-1;margin:-16px 0 0;text-align:center;font-size:14.5px;line-height:1.5;color:var(--soft)}
 
 
@@ -87,8 +89,9 @@
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Experiments with time, light and place.</h1>
-                <p class="now"><span class="dot" aria-hidden="true"></span><a href="dawn-line.html" id="nowLink">Right now, the sun is coming up around <span id="sunCity">the world</span>.</a></p>
+        <h1 id="page-title">Software for One</h1>
+        <p class="lede">Things I built because I wanted them to exist. Now they’re yours too.</p>
+        <p class="now"><span class="dot" aria-hidden="true"></span><a href="dawn-line.html" id="nowLink">Right now, the sun is coming up around <span id="sunCity">the world</span>.</a></p>
       </section>
 
       <section class="wall" id="wall" aria-label="Experiments">
@@ -97,6 +100,7 @@
             <span class="obj"><img src="cards/meanwhile.jpg" width="1200" height="520" alt="Meanwhile, written in cut paper among hills at sunrise."></span>
             <h2 class="sr">Meanwhile</h2>
             <div class="lab">
+              <p class="why">I wanted to see all of history at once, not one country at a time.</p>
               <p>What was happening everywhere, in any year of the last 12,000.</p>
             </div>
           </a>
@@ -107,6 +111,7 @@
             <span class="obj"><img src="cards/road.jpg" width="1200" height="520" alt="Mother Road, painted on the asphalt of a desert highway."></span>
             <h2 class="sr">Mother Road</h2>
             <div class="lab">
+              <p class="why">I wanted to feel the whole drive, without taking eight days off.</p>
               <p>Ride Route 66 in real time and real weather.</p>
             </div>
           </a>
@@ -117,6 +122,7 @@
             <span class="obj"><img src="cards/dawn.jpg" width="1200" height="520" alt="Dawn Line, written across a night sky as the globe rises into sunrise." loading="lazy"></span>
             <h2 class="sr">Dawn Line</h2>
             <div class="lab">
+              <p class="why">I wanted to know who is waking up right now.</p>
               <p>Watch the sunrise cross the Earth, live.</p>
             </div>
           </a>
@@ -127,6 +133,7 @@
             <span class="obj"><img src="cards/dots.jpg" width="1200" height="520" alt="Seasons Dot Art, spelled in coloured dots, the last letters still empty." loading="lazy"></span>
             <h2 class="sr">Seasons Dot Art</h2>
             <div class="lab">
+              <p class="why">I wanted a coloring book that grown-ups wouldn’t outgrow.</p>
               <p>Color ten seasonal scenes, one dot at a time.</p>
             </div>
           </a>
@@ -137,6 +144,7 @@
             <span class="obj"><img src="cards/folded.jpg" width="1200" height="520" alt="The Folded Year, written across a folded sheet above spring and autumn bars." loading="lazy"></span>
             <h2 class="sr">The Folded Year</h2>
             <div class="lab">
+              <p class="why">I wanted to know why October never feels like April.</p>
               <p>Fold the calendar in half and compare the seasons.</p>
             </div>
           </a>
@@ -147,6 +155,7 @@
             <span class="obj"><img src="cards/hello.jpg" width="1200" height="520" alt="Yes Hello, in a speech bubble among Hola, Bonjour and Namaste." loading="lazy"></span>
             <h2 class="sr">Yes Hello</h2>
             <div class="lab">
+              <p class="why">I wanted to say hello to everyone, properly.</p>
               <p>Travel the world through its greetings.</p>
             </div>
           </a>
@@ -157,6 +166,7 @@
             <span class="obj"><img src="cards/vedic.jpg" width="1200" height="520" alt="Vedic Living, standing on the horizon with the sun rising behind it." loading="lazy"></span>
             <h2 class="sr">Vedic Living</h2>
             <div class="lab">
+              <p class="why">I wanted a clock that starts with the sun, not at midnight.</p>
               <p>Your day on a sunrise-anchored Vedic clock.</p>
             </div>
           </a>
@@ -166,6 +176,7 @@
             <span class="obj"><img src="cards/hover.jpg" width="1200" height="520" alt="Hovercraft, written on a notebook page and floating just above the ruled line, its shadow beneath." loading="lazy"></span>
             <h2 class="sr">Hovercraft</h2>
             <div class="lab">
+              <p class="why">I wanted to see why it floats before building one.</p>
               <p>Take apart a Science Olympiad hovercraft, then race it.</p>
             </div>
           </a>
