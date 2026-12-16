@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Letter in Hands</title>
+  <meta name="description" content="Hold up a hand gesture from Indian classical dance, read what it can mean in the 1917 Abhinaya Darpana, and send a friend a short verse in hands.">
+  <link rel="canonical" href="https://vikasgoyal.github.io/showcase/letter-in-hands/">
+  <meta name="theme-color" content="#a9650d">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+    </filter>
+  </svg>
+
+  <nav class="top" aria-label="Page">
+    <a class="back" href="../">Back to the showcase</a>
+    <button class="link-btn" id="aboutOpen" type="button" aria-haspopup="dialog">About</button>
+  </nav>
+
+  <header class="masthead">
+    <h1>A Letter in Hands</h1>
+    <p class="lede">Hold up a hand gesture from Indian classical dance. The Abhinaya Darpana tells you what it can mean. Gather a few into a verse and send it to a friend.</p>
+  </header>
+
+  <main>
+    <section id="compose" aria-label="Write a letter in hands">
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted aria-hidden="true"></video>
+        <canvas id="hand" aria-hidden="true"></canvas>
+        <p class="hand-name" id="handName" aria-hidden="true"></p>
+        <p class="coach" id="coach" aria-live="polite"></p>
+
+        <div class="start" id="start">
+          <button class="btn" id="useCamera" type="button">Use the camera</button>
+          <button class="btn quiet" id="pickHand" type="button">Pick a hand</button>
+          <p class="device">Your hand is read here on your phone. Nothing is recorded or sent.</p>
+        </div>
+
+        <div class="fan" id="fan" role="group" aria-label="Pick a hand" hidden></div>
+
+        <div class="leaf" id="leaf" role="region" aria-labelledby="leafName" hidden>
+          <span class="hole" aria-hidden="true"></span><span class="hole" aria-hidden="true"></span>
+          <div class="leaf-head">
+            <h2 class="leaf-name" id="leafName"></h2>
+            <p class="leaf-gloss" id="leafGloss"></p>
+            <button class="leaf-close" id="leafClose" type="button" aria-label="Put the leaf away">&times;</button>
+          </div>
+          <p class="leaf-ask" id="leafAsk">Choose one meaning for your letter</p>
+          <ul class="meanings" id="meanings"></ul>
+          <details class="more" id="more">
+            <summary id="moreSummary"></summary>
+            <ul class="more-list" id="moreList"></ul>
+          </details>
+        </div>
+      </div>
+
+      <p class="source" id="source"></p>
+      <p class="note" id="note" role="status"></p>
+      <p class="switch"><button class="link-btn" id="switchMode" type="button" hidden></button></p>
+    </section>
+
+    <section id="read" aria-labelledby="readTitle" hidden>
+      <h2 class="read-title" id="readTitle">A letter in hands</h2>
+      <p class="read-intro" id="readIntro">Someone wrote to you in hand gestures. Watch each one, then guess what it says.</p>
+      <ol class="sr-only" id="readList" aria-label="Gestures in this letter"></ol>
+      <div class="stage pair-stage">
+        <canvas id="pair" aria-hidden="true"></canvas>
+        <p class="hand-name" id="readName"></p>
+        <p class="progress" id="readProgress"></p>
+      </div>
+      <div class="guess" id="guess">
+        <p class="guess-ask" id="guessAsk">What does it say?</p>
+        <ul class="choices" id="choices"></ul>
+        <p class="reveal" id="reveal" aria-live="polite"></p>
+        <button class="btn" id="readNext" type="button" hidden>Next gesture</button>
+      </div>
+      <div class="whole" id="whole" hidden>
+        <p class="whole-verse" id="wholeVerse"></p>
+        <ol class="whole-list" id="wholeList"></ol>
+        <button class="btn" id="answer" type="button">Answer in hands</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="letter" id="letter" aria-labelledby="letterTitle">
+    <h2 class="letter-title" id="letterTitle">Your letter</h2>
+    <p class="verse" id="verse"></p>
+    <ol class="slots" id="slots"></ol>
+    <div class="letter-actions">
+      <button class="btn on-red" id="send" type="button" disabled>Send</button>
+      <button class="link-btn on-red" id="clear" type="button" hidden>Start again</button>
+    </div>
+    <p class="sent" id="sent" role="status"></p>
+  </footer>
+
+  <dialog class="about" id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About this page</h2>
+    <p>The hand gestures here are hastas, part of the living tradition of Indian classical dance. They are taught by gurus, in India and around the world, over years of practice, with the face, the eyes, the body and music all working together.</p>
+    <p>This page is a first glimpse, not a lesson. The camera can tell eight rough hand shapes apart; a teacher shows you how they are really held and what they mean in a dance. If these shapes catch your eye, find a teacher of Bharatanatyam, Kuchipudi, Odissi, Kathakali or another form near you.</p>
+    <p>The names and meanings come from <a href="https://archive.org/details/mirrorgesture00nand"><cite>The Mirror of Gesture: being the Abhinaya Darpana of Nandikeśvara</cite></a>, translated by Ananda Coomaraswamy and Gopala Kristnayya Duggirala in 1917, now in the public domain. Names are spelled as that translation gives them. Only the main list of uses is shown for each hand.</p>
+    <p>Hands are read with <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe Hand Landmarker</a> from Google, running on your device. No pictures leave it. The brush pictures and hand drawings were made for this page.</p>
+    <form method="dialog"><button class="btn" type="submit">Close</button></form>
+  </dialog>
+
+  <div class="sr-only" id="announce" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>
