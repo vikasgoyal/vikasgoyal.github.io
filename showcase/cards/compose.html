@@ -4,9 +4,11 @@
      Open compose.html?c=<id> to view one; render all with headless Chrome, e.g.:
        chrome --headless=new --hide-scrollbars --window-size=1200,520 --virtual-time-budget=6000
               --screenshot=cards/dawn.jpg "file:///.../showcase/cards/compose.html?c=dawn"
-     ids: meanwhile road dawn dots folded hello vedic hover -->
+     ids: meanwhile road dawn dots folded hello vedic hover hands
+     'hands' imports the ink hand from ../letter-in-hands/js, so render it over http
+     (e.g. python -m http.server in showcase/), not file://. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Showcase card art</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Overpass:wght@900&family=IM+Fell+English:ital@1&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,300&family=Marcellus&family=Nunito:wght@900&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Overpass:wght@900&family=IM+Fell+English:ital@1&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,300&family=Marcellus&family=Nunito:wght@900&family=Tiro+Devanagari+Sanskrit&display=block">
 <style>
 html,body{margin:0;width:1200px;height:520px;overflow:hidden}
 .card{position:relative;width:1200px;height:520px;overflow:hidden;display:none}
@@ -177,6 +179,41 @@ html,body{margin:0;width:1200px;height:520px;overflow:hidden}
   <text x="96" y="330" font-family="Marcellus" font-size="150" fill="#0d6b61" letter-spacing="2">Vedic Living</text>
 </svg>
 </div>
+<!-- A LETTER IN HANDS: the title incised on a palm leaf; an ink hand rises in front of it -->
+<div class="card" id="hands">
+<svg width="1200" height="520" viewBox="0 0 1200 520">
+  <defs>
+    <filter id="lhGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 0 0 0 0 .18 0"/></filter>
+    <pattern id="lhFibre" width="12" height="7" patternUnits="userSpaceOnUse"><rect width="12" height="7" fill="#ead6a4"/><path d="M0 .5h12" stroke="#78521e" stroke-opacity=".09"/></pattern>
+  </defs>
+  <rect width="1200" height="520" fill="#b06a0e"/>
+  <rect width="1200" height="520" filter="url(#lhGrain)"/>
+  <rect y="452" width="1200" height="68" fill="#85200f"/>
+  <path d="M0 452h1200" stroke="#d4ac55" stroke-width="1.5"/>
+  <g transform="rotate(-2.2 600 240)">
+    <rect x="58" y="160" width="1084" height="168" rx="40" ry="46" fill="url(#lhFibre)" stroke="#a88446" stroke-width="2"/>
+    <rect x="58" y="160" width="1084" height="168" rx="40" ry="46" filter="url(#lhGrain)" opacity=".6"/>
+    <circle cx="1104" cy="244" r="9" fill="#94570a" stroke="#a88446" stroke-width="1.5"/>
+    <path d="M1104 244 C 1120 300 1150 340 1158 452" fill="none" stroke="#5b3d17" stroke-width="2.2" stroke-linecap="round"/>
+    <g font-family="Tiro Devanagari Sanskrit" font-size="98" text-anchor="middle">
+      <text x="664" y="280" fill="#fff6dc" fill-opacity=".75">A Letter in Hands</text>
+      <text x="664" y="277" fill="#5b3d17">A Letter in Hands</text>
+    </g>
+  </g>
+</svg>
+<canvas id="lhHand" width="1200" height="520" style="position:absolute;inset:0"></canvas>
+</div>
+<script type="module">
+if (new URLSearchParams(location.search).get('c') === 'hands') {
+  const { poseToPoints, placePoints } = await import('../letter-in-hands/js/poses.js');
+  const { drawInkHand } = await import('../letter-in-hands/js/ink.js');
+  const data = await (await fetch('../letter-in-hands/data/hastas.json')).json();
+  const ctx = document.getElementById('lhHand').getContext('2d');
+  const { pts, folded } = poseToPoints(data.hastas[0].pose);
+  drawInkHand(ctx, placePoints(pts, { cx: 168, cy: 640, size: 190, tilt: 0.1 }), folded, {});
+}
+</script>
+
 <script>
 const c=new URLSearchParams(location.search).get('c')||'dawn';document.getElementById(c).style.display='block';
 

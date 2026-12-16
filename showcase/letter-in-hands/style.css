@@ -1,6 +1,8 @@
 /* A Letter in Hands: palm leaf and soot ink on turmeric and temple red. */
 
 :root {
+  /* light only: stops phone browsers from auto-darkening the page */
+  color-scheme: only light;
   --turmeric: #b06a0e;
   --turmeric-deep: #94570a;
   --red: #85200f;
