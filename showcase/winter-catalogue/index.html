@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Winter Catalogue</title>
+  <meta name="description" content="Real seed and nursery catalogues from 1850 to 1949, scanned by libraries and kept by the Internet Archive. Turn the pages on a winter kitchen table and clip varieties into seed packets.">
+  <link rel="canonical" href="https://vikasgoyal.github.io/showcase/winter-catalogue/">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#3a2c1f">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://iiif.archive.org" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=IM+Fell+English:ital@0;1&family=Rye&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="is-loading">
+  <!-- The oilcloth: a faded gingham check, worn a little by years of plates. -->
+  <svg class="cloth" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="check" width="64" height="64" patternUnits="userSpaceOnUse">
+        <rect width="64" height="64" fill="#e9dfc6"/>
+        <rect width="32" height="64" fill="#8fadc0" opacity=".32"/>
+        <rect width="64" height="32" fill="#8fadc0" opacity=".32"/>
+        <path d="M0 16h64M0 48h64M16 0v64M48 0v64" stroke="#f4ecd8" stroke-width="1" opacity=".5"/>
+      </pattern>
+      <filter id="worn" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .16 0"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+        <feBlend in="SourceGraphic" mode="multiply"/>
+      </filter>
+      <filter id="fade" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".004 .007" numOctaves="3" seed="4"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .96  0 0 0 0 .93  0 0 0 0 .86  0 0 0 .55 -.08"/>
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#check)" filter="url(#worn)"/>
+    <rect width="100%" height="100%" filter="url(#fade)"/>
+  </svg>
+  <div class="evening" aria-hidden="true"></div>
+
+  <!-- The kerosene lamp, seen from above: brass font, glass chimney, a ring of light. -->
+  <svg class="lamp" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <circle cx="100" cy="100" r="88" fill="#d9a441" opacity=".10"/>
+    <circle cx="100" cy="100" r="70" fill="#8a6a2c"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#5a4319" stroke-width="2"/>
+    <circle cx="100" cy="100" r="58" fill="#b38b3c"/>
+    <circle cx="100" cy="100" r="58" fill="none" stroke="#e2bd6a" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <circle cx="100" cy="100" r="40" fill="#f1e2b8" opacity=".85"/>
+    <circle cx="100" cy="100" r="40" fill="none" stroke="#fff6dc" stroke-width="3" opacity=".7"/>
+    <circle cx="100" cy="100" r="22" fill="#fff4cf"/>
+    <ellipse cx="100" cy="100" rx="7" ry="11" fill="#ffd36b"/>
+    <path d="M82 72 q-8 10 -6 22" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+  </svg>
+
+  <nav class="top" aria-label="Page">
+    <a class="back-label" href="/showcase/"><span>Back to the showcase</span></a>
+  </nav>
+
+  <header class="masthead">
+    <h1 id="headline">The seed catalogues have come.</h1>
+    <p class="lede" id="lede">Pick one, or open the drawer to choose by decade or by place.</p>
+  </header>
+
+  <main class="table" id="table">
+    <!-- The post: a bundle of three catalogues tied with string. -->
+    <section class="post" id="post" aria-label="Today's post">
+      <div class="bundle" id="bundle"></div>
+      <div class="post-actions">
+        <button type="button" class="tag" id="drawerOpen" aria-haspopup="dialog">Open the drawer</button>
+        <button type="button" class="tag" id="dealAgain">Untie another bundle</button>
+      </div>
+      <div class="late" id="late" hidden>
+        <p class="pencil">The list of catalogues did not come through. Check the connection, then look again.</p>
+        <button type="button" class="tag" id="retry">Look for the post again</button>
+      </div>
+    </section>
+
+    <!-- The open catalogue. -->
+    <section class="reading" id="reading" aria-labelledby="bookHouse" hidden>
+      <header class="book-head">
+        <h2 id="bookHouse"></h2>
+        <p id="bookMeta"></p>
+      </header>
+
+      <div class="book-stage" id="stage">
+        <div class="book" id="book" tabindex="0" aria-roledescription="catalogue" aria-describedby="bookHelp">
+          <div class="page-slot left" id="slotL"></div>
+          <div class="spine" aria-hidden="true">
+            <svg viewBox="0 0 16 400" preserveAspectRatio="none">
+              <path d="M8 0V400" stroke="#d8cba8" stroke-width="1"/>
+              <path d="M8 40V110M8 160V240M8 290V360" stroke="#8b6b45" stroke-width="1.6" stroke-dasharray="7 6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="page-slot right" id="slotR"></div>
+          <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+          <div class="cut" id="cut" hidden></div>
+        </div>
+        <p class="visually-hidden" id="bookHelp">Use the left and right arrow keys to turn pages, plus and minus to zoom.</p>
+
+        <div class="closed" id="closed" hidden>
+          <img id="closedCover" alt="">
+          <p class="pencil">The pages could not be opened today. The catalogue itself is on the Internet Archive.</p>
+          <a id="closedLink" class="tag" href="#" target="_blank" rel="noopener">Read it on the Internet Archive</a>
+        </div>
+      </div>
+
+      <div class="tools">
+        <button type="button" class="tag turn" id="prev">Back a page</button>
+        <span class="page-count" id="pageCount" aria-live="polite"></span>
+        <button type="button" class="tag turn" id="next">Turn the page</button>
+        <button type="button" class="tag scissors" id="scissors" aria-pressed="false">
+          <svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="7" cy="6" r="4.5"/><circle cx="7" cy="18" r="4.5"/><path d="M11 8 38 19M11 16 38 5"/></svg>
+          <span>Scissors</span>
+        </button>
+        <button type="button" class="tag" id="putBack">Back to the post</button>
+      </div>
+      <p class="scissors-hint pencil" id="scissorsHint" hidden></p>
+      <p class="credit" id="credit"></p>
+    </section>
+
+    <!-- The tin box of seed packets. -->
+    <aside class="tin" id="tin" aria-labelledby="tinTitle">
+      <button type="button" class="tin-lid" id="tinLid" aria-expanded="false" aria-controls="tinBody">
+        <span id="tinTitle">Seed tin</span> <span class="tin-count" id="tinCount"></span>
+      </button>
+      <div class="tin-body" id="tinBody">
+        <ul class="packets" id="packets"></ul>
+        <p class="tin-empty pencil" id="tinEmpty">Empty. Open a catalogue and use the scissors to clip a variety.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="credits" id="credits">
+    <p>Catalogues from the <a href="https://archive.org/details/usda-nurseryandseedcatalog">Internet Archive</a>, which serves them free. Scanned by <span id="libraries">the libraries that keep them</span>.</p>
+    <p>Page images through the IIIF Image API at iiif.archive.org. Nothing you clip leaves this browser.</p>
+  </footer>
+
+  <!-- The drawer: choose by decade or by place. -->
+  <dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+    <form method="dialog" class="drawer-inner">
+      <h2 id="drawerTitle">The drawer</h2>
+      <p class="drawer-lede">Old catalogues, filed by decade and by town.</p>
+      <h3>By decade</h3>
+      <div class="decades" id="decades"></div>
+      <h3><label for="placeQuery">By place</label></h3>
+      <input id="placeQuery" type="search" autocomplete="off" placeholder="A town or state, such as Iowa" aria-controls="placeList">
+      <ul class="place-list" id="placeList"></ul>
+      <button class="tag close" value="close">Shut the drawer</button>
+    </form>
+  </dialog>
+
+  <!-- A seed packet, new or taken from the tin. -->
+  <dialog class="packet-dialog" id="packetDialog" aria-labelledby="packetHeading">
+    <form method="dialog" class="packet-form" id="packetForm">
+      <h2 id="packetHeading" class="visually-hidden">Seed packet</h2>
+      <div class="packet big">
+        <div class="packet-window"><img id="packetImg" alt=""></div>
+        <label class="visually-hidden" for="packetName">Name of the variety</label>
+        <input id="packetName" class="hand" maxlength="60" autocomplete="off" placeholder="Write the variety's name">
+        <p class="packet-from" id="packetFrom"></p>
+      </div>
+      <div class="packet-actions">
+        <button class="tag" id="packetSave" value="save">Put it in the tin</button>
+        <button class="tag" id="packetOpenPage" value="page" hidden>Open the page it came from</button>
+        <button class="tag" id="packetDiscard" value="discard">Throw it away</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
