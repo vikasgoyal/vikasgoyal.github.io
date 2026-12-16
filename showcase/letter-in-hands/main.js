@@ -69,10 +69,17 @@ function sizeCanvas() {
 }
 
 /** A drawn hand standing in the stage (idle and fan modes). */
-function drawStill(h, { room = 150 } = {}) {
+function drawStill(h, { room = 150, rise = false } = {}) {
+  if (!canvas.clientWidth) return; // stage hidden (a letter is open)
   sizeCanvas();
   const W = canvas.width, H = canvas.height;
   const dpr = W / canvas.clientWidth;
+  if (rise) {
+    // the hand rises from the foot of the stage, forearm running off the edge
+    const size = Math.min(W * 0.3, (H - 48 * dpr) / 2.45);
+    drawPoseOn(canvas, h.pose, { size, cx: W * 0.52, cy: H - size * 0.4 });
+    return;
+  }
   const top = 64 * dpr, bottom = room * dpr;
   const size = Math.max(24 * dpr, Math.min(W * 0.26, (H - top - bottom) / 2.35));
   drawPoseOn(canvas, h.pose, { size, cx: W * 0.52, cy: top + size * 2.05, fadeArm: true });
@@ -346,6 +353,7 @@ let readView = null;
 
 function enterCompose() {
   readView && readView.stop();
+  document.body.classList.remove('reading');
   $('compose').hidden = false;
   $('letter').hidden = false;
   if (state.mode === 'idle') drawIdle();
@@ -354,7 +362,7 @@ function enterCompose() {
 
 function drawIdle() {
   if (state.mode !== 'idle') return;
-  drawStill(state.byId.pataka, { room: 130 });
+  drawStill(state.byId.pataka, { rise: true });
 }
 
 function enterRead(items) {
@@ -363,6 +371,7 @@ function enterRead(items) {
   state.leaf.hide();
   state.fan.hide();
   $('start').hidden = false;
+  document.body.classList.add('reading');
   $('compose').hidden = true;
   $('letter').hidden = true;
   readView.start(items);

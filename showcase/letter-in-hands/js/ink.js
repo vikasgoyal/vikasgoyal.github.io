@@ -89,7 +89,7 @@ export function drawInkHand(ctx, P, folded = {}, o = {}) {
   if (!(L > 4)) return;
   const ink = o.ink || INK;
   const fill = o.fill || LEAF;
-  const lw = Math.max(1.1, Math.min(3.2, L * 0.016));
+  const lw = Math.max(1, Math.min(2.4, L * 0.011));
   const shape = palmShape(P, L);
   const open = Object.keys(DIGITS).filter((d) => !folded[d]);
   const over = Object.keys(DIGITS)
@@ -100,13 +100,6 @@ export function drawInkHand(ctx, P, folded = {}, o = {}) {
   ctx.globalAlpha = o.alpha ?? 1;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-
-  // A faint wider pass under the line, like ink bleeding a little into the leaf.
-  ctx.save();
-  ctx.globalAlpha *= 0.22;
-  ctx.strokeStyle = ink; ctx.fillStyle = ink;
-  silhouette(ctx, P, L, shape, open, lw * 3.4, o.arm !== false);
-  ctx.restore();
 
   ctx.strokeStyle = ink; ctx.fillStyle = ink;
   silhouette(ctx, P, L, shape, open, lw * 2, o.arm !== false);

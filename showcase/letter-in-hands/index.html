@@ -29,7 +29,7 @@
 
   <header class="masthead">
     <h1>A Letter in Hands</h1>
-    <p class="lede">Hold up a hand gesture from Indian classical dance. The Abhinaya Darpana tells you what it can mean. Gather a few into a verse and send it to a friend.</p>
+    <p class="lede">Hold up a hand gesture from Indian classical dance, read what it meant in an old book of dance, and send a friend a verse made of hands.</p>
   </header>
 
   <main>
@@ -39,12 +39,6 @@
         <canvas id="hand" aria-hidden="true"></canvas>
         <p class="hand-name" id="handName" aria-hidden="true"></p>
         <p class="coach" id="coach" aria-live="polite"></p>
-
-        <div class="start" id="start">
-          <button class="btn" id="useCamera" type="button">Use the camera</button>
-          <button class="btn quiet" id="pickHand" type="button">Pick a hand</button>
-          <p class="device">Your hand is read here on your phone. Nothing is recorded or sent.</p>
-        </div>
 
         <div class="fan" id="fan" role="group" aria-label="Pick a hand" hidden></div>
 
@@ -64,13 +58,18 @@
         </div>
       </div>
 
+      <div class="start" id="start">
+        <button class="btn" id="useCamera" type="button">Use the camera</button>
+        <button class="btn quiet" id="pickHand" type="button">Pick a hand</button>
+        <p class="device">Your hand is read here on your phone. Nothing is recorded or sent.</p>
+      </div>
       <p class="source" id="source"></p>
       <p class="note" id="note" role="status"></p>
       <p class="switch"><button class="link-btn" id="switchMode" type="button" hidden></button></p>
     </section>
 
     <section id="read" aria-labelledby="readTitle" hidden>
-      <h2 class="read-title" id="readTitle">A letter in hands</h2>
+      <h2 class="sr-only" id="readTitle">A letter for you</h2>
       <p class="read-intro" id="readIntro">Someone wrote to you in hand gestures. Watch each one, then guess what it says.</p>
       <ol class="sr-only" id="readList" aria-label="Gestures in this letter"></ol>
       <div class="stage pair-stage">
@@ -93,7 +92,7 @@
   </main>
 
   <footer class="letter" id="letter" aria-labelledby="letterTitle">
-    <h2 class="letter-title" id="letterTitle">Your letter</h2>
+    <h2 class="sr-only" id="letterTitle">Your letter</h2>
     <p class="verse" id="verse"></p>
     <ol class="slots" id="slots"></ol>
     <div class="letter-actions">
