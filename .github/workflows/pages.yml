@@ -34,6 +34,12 @@ jobs:
       - name: Install index dependencies
         run: pip install "pyyaml==6.0.*" "beautifulsoup4==4.*" "markdownify==1.*"
 
+      # news.json (the Foundry What's New snapshot) is updated outside this repo. Copy it into
+      # microsoft/msp/index.html as static HTML, so readers without JavaScript and the steps
+      # below see the same list the page's panel loads.
+      - name: Write news snapshot into the Foundry news page
+        run: python tools/build-news-snapshot.py
+
       # Writes search-index.json to the repo root; Jekyll then copies it into _site.
       - name: Build search index
         run: python tools/build-search-index.py

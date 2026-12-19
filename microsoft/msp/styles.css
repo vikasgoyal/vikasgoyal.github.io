@@ -1325,3 +1325,44 @@ button[aria-expanded="true"] {
         grid-template-columns: 1fr;
     }
 }
+
+/* What's New as static HTML, written from news.json by tools/build-news-snapshot.py, for
+   readers without JavaScript (agents, crawlers, the Markdown twin). With JavaScript on, the
+   What's New panel shows the list instead. */
+.js .news-static {
+    display: none;
+}
+
+.news-static {
+    width: min(960px, 100%);
+    margin: 40px auto 0;
+    padding: 24px 28px 26px;
+    border: 1px solid var(--panel-border);
+    border-radius: 30px;
+    background: rgba(252, 250, 246, 0.99);
+}
+
+.news-static h2 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+}
+
+.news-static .news-summary a {
+    color: #123d56;
+}
+
+.news-static .news-list {
+    max-height: none;
+    padding-right: 0;
+    overflow: visible;
+}
+
+@media (max-width: 760px) {
+    .news-static {
+        padding: 22px 18px 20px;
+        border-radius: 24px;
+    }
+}
