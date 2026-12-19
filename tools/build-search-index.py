@@ -142,6 +142,7 @@ class PageParser(HTMLParser):
         self.description = ""
         self.og_title = ""
         self.in_title = False
+        self.title_done = False
         self.heading = None        # [tag, anchor, [text parts]]
 
     def skipping(self):
@@ -171,7 +172,7 @@ class PageParser(HTMLParser):
             if tag in ("br", "hr") and self.heading is None:
                 self.out.add("")
             return
-        if tag == "title":
+        if tag == "title" and not self.title_done and not self.inside("svg"):
             self.in_title = True
 
         el_id = attrs.get("id", "")
@@ -197,8 +198,9 @@ class PageParser(HTMLParser):
             self.heading = [tag, anchor, []]
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if tag == "title" and self.in_title:
             self.in_title = False
+            self.title_done = True     # later <title>s belong to inline SVGs, not the page
         if self.heading is not None and tag in ("span", "small", "sup", "sub", "code", "a"):
             self.heading[2].append(" ")
         if self.heading and tag == self.heading[0]:

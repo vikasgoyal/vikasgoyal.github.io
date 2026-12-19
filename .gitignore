@@ -35,5 +35,12 @@ md/
 # Built in CI by tools/build-search-index.py
 search-index.json
 
+# Built in CI by tools/build-catalog.py
+catalog.json
+_data/catalog.json
+sitemap.xml
+feed.xml
+__pycache__/
+
 # Private: writing-style profile, never publish
 vigoyal.json

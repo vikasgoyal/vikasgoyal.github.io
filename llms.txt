@@ -6,6 +6,8 @@ Pages are static HTML. Where a page has a Markdown twin or machine-readable file
 
 ## Machine-readable resources
 
+- [Library catalog (JSON)](https://vikasgoyal.github.io/catalog.json): every page with its kind, summary, published and updated dates, and Markdown twin when one exists; regenerated on every publish
+- [Recently added (Atom feed)](https://vikasgoyal.github.io/feed.xml): new pages as they are added
 - [Agentic Pattern Library index](https://vikasgoyal.github.io/agentic/patterns/llms.txt): every agentic design pattern with its intent and link
 - [Agentic Pattern Library full text](https://vikasgoyal.github.io/agentic/patterns/llms-full.txt): every pattern card as Markdown
 - [Agentic Pattern Library JSON](https://vikasgoyal.github.io/agentic/patterns/patterns.json): structured fields per pattern

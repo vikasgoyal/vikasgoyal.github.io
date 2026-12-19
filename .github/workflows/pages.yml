@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0    # full history: build-catalog.py dates each page from its commits
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -35,6 +37,11 @@ jobs:
       # Writes search-index.json to the repo root; Jekyll then copies it into _site.
       - name: Build search index
         run: python tools/build-search-index.py
+
+      # Reads search-index.json; writes _data/catalog.json (home page), catalog.json,
+      # sitemap.xml and feed.xml for agents and crawlers.
+      - name: Build catalog
+        run: python tools/build-catalog.py
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

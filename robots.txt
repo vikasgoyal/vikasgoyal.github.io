@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://vikasgoyal.github.io/sitemap.xml
 Sitemap: https://vikasgoyal.github.io/sitemap.txt
