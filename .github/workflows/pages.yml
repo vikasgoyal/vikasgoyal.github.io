@@ -32,11 +32,15 @@ jobs:
           python-version: "3.12"
 
       - name: Install index dependencies
-        run: pip install "pyyaml==6.0.*"
+        run: pip install "pyyaml==6.0.*" "beautifulsoup4==4.*" "markdownify==1.*"
 
       # Writes search-index.json to the repo root; Jekyll then copies it into _site.
       - name: Build search index
         run: python tools/build-search-index.py
+
+      # Writes a Markdown twin next to each page (page.md) and links it from the page's <head>.
+      - name: Build Markdown twins
+        run: python tools/build-md-twins.py
 
       # Reads search-index.json; writes _data/catalog.json (home page), catalog.json,
       # sitemap.xml and feed.xml for agents and crawlers.

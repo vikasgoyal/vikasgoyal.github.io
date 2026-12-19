@@ -27,7 +27,7 @@ md/
 !_patterns/*.md
 *copy.html
 # Agent-readable Markdown twins of pages
-!agentic/*.md
+!agentic/rego-primer.md
 !agentic/observe/stop-counting-agents.md
 !agentic/observe/choose-the-hill.md
 !agentic/design/agents-need-roads.md
