@@ -30,6 +30,10 @@ md/
 !agentic/*.md
 !agentic/observe/stop-counting-agents.md
 !agentic/observe/choose-the-hill.md
+!agentic/design/agents-need-roads.md
 
 # Built in CI by tools/build-search-index.py
 search-index.json
+
+# Private: writing-style profile, never publish
+vigoyal.json

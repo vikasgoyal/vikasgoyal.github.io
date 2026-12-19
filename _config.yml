@@ -16,3 +16,4 @@ exclude:
   - README-patterns-library.md
   - _config.patterns.yml
   - tools
+  - vigoyal.json
