@@ -101,6 +101,10 @@ https://vikasgoyal.github.io/general/smarthumans.html
 https://vikasgoyal.github.io/general/awardwinningfailures.html
 https://vikasgoyal.github.io/general/uv-tutorial.html
 https://vikasgoyal.github.io/lol/
+https://vikasgoyal.github.io/microsoft/
+https://vikasgoyal.github.io/microsoft/foundry/
+https://vikasgoyal.github.io/microsoft/msp/
+https://vikasgoyal.github.io/microsoft/msp/agent_anatomy.html
 https://vikasgoyal.github.io/startups/
 https://vikasgoyal.github.io/startups/firstmeetingstartups.html
 https://vikasgoyal.github.io/industries/index.html
