@@ -152,7 +152,7 @@ button{font:inherit;color:inherit}
 .year{margin:0;display:flex;align-items:baseline;justify-content:center;gap:.14em;font:400 clamp(56px,min(6.6vw,11vh),136px)/.9 var(--display);font-variant-numeric:oldstyle-nums;color:var(--ink)}
 .year .era{font:400 .34em/1 var(--sc);letter-spacing:.04em;color:var(--muted)}
 .pop{margin:6px 0 0;font:italic 16px/1.3 var(--display);color:var(--muted)}
-.mw{margin:14px 0 0;max-width:40ch;font:400 clamp(16px,min(1.3vw,2.3vh),21px)/1.36 var(--display);color:var(--ink);transition:opacity .45s}
+.mw{text-wrap:balance;margin:14px 0 0;max-width:40ch;font:400 clamp(16px,min(1.3vw,2.3vh),21px)/1.36 var(--display);color:var(--ink);transition:opacity .45s}
 .mw b{font-weight:400}
 .alive{margin:12px 0 0;max-width:52ch;font-size:13px;line-height:1.5;color:var(--soft)}
 .alive ul{display:inline;margin:0;padding:0;list-style:none}
@@ -361,7 +361,7 @@ html.card .alive,html.card .center .go{display:none}
     </div>
     <div>
       <h3>How to read it</h3>
-      <p>Each plate shows the culture, state or era that best describes the region in that year, drawn as a cut-paper scene. Click a plate for its story, nearby events and the people alive there. In landmark years, such as <a href="?y=-480">480 BCE</a>, <a href="?y=1347">1347</a>, <a href="?y=1492">1492</a> and <a href="?y=1969">1969</a>, the plates describe that year itself, and threads join the ones that touched. They are marked with a small diamond on the river, and <em>Take me somewhere</em> travels between them. Turn on <em>Real time of day</em> and every plate shows the real time of day in that part of the world right now.</p>
+      <p>Each plate shows the culture, state or era that best describes the region in that year, drawn as a cut-paper scene. Click a plate for its story, nearby events and the people alive there. In landmark years, such as <a href="?y=-480">480 BCE</a>, <a href="?y=1347">1347</a>, <a href="?y=1492">1492</a>, <a href="?y=1776">1776</a>, <a href="?y=1914">1914</a> and <a href="?y=1969">1969</a>, the plates describe that year itself, and threads join the ones that touched. They are marked with a small diamond on the river, and <em>Take me somewhere</em> travels between them. Turn on <em>Real time of day</em> and every plate shows the real time of day in that part of the world right now.</p>
       <p>Drag the river, or use <kbd>←</kbd> <kbd>→</kbd> to step, <kbd>PgUp</kbd> <kbd>PgDn</kbd> for centuries and the play button to let time run. The scale is stretched so recent centuries, which are packed with events, get more room than the long millennia of prehistory.</p>
     </div>
     <div>
@@ -376,7 +376,7 @@ html.card .alive,html.card .center .go{display:none}
   </section>
   <section class="book" id="timeline" aria-labelledby="bookTitle">
     <h2 id="bookTitle">The whole timeline, in words</h2>
-    <p class="lead">Everything the atlas draws from, written out: 4 landmark years in detail, then the eras, events and people of each region. The pictures above are made from this text.</p>
+    <p class="lead">Everything the atlas draws from, written out: the landmark years in detail, then the eras, events and people of each region. The pictures above are made from this text.</p>
 
     <h3>Landmark years</h3>
     <article class="ly" id="year-480-bce" data-year="-480">
@@ -578,6 +578,141 @@ html.card .alive,html.card .center .go{display:none}
         <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Sunni_Ali">Wikipedia: Sunni Ali</a></p>
       </section>
     </article>
+    <article class="ly" id="year-1776" data-year="1776" data-alive="Thomas Jefferson|James Cook|Qianlong Emperor|Mozart">
+      <h4>1776</h4>
+      <p class="ly-mw">Thirteen colonies declare that <b>all men are created equal</b>. About one in five of the people living in them is enslaved.</p>
+      <p class="ly-go"><a href="?y=1776">See 1776 in the atlas</a></p>
+      <h5>What connected that year</h5>
+      <ul class="ly-ties">
+        <li data-from="eu" data-to="na" data-label="sends an army" data-kind="red">Britain sends an army across the Atlantic to put down the rebellion</li>
+        <li data-from="af" data-to="na" data-label="carried into slavery" data-kind="red">Enslaved Africans are carried across the Atlantic</li>
+        <li data-from="ea" data-to="eu" data-label="tea for the Company">Britain’s East India Company ships Chinese tea; colonists threw some of it into Boston harbour in 1773</li>
+      </ul>
+      <section class="ly-p" data-r="eu" data-tok="sea hills factory town galleon">
+        <h5>Europe: <span class="nm">Smith, Watt and Cook</span></h5>
+        <p class="wh">March–July 1776</p>
+        <p class="tx">Adam Smith publishes The Wealth of Nations. Watt’s first steam engines go to work. Cook sails for the Pacific.</p>
+        <p class="mo">Cook left Plymouth on 12 July, eight days after the Declaration of Independence, to look for a sea passage around the north of America. He was killed in Hawaii in 1779.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/1776">Wikipedia: 1776</a>; <a href="https://en.wikipedia.org/wiki/Watt_steam_engine">Wikipedia: Watt steam engine</a>; <a href="https://en.wikipedia.org/wiki/Third_voyage_of_James_Cook">Wikipedia: Third voyage of James Cook</a></p>
+      </section>
+      <section class="ly-p" data-r="st" data-tok="steppe mountains yurt horses">
+        <h5>Steppe &amp; Central Asia: <span class="nm">Between two empires</span></h5>
+        <p class="wh">c. 1771–1781</p>
+        <p class="tx">Ablai Khan leads the Kazakhs between two giants, Russia and China, dealing with both and bowing to neither.</p>
+        <p class="mo">When Russia offered to confirm his title, he would not go to the fort to receive it, so an officer had to bring it to his camp. Russian rule over the steppe came in the next century.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Ablai_Khan">Wikipedia: Ablai Khan</a></p>
+      </section>
+      <section class="ly-p" data-r="ea" data-tok="mountains river hall pagoda junk">
+        <h5>East Asia: <span class="nm">The emperor’s library</span></h5>
+        <p class="wh">1772–1782</p>
+        <p class="tx">Nearly four thousand scribes are copying China’s great books by hand for the Qianlong Emperor. Others are banned.</p>
+        <p class="mo">The finished library, the Siku Quanshu, ran to more than 36,000 volumes. Over 2,800 books were rejected and forbidden. In Korea, King Jeongjo came to the throne on 27 April.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Siku_Quanshu">Wikipedia: Siku Quanshu</a>; <a href="https://en.wikipedia.org/wiki/Boston_Tea_Party">Wikipedia: Boston Tea Party</a>; <a href="https://en.wikipedia.org/wiki/1776">Wikipedia: 1776</a></p>
+      </section>
+      <section class="ly-p" data-r="ne" data-tok="river desert walls palms sailboat">
+        <h5>Near East &amp; North Africa: <span class="nm">Persia takes Basra</span></h5>
+        <p class="wh">16 April 1776</p>
+        <p class="tx">After a siege of a year, the army of Karim Khan of Persia takes the port of Basra from the Ottomans.</p>
+        <p class="mo">Karim Khan ruled from Shiraz and never called himself shah, only the people’s representative. After he died in 1779, his kingdom began to fall apart.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Karim_Khan_Zand">Wikipedia: Karim Khan Zand</a></p>
+      </section>
+      <section class="ly-p" data-r="sa" data-tok="hills fort horses elephants">
+        <h5>South Asia: <span class="nm">A peace that fails</span></h5>
+        <p class="wh">1 March 1776</p>
+        <p class="tx">Britain’s East India Company makes peace with the Marathas at Purandar and drops its candidate for ruler. It does not last.</p>
+        <p class="mo">The first war between the Company and the Marathas ended only in 1782. By 1818 the Company had beaten them and controlled much of India.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/First_Anglo-Maratha_War">Wikipedia: First Anglo-Maratha War</a></p>
+      </section>
+      <section class="ly-p" data-r="na" data-tok="river town church galleon">
+        <h5>North America: <span class="nm">Independence</span></h5>
+        <p class="wh">4 July 1776</p>
+        <p class="tx">Congress declares independence in Philadelphia. That same summer, on the other coast, Spain founds San Francisco.</p>
+        <p class="mo">Jefferson’s draft blamed the king for the slave trade; Congress cut the passage. In September, colonial troops began invading Cherokee lands. San Francisco’s fort went up on the land of the Ohlone.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence">Wikipedia: Declaration of Independence</a>; <a href="https://www.worldhistory.org/article/2449/african-americans-in-the-american-revolution">World History Encyclopedia: African Americans in the American Revolution</a>; <a href="https://en.wikipedia.org/wiki/Presidio_of_San_Francisco">Wikipedia: Presidio of San Francisco</a></p>
+      </section>
+      <section class="ly-p" data-r="ma" data-tok="mountains church town llama">
+        <h5>Mesoamerica &amp; Andes: <span class="nm">Spain redraws the map</span></h5>
+        <p class="wh">1 August 1776</p>
+        <p class="tx">Spain carves a new viceroyalty out of Peru, run from Buenos Aires, to guard its coast and the silver of Potosí.</p>
+        <p class="mo">Lima was too far away to govern the Atlantic side, and smuggling was rife. In 1780 Túpac Amaru II, an Indigenous nobleman near Cusco, led a great rising against Spanish rule.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata">Wikipedia: Viceroyalty of the Río de la Plata</a>; <a href="https://en.wikipedia.org/wiki/T%C3%BApac_Amaru_II">Wikipedia: Túpac Amaru II</a></p>
+      </section>
+      <section class="ly-p" data-r="af" data-tok="savanna river mudmosque hut cattle">
+        <h5>Sub-Saharan Africa: <span class="nm">A revolt in Futa Toro</span></h5>
+        <p class="wh">1776</p>
+        <p class="tx">On the Senegal River, Muslim clerics overthrow their rulers and set out to stop the slave trade on their stretch of river.</p>
+        <p class="mo">In 1785 they made the French agree not to trade in Muslim captives there. Elsewhere the Atlantic trade was nearing its peak. In all, more than twelve million Africans were forced aboard slave ships.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Imamate_of_Futa_Toro">Wikipedia: Imamate of Futa Toro</a>; <a href="https://en.wikipedia.org/wiki/Atlantic_slave_trade">Wikipedia: Atlantic slave trade</a></p>
+      </section>
+    </article>
+    <article class="ly" id="year-1914" data-year="1914" data-alive="Marie Curie|Mahatma Gandhi|Ramanujan|Mao Zedong">
+      <h4>1914</h4>
+      <p class="ly-mw">A shot in Sarajevo in June puts much of the world at war by autumn. On <b>Christmas Eve</b>, some soldiers leave their trenches and sing.</p>
+      <p class="ly-go"><a href="?y=1914">See 1914 in the atlas</a></p>
+      <h5>What connected that year</h5>
+      <ul class="ly-ties">
+        <li data-from="eu" data-to="ne" data-label="the war spreads" data-kind="red">The Ottoman Empire enters the war on Germany’s side</li>
+        <li data-from="sa" data-to="eu" data-label="soldiers for France" data-kind="red">Indian troops are shipped to the Western Front</li>
+        <li data-from="sa" data-to="af" data-label="landing at Tanga" data-kind="red">Indian troops land at Tanga in German East Africa, and are beaten back</li>
+        <li data-from="ma" data-to="na" data-label="two oceans joined">The Panama Canal, built by the United States, joins the Atlantic and the Pacific</li>
+      </ul>
+      <section class="ly-p" data-r="eu" data-tok="plain truce" data-hour="20.5">
+        <h5>Europe: <span class="nm">War, and one quiet night</span></h5>
+        <p class="wh">24 December 1914</p>
+        <p class="tx">Europe has been at war since August. On Christmas Eve, along parts of the front, enemies put down their guns and sing.</p>
+        <p class="mo">About 100,000 British and German soldiers took part. They put candles on their trenches, swapped food and tobacco, buried their dead and, in a few places, kicked a ball about. Their commanders forbade it from happening again.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Christmas_truce">Wikipedia: Christmas truce</a>; <a href="https://en.wikipedia.org/wiki/World_War_I">Wikipedia: World War I</a></p>
+      </section>
+      <section class="ly-p" data-r="st" data-tok="steppe yurt rail horses">
+        <h5>Steppe &amp; Central Asia: <span class="nm">Far from the front</span></h5>
+        <p class="wh">1914</p>
+        <p class="tx">Russian Turkestan sends its empire cotton, not soldiers: its people are exempt from the draft. That will not last.</p>
+        <p class="mo">In 1916 the tsar ordered Central Asian men into labour battalions. The revolt that followed was crushed, and by most estimates more than 100,000 people died.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Russian_Turkestan">Wikipedia: Russian Turkestan</a>; <a href="https://en.wikipedia.org/wiki/Central_Asian_revolt_of_1916">Wikipedia: Central Asian revolt of 1916</a></p>
+      </section>
+      <section class="ly-p" data-r="ea" data-tok="sea hills fort town steamship">
+        <h5>East Asia: <span class="nm">Japan takes Qingdao</span></h5>
+        <p class="wh">August–November 1914</p>
+        <p class="tx">Japan joins the war as Britain’s ally and, after a ten-week siege, takes Germany’s port of Qingdao in China.</p>
+        <p class="mo">A Japanese ship sent up seaplanes to bomb the harbour, among the first attacks of their kind. The fortress surrendered on 7 November.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Siege_of_Tsingtao">Wikipedia: Siege of Tsingtao</a></p>
+      </section>
+      <section class="ly-p" data-r="ne" data-tok="river desert mosque palms steamship">
+        <h5>Near East &amp; North Africa: <span class="nm">The Ottomans join in</span></h5>
+        <p class="wh">Oct–Nov 1914</p>
+        <p class="tx">The Ottoman Empire enters the war on Germany’s side. Within weeks, Britain’s Indian troops have taken Basra.</p>
+        <p class="mo">Ottoman warships shelled Russia’s Black Sea ports on 29 October. Britain landed near Basra on 6 November, close to the oil it needed for its navy. The empire did not survive the war.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Ottoman_entry_into_World_War_I">Wikipedia: Ottoman entry into World War I</a>; <a href="https://en.wikipedia.org/wiki/Battle_of_Basra_(1914)">Wikipedia: Battle of Basra (1914)</a></p>
+      </section>
+      <section class="ly-p" data-r="sa" data-tok="sea dome palms rail steamship">
+        <h5>South Asia: <span class="nm">India’s soldiers sail</span></h5>
+        <p class="wh">from September 1914</p>
+        <p class="tx">Indian troops reach France by the end of September. More than a million will serve overseas. Gandhi is sailing home.</p>
+        <p class="mo">Gandhi had left South Africa for good in July, and spent Christmas at sea between England and India. In March the mathematician Ramanujan had sailed the other way, from Madras to Cambridge.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Indian_Army_during_World_War_I">Wikipedia: Indian Army during World War I</a>; <a href="https://en.wikipedia.org/wiki/1914">Wikipedia: 1914</a>; <a href="https://en.wikipedia.org/wiki/Srinivasa_Ramanujan">Wikipedia: Srinivasa Ramanujan</a></p>
+      </section>
+      <section class="ly-p" data-r="na" data-tok="plain factory town rail">
+        <h5>North America: <span class="nm">Five dollars a day</span></h5>
+        <p class="wh">January 1914</p>
+        <p class="tx">Henry Ford doubles his workers’ pay to five dollars a day, if they live as he wishes. When war comes, America stays out.</p>
+        <p class="mo">The extra money was a bonus with conditions. Company inspectors visited homes to check that workers were sober, saving and tidy. The United States joined the war in 1917.</p>
+        <p class="sr-c">Sources: <a href="https://www.thehenryford.org/explore/blog/fords-five-dollar-day/">The Henry Ford: Ford’s Five-Dollar Day</a>; <a href="https://en.wikipedia.org/wiki/World_War_I">Wikipedia: World War I</a></p>
+      </section>
+      <section class="ly-p" data-r="ma" data-tok="river jungle hills steamship">
+        <h5>Mesoamerica &amp; Andes: <span class="nm">The canal opens</span></h5>
+        <p class="wh">15 August 1914</p>
+        <p class="tx">The Panama Canal joins two oceans. Some 5,600 workers died on the American dig, after perhaps 22,000 on the French one.</p>
+        <p class="mo">On the very same day, revolutionary troops marched into Mexico City, and Japan sent Germany the ultimatum that led it into the war.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Panama_Canal">Wikipedia: Panama Canal</a>; <a href="https://en.wikipedia.org/wiki/1914">Wikipedia: 1914</a>; <a href="https://en.wikipedia.org/wiki/Siege_of_Tsingtao">Wikipedia: Siege of Tsingtao</a></p>
+      </section>
+      <section class="ly-p" data-r="af" data-tok="savanna hut acacia fort">
+        <h5>Sub-Saharan Africa: <span class="nm">The first British shot</span></h5>
+        <p class="wh">7 August 1914</p>
+        <p class="tx">In Togoland, Alhaji Grunshi of the Gold Coast Regiment becomes the first soldier in British service to fire in the war.</p>
+        <p class="mo">The fighting in Africa went on after Europe’s had stopped: the last German force there surrendered on 23 November 1918. Some 90,000 African porters died in the East African campaign.</p>
+        <p class="sr-c">Sources: <a href="https://en.wikipedia.org/wiki/Alhaji_Grunshi">Wikipedia: Alhaji Grunshi</a>; <a href="https://en.wikipedia.org/wiki/African_theatre_of_World_War_I">Wikipedia: African theatre of World War I</a></p>
+      </section>
+    </article>
     <article class="ly" id="year-1969" data-year="1969" data-alive="Neil Armstrong|Mao Zedong|Indira Gandhi|Nelson Mandela">
       <h4>1969</h4>
       <p class="ly-mw">Two <b>Americans</b> walk on the Moon as about 600 million people watch. A <b>Soviet</b> probe, racing them home, crashes there before they leave.</p>
@@ -725,6 +860,8 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1609"><time>1609</time>: <span>Galileo turns a telescope to the sky</span></li>
         <li data-y="1687"><time>1687</time>: <span>Newton publishes the Principia</span></li>
         <li data-y="1769"><time>1769</time>: <span>Watt patents his improved steam engine</span></li>
+        <li data-y="1776"><time>1776</time>: <span>Adam Smith publishes The Wealth of Nations</span></li>
+        <li data-y="1776"><time>1776</time>: <span>James Cook sails on his third voyage, 12 July</span></li>
         <li data-y="1789"><time>1789</time>: <span>The French Revolution</span></li>
         <li data-y="1815"><time>1815</time>: <span>Napoleon is defeated at Waterloo</span></li>
         <li data-y="1825"><time>1825</time>: <span>The first public steam railway opens in England</span></li>
@@ -732,6 +869,7 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1859"><time>1859</time>: <span>Darwin publishes On the Origin of Species</span></li>
         <li data-y="1889"><time>1889</time>: <span>The Eiffel Tower is completed</span></li>
         <li data-y="1914"><time>1914</time>: <span>The First World War begins</span></li>
+        <li data-y="1914"><time>1914</time>: <span>The Christmas truce on the Western Front</span></li>
         <li data-y="1918"><time>1918</time>: <span>The First World War ends</span></li>
         <li data-y="1939"><time>1939</time>: <span>The Second World War begins</span></li>
         <li data-y="1945"><time>1945</time>: <span>The war in Europe ends</span></li>
@@ -778,6 +916,8 @@ html.card .alive,html.card .center .go{display:none}
         <li data-b="1643" data-d="1727"><b>Isaac Newton</b>, <span>physicist</span> (1643–1727)</li>
         <li data-b="1685" data-d="1750"><b>J. S. Bach</b>, <span>composer</span> (1685–1750)</li>
         <li data-b="1694" data-d="1778"><b>Voltaire</b>, <span>writer</span> (1694–1778)</li>
+        <li data-b="1723" data-d="1790"><b>Adam Smith</b>, <span>economist</span> (1723–1790)</li>
+        <li data-b="1728" data-d="1779"><b>James Cook</b>, <span>navigator</span> (1728–1779)</li>
         <li data-b="1756" data-d="1791"><b>Mozart</b>, <span>composer</span> (1756–1791)</li>
         <li data-b="1769" data-d="1821"><b>Napoleon</b>, <span>emperor</span> (1769–1821)</li>
         <li data-b="1770" data-d="1827"><b>Beethoven</b>, <span>composer</span> (1770–1827)</li>
@@ -909,11 +1049,13 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1443"><time>1443</time>: <span>King Sejong creates the Korean alphabet, Hangul</span></li>
         <li data-y="1603"><time>1603</time>: <span>The Tokugawa shogunate begins</span></li>
         <li data-y="1644"><time>1644</time>: <span>The Qing take Beijing</span></li>
+        <li data-y="1776"><time>1776</time>: <span>Jeongjo becomes king of Korea</span></li>
         <li data-y="1793"><time>1793</time>: <span>The Qianlong Emperor rejects Britain’s trade embassy</span></li>
         <li data-y="1839"><time>1839</time>: <span>The First Opium War begins</span></li>
         <li data-y="1853"><time>1853</time>: <span>Perry’s black ships arrive in Japan</span></li>
         <li data-y="1868"><time>1868</time>: <span>The Meiji Restoration</span></li>
         <li data-y="1911"><time>1911</time>: <span>Revolution ends two thousand years of imperial rule</span></li>
+        <li data-y="1914"><time>1914</time>: <span>Japan captures Qingdao from Germany</span></li>
         <li data-y="1937"><time>1937</time>: <span>Japan invades China</span></li>
         <li data-y="1945"><time>1945</time>: <span>Atomic bombs destroy Hiroshima and Nagasaki</span></li>
         <li data-y="1949"><time>1949</time>: <span>The People’s Republic of China is founded</span></li>
@@ -943,6 +1085,7 @@ html.card .alive,html.card .center .go{display:none}
         <li data-b="1371" data-d="1433"><b>Zheng He</b>, <span>admiral</span> (1371–1433)</li>
         <li data-b="1397" data-d="1450"><b>Sejong the Great</b>, <span>king of Korea</span> (1397–1450)</li>
         <li data-b="1543" data-d="1616"><b>Tokugawa Ieyasu</b>, <span>shogun</span> (1543–1616)</li>
+        <li data-b="1711" data-d="1799"><b>Qianlong Emperor</b>, <span>Qing ruler</span> (1711–1799)</li>
         <li data-b="1760" data-d="1849"><b>Hokusai</b>, <span>artist</span> (1760–1849)</li>
         <li data-b="1866" data-d="1925"><b>Sun Yat-sen</b>, <span>revolutionary</span> (1866–1925)</li>
         <li data-b="1893" data-d="1976"><b>Mao Zedong</b>, <span>communist leader</span> (1893–1976)</li>
@@ -1014,9 +1157,11 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1492"><time>1492</time>: <span>Bayezid II takes in Jews expelled from Spain</span></li>
         <li data-y="1517"><time>1517</time>: <span>The Ottomans conquer Egypt</span></li>
         <li data-y="1557"><time>1557</time>: <span>The Süleymaniye Mosque is completed</span></li>
+        <li data-y="1776"><time>1776</time>: <span>Karim Khan’s Persian army takes Basra</span></li>
         <li data-y="1798"><time>1798</time>: <span>Napoleon invades Egypt</span></li>
         <li data-y="1869"><time>1869</time>: <span>The Suez Canal opens</span></li>
         <li data-y="1908"><time>1908</time>: <span>Oil is struck in Persia</span></li>
+        <li data-y="1914"><time>1914</time>: <span>The Ottoman Empire enters the First World War</span></li>
         <li data-y="1922"><time>1922</time>: <span>Tutankhamun’s tomb is discovered</span></li>
         <li data-y="1923"><time>1923</time>: <span>The Republic of Turkey is founded</span></li>
         <li data-y="1938"><time>1938</time>: <span>Oil is found in Saudi Arabia</span></li>
@@ -1056,6 +1201,7 @@ html.card .alive,html.card .center .go{display:none}
         <li data-b="1332" data-d="1406"><b>Ibn Khaldun</b>, <span>historian</span> (1332–1406)</li>
         <li data-b="1494" data-d="1566"><b>Süleyman</b>, <span>Ottoman sultan</span> (1494–1566)</li>
         <li data-b="1490" data-d="1588" data-c="1"><b>Mimar Sinan</b>, <span>architect</span> (c. 1490–1588)</li>
+        <li data-b="1705" data-d="1779" data-c="1"><b>Karim Khan Zand</b>, <span>ruler of Persia</span> (c. 1705–1779)</li>
         <li data-b="1881" data-d="1938"><b>Atatürk</b>, <span>founder of Turkey</span> (1881–1938)</li>
         <li data-b="1918" data-d="1970"><b>Nasser</b>, <span>Egyptian president</span> (1918–1970)</li>
         <li data-b="1911" data-d="2006"><b>Naguib Mahfouz</b>, <span>novelist</span> (1911–2006)</li>
@@ -1108,9 +1254,11 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1653"><time>1653</time>: <span>The Taj Mahal is completed</span></li>
         <li data-y="1674"><time>1674</time>: <span>Shivaji is crowned Maratha king</span></li>
         <li data-y="1757"><time>1757</time>: <span>The Battle of Plassey</span></li>
+        <li data-y="1776"><time>1776</time>: <span>The Treaty of Purandar between the Marathas and the East India Company</span></li>
         <li data-y="1853"><time>1853</time>: <span>India’s first passenger train, Bombay to Thane</span></li>
         <li data-y="1857"><time>1857</time>: <span>The Great Rebellion against Company rule</span></li>
         <li data-y="1913"><time>1913</time>: <span>Tagore wins the Nobel Prize in Literature</span></li>
+        <li data-y="1914"><time>1914</time>: <span>Ramanujan sails from Madras to work at Cambridge</span></li>
         <li data-y="1930"><time>1930</time>: <span>Gandhi’s Salt March</span></li>
         <li data-y="1947"><time>1947</time>: <span>Independence and Partition</span></li>
         <li data-y="1950"><time>1950</time>: <span>India adopts its constitution</span></li>
@@ -1181,7 +1329,8 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1607"><time>1607</time>: <span>Jamestown is founded</span></li>
         <li data-y="1608"><time>1608</time>: <span>Québec is founded</span></li>
         <li data-y="1620"><time>1620</time>: <span>The Mayflower lands at Plymouth</span></li>
-        <li data-y="1776"><time>1776</time>: <span>The Declaration of Independence</span></li>
+        <li data-y="1776"><time>1776</time>: <span>The Declaration of Independence, 4 July</span></li>
+        <li data-y="1776"><time>1776</time>: <span>Spain founds the Presidio of San Francisco</span></li>
         <li data-y="1803"><time>1803</time>: <span>The Louisiana Purchase</span></li>
         <li data-y="1830"><time>1830</time>: <span>The Indian Removal Act</span></li>
         <li data-y="1861"><time>1861</time>: <span>The American Civil War begins</span></li>
@@ -1192,6 +1341,7 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1886"><time>1886</time>: <span>The Statue of Liberty is dedicated</span></li>
         <li data-y="1903"><time>1903</time>: <span>The Wright brothers fly at Kitty Hawk</span></li>
         <li data-y="1908"><time>1908</time>: <span>The Model T Ford is launched</span></li>
+        <li data-y="1914"><time>1914</time>: <span>Ford announces the five-dollar day, 5 January</span></li>
         <li data-y="1929"><time>1929</time>: <span>The Wall Street Crash</span></li>
         <li data-y="1945"><time>1945</time>: <span>The United Nations is founded in San Francisco</span></li>
         <li data-y="1963"><time>1963</time>: <span>The March on Washington</span></li>
@@ -1203,12 +1353,14 @@ html.card .alive,html.card .center .go{display:none}
         <li data-b="1596" data-d="1617"><b>Pocahontas</b>, <span>Powhatan diplomat</span> (1596–1617)</li>
         <li data-b="1706" data-d="1790"><b>Benjamin Franklin</b>, <span>statesman and scientist</span> (1706–1790)</li>
         <li data-b="1732" data-d="1799"><b>George Washington</b>, <span>first US president</span> (1732–1799)</li>
+        <li data-b="1743" data-d="1826"><b>Thomas Jefferson</b>, <span>author of the Declaration</span> (1743–1826)</li>
         <li data-b="1768" data-d="1813"><b>Tecumseh</b>, <span>Shawnee leader</span> (1768–1813)</li>
         <li data-b="1770" data-d="1843" data-c="1"><b>Sequoyah</b>, <span>creator of the Cherokee syllabary</span> (c. 1770–1843)</li>
         <li data-b="1809" data-d="1865"><b>Abraham Lincoln</b>, <span>president</span> (1809–1865)</li>
         <li data-b="1822" data-d="1913"><b>Harriet Tubman</b>, <span>abolitionist</span> (1822–1913)</li>
         <li data-b="1831" data-d="1890"><b>Sitting Bull</b>, <span>Lakota leader</span> (1831–1890)</li>
         <li data-b="1847" data-d="1931"><b>Thomas Edison</b>, <span>inventor</span> (1847–1931)</li>
+        <li data-b="1863" data-d="1947"><b>Henry Ford</b>, <span>carmaker</span> (1863–1947)</li>
         <li data-b="1871" data-d="1948"><b>Orville Wright</b>, <span>aviator</span> (1871–1948)</li>
         <li data-b="1929" data-d="1968"><b>Martin Luther King Jr.</b>, <span>civil rights leader</span> (1929–1968)</li>
         <li data-b="1930" data-d="2012"><b>Neil Armstrong</b>, <span>astronaut</span> (1930–2012)</li>
@@ -1257,12 +1409,13 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1521"><time>1521</time>: <span>Tenochtitlan falls</span></li>
         <li data-y="1532"><time>1532</time>: <span>Pizarro captures Atahualpa</span></li>
         <li data-y="1545"><time>1545</time>: <span>Silver is found at Potosí</span></li>
+        <li data-y="1776"><time>1776</time>: <span>Spain creates the Viceroyalty of the Río de la Plata, ruled from Buenos Aires</span></li>
         <li data-y="1781"><time>1781</time>: <span>The Túpac Amaru II rebellion is crushed</span></li>
         <li data-y="1810"><time>1810</time>: <span>Hidalgo’s Cry of Dolores</span></li>
         <li data-y="1821"><time>1821</time>: <span>Mexico and Peru declare independence</span></li>
         <li data-y="1824"><time>1824</time>: <span>The Battle of Ayacucho</span></li>
         <li data-y="1910"><time>1910</time>: <span>The Mexican Revolution begins</span></li>
-        <li data-y="1914"><time>1914</time>: <span>The Panama Canal opens</span></li>
+        <li data-y="1914"><time>1914</time>: <span>The Panama Canal opens, 15 August</span></li>
         <li data-y="1959"><time>1959</time>: <span>The Cuban Revolution</span></li>
         <li data-y="1968"><time>1968</time>: <span>The Mexico City Olympics</span></li>
         <li data-y="1969"><time>1969</time>: <span>The Football War between El Salvador and Honduras, July</span></li>
@@ -1327,10 +1480,12 @@ html.card .alive,html.card .center .go{display:none}
         <li data-y="1591"><time>1591</time>: <span>A Moroccan army topples Songhai</span></li>
         <li data-y="1624"><time>1624</time>: <span>Queen Nzinga comes to power in Ndongo</span></li>
         <li data-y="1701" data-c="1"><time>c. 1701</time>: <span>The Asante Empire is founded</span></li>
+        <li data-y="1776"><time>1776</time>: <span>Clerics take power in Futa Toro, on the Senegal River</span></li>
         <li data-y="1807"><time>1807</time>: <span>Britain abolishes the slave trade</span></li>
         <li data-y="1816"><time>1816</time>: <span>Shaka builds the Zulu kingdom</span></li>
         <li data-y="1884"><time>1884</time>: <span>The Berlin Conference divides Africa</span></li>
         <li data-y="1896"><time>1896</time>: <span>Ethiopia defeats Italy at Adwa</span></li>
+        <li data-y="1914"><time>1914</time>: <span>Fighting in Togoland opens the First World War in Africa</span></li>
         <li data-y="1957"><time>1957</time>: <span>Ghana wins independence</span></li>
         <li data-y="1960"><time>1960</time>: <span>The Year of Africa: 17 nations become independent</span></li>
         <li data-y="1963"><time>1963</time>: <span>The Organisation of African Unity is founded</span></li>
@@ -1473,7 +1628,7 @@ const REGIONS = [
 /* The history itself lives in the page, in <section id="timeline">, so people, search engines and
    agents can read it without this script. Everything below is read from there. To add an era, an event,
    a person or a landmark year, edit that HTML. Years are numbers in data- attributes; BCE is negative.
-   data-tok lists the pieces of scenery for a picture. */
+   data-tok lists the pieces of scenery for a picture; data-hour fixes a landmark plate's time of day. */
 const BOOK=document.getElementById('timeline');
 const _all=(el,q)=>[...el.querySelectorAll(q)],_t=(el,q)=>el.querySelector(q).textContent.trim(),_n=v=>v===undefined?null:+v;
 const SPANS={},EVENTS=[],PEOPLE=[];
@@ -1486,7 +1641,7 @@ const LINKS=_all(BOOK,'.lk>li').map(l=>[+l.dataset.a,+l.dataset.b,l.querySelecto
 const YEARS=Object.fromEntries(_all(BOOK,'article[data-year]').map(a=>[a.dataset.year,{
   mw:a.querySelector('.ly-mw').innerHTML,alive:a.dataset.alive?.split('|'),
   threads:_all(a,'.ly-ties>li').map(l=>[l.dataset.from,l.dataset.to,l.dataset.label,l.textContent.trim(),l.dataset.kind]),
-  plates:Object.fromEntries(_all(a,'.ly-p').map(p=>[p.dataset.r,{name:_t(p,'.nm'),when:_t(p,'.wh'),tok:p.dataset.tok,text:_t(p,'.tx'),more:_t(p,'.mo'),src:_all(p,'.sr-c a').map(x=>[x.textContent,x.getAttribute('href')])}]))}]));
+  plates:Object.fromEntries(_all(a,'.ly-p').map(p=>[p.dataset.r,{name:_t(p,'.nm'),when:_t(p,'.wh'),tok:p.dataset.tok,hour:p.dataset.hour,text:_t(p,'.tx'),more:_t(p,'.mo'),src:_all(p,'.sr-c a').map(x=>[x.textContent,x.getAttribute('href')])}]))}]));
 const LANDMARKS=Object.keys(YEARS).map(Number).sort((a,b)=>a-b);
 const POP = [[-10000,4],[-8000,5],[-5000,15],[-3000,30],[-2000,50],[-1000,60],[-500,100],[1,190],[500,210],[1000,275],[1200,360],[1340,440],[1400,370],[1500,460],[1600,550],[1700,610],[1800,980],[1850,1260],[1900,1650],[1927,2000],[1950,2500],[1960,3000],[1974,4000],[1987,5000],[1999,6000],[2011,7000],[2022,8000],[2026,8200]];
 </script>
@@ -1792,6 +1947,11 @@ MON.rocket=(c,x,y,u,S)=>{const k=S.k,rx=x+18*u;c.strokeStyle=k.dk;c.lineWidth=u*
   c.strokeRect(rx+3*u,y-34*u,4*u,34*u);for(let i=0;i<9;i++){c.beginPath();c.moveTo(rx+3*u,y-i*3.8*u);c.lineTo(rx+7*u,y-(i+1)*3.8*u);c.stroke()}
   c.fillStyle=mix(k.lit,'#f2efe8',.6);R(c,rx-1.6*u,y-28*u,3.2*u,26*u);spire(c,rx,y-28*u,3.2*u,5*u);c.fillStyle=k.dk;poly(c,rx-1.6*u,y-2*u,rx-3.4*u,y,rx-1.6*u,y-6*u);poly(c,rx+1.6*u,y-2*u,rx+3.4*u,y,rx+1.6*u,y-6*u);
   S.light(rx+5*u,y-34*u,'elec')};
+MON.truce=(c,x,y,u,S)=>{const k=S.k,W=S.W,g=q=>S.gy.near(q);
+  for(const [a,b] of [[.05,.36],[.64,.97]]){c.fillStyle=k.dk;c.beginPath();c.moveTo(W*a,g(W*a)+4*u);for(let q=W*a;q<=W*b;q+=3*u)c.lineTo(q,g(q)+(((q/(3*u))|0)%2?.2:-1.2)*u);c.lineTo(W*b,g(W*b)+4*u);c.closePath();c.fill();
+    for(let q=W*a+4*u;q<W*b-2*u;q+=11*u){const ty=g(q)-.4*u;c.fillStyle='#24402f';for(let i=0;i<3;i++)poly(c,q-(3.6-i)*u,ty-i*2.6*u,q,ty-(4.4+i*2.6)*u,q+(3.6-i)*u,ty-i*2.6*u);for(const [dx,dy] of [[-1.9,1.4],[1.6,2.6],[-.8,4.8],[1,6],[0,9.4]])S.light(q+dx*u,ty-dy*u,'lamp')}}
+  c.strokeStyle=k.dk;c.lineWidth=u*.3;for(const a of [.39,.42,.6,.63]){const q=W*a,ty=g(q);c.beginPath();c.moveTo(q-1.6*u,ty);c.lineTo(q+1.6*u,ty-4*u);c.moveTo(q+1.6*u,ty);c.lineTo(q-1.6*u,ty-4*u);c.stroke()}
+  c.fillStyle='#0c0f14';for(const a of [.455,.476,.527,.548,.572])person(c,W*a,g(W*a)+.6*u,(9.5+S.r()*1.4)*u);S.light(W*.503,g(W*.503)-2.4*u,'fire')};
 MON.dish=(c,x,y,u,S)=>{const k=S.k;c.fillStyle=k.base;poly(c,x-7*u,y,x-2.4*u,y-14*u,x+2.4*u,y-14*u,x+7*u,y);R(c,x+12*u,y-5*u,17*u,5*u);R(c,x-26*u,y-4*u,12*u,4*u);
   c.save();c.translate(x,y-17*u);c.rotate(-.62);c.fillStyle=k.lit;c.beginPath();c.moveTo(-15*u,-5*u);c.quadraticCurveTo(0,11*u,15*u,-5*u);c.closePath();c.fill();c.fillStyle=tint(k.lit,.45);E(c,0,-5*u,15*u,2.6*u);
   c.strokeStyle=k.dk;c.lineWidth=u*.5;c.beginPath();c.moveTo(-9*u,-4.4*u);c.lineTo(0,-15*u);c.lineTo(9*u,-4.4*u);c.stroke();c.fillStyle=k.dk;E(c,0,-15.4*u,1.3*u,1.3*u);c.restore();S.light(x+16*u,y-3*u,'elec');S.light(x+22*u,y-3*u,'elec')};
@@ -1914,7 +2074,7 @@ const LAYERS=['far','mon','mid','near','fg'];
 const DEPTH={far:.12,mon:.28,mid:.42,near:.7,fg:1};
 const SHADOW={far:[3,1],mon:[6,2],mid:[7,2],near:[10,3],fg:[14,4]};
 const NIGHT={far:.42,mon:.5,mid:.52,near:.58,fg:.62};
-const NEAR_MON=new Set(['olmechead']);
+const NEAR_MON=new Set(['truce','olmechead']);
 const VEGMAP={forest:'conifer',jungle:'jungle',palms:'palm',acacia:'acacia',baobab:'baobab'};
 
 function colorsFor(pal){const set=b=>({base:b,lit:tint(b,.22),dk:tint(b,-.2)});const mon=tint(mix(pal.far,pal.mid,.72),-.06);
@@ -2019,7 +2179,7 @@ function spanIndex(rid,y){const a=astro(y),L=SPANS[rid];let best=-1;
 const landmark=y=>YEARS[y]||null;
 // what a plate shows in year y: the landmark record if there is one, else the era
 function plateAt(rid,y){const si=spanIndex(rid,y),s=SPANS[rid][si],o=landmark(y)?.plates[rid];
-  return o?{si,key:si+'@'+y,name:o.name,when:o.when,text:o.text,more:o.more,src:o.src,own:true,span:[s[0],s[1],o.name,o.text,o.tok||s[4]]}
+  return o?{si,key:si+'@'+y,name:o.name,when:o.when,text:o.text,more:o.more,src:o.src,own:true,hour:o.hour,span:[s[0],s[1],o.name,o.text,o.tok||s[4]]}
           :{si,key:String(si),name:s[2],when:fmtRange(s[0],s[1]),text:s[3],own:false,span:s}}
 const WINDOW=y=>y<-3000?600:y<-1000?200:y<1500?60:y<1800?30:15;
 function eventsNear(rid,y,win=.035){const t=yToT(y);return EVENTS.filter(e=>e[0]===rid&&Math.abs(yToT(e[1])-t)<=win).sort((p,q)=>p[1]-q[1])}
@@ -2063,7 +2223,7 @@ function buildEras(){const el=$('eras');const names=['Farming','Bronze & Iron','
 function placeThumb(){const w=river.clientWidth,x=yToT(state.y)*w;thumb.style.transform=`translateX(${x}px)`;bubble.textContent=fmtY(state.y);
   bubble.style.left=(x<40?40-x:x>w-40?w-40-x:0)+'px'}
 let dragging=false;
-function yearFromEvent(e){const r=river.getBoundingClientRect();const near=LANDMARKS.find(l=>Math.abs(yToT(l)*r.width-(e.clientX-r.left))<=(stepFor(l)===1?.8:5));if(near!==undefined)return near;return snap(hist(Math.round(tToA((e.clientX-r.left)/r.width))))}
+function yearFromEvent(e){const r=river.getBoundingClientRect();const near=LANDMARKS.find(l=>Math.abs(yToT(l)*r.width-(e.clientX-r.left))<=(stepFor(l)===1?.8:stepFor(l)===2?2.5:5));if(near!==undefined)return near;return snap(hist(Math.round(tToA((e.clientX-r.left)/r.width))))}
 river.addEventListener('pointerdown',e=>{dragging=true;river.setPointerCapture(e.pointerId);river.classList.add('dragging');stopPlay();setYear(yearFromEvent(e))});
 river.addEventListener('pointermove',e=>{if(dragging)setYear(yearFromEvent(e))});
 const endDrag=()=>{dragging=false;river.classList.remove('dragging')};
@@ -2084,7 +2244,7 @@ function setYear(y,fromPlay){
   $('yNum').textContent=nf.format(Math.abs(y));$('yEra').textContent=y<0?'bce':'ce';$('dYear').textContent=fmtY(y);$('yearSay').textContent='The world in '+fmtY(y);
   $('pop').textContent=fmtPop(popAt(y));
   river.setAttribute('aria-valuenow',y);river.setAttribute('aria-valuetext',fmtY(y));placeThumb();
-  for(const p of panels){const pl=plateAt(p.r.id,y);if(pl.key!==p.pl?.key){p.pl=pl;p.si=pl.si;p.nm.textContent=pl.name;p.dt.textContent=pl.when;p.bl.textContent=pl.text;p.el.classList.toggle('own',pl.own);
+  for(const p of panels){const pl=plateAt(p.r.id,y);if(pl.key!==p.pl?.key){p.pl=pl;p.si=pl.si;p.nm.textContent=pl.name;p.dt.textContent=pl.when;p.bl.textContent=pl.text;p.el.classList.toggle('own',pl.own);if(!state.live)p.sky=skyFor(+(pl.hour??17.3));
       p.el.setAttribute('aria-label',`${p.r.name}: ${pl.name}, ${pl.when}. ${pl.text} Open details.`);
       if(p.scene&&!REDUCE){p.label.classList.remove('flip');void p.label.offsetWidth;p.label.classList.add('flip')}p.dirty=true}}
   updateMeanwhile(changed);updateAlive();updateThreads();
@@ -2105,14 +2265,16 @@ function updateThreads(force){const T=landmark(state.y)?.threads||[],key=T.lengt
   const round=P=>{let d=`M${P[0]}`;for(let i=1;i<P.length-1;i++){const [a,b,c]=[P[i-1],P[i],P[i+1]],cut=q=>{const D=Math.hypot(q[0]-b[0],q[1]-b[1])||1,k=Math.min(10,D/2)/D;return[b[0]+(q[0]-b[0])*k,b[1]+(q[1]-b[1])*k]};d+=`L${cut(a)}Q${b} ${cut(c)}`}return d+`L${P[P.length-1]}`};
   const y=(p,f)=>p.t+p.h*f,inL=p=>p.l+p.w*.13,inR=p=>p.r-p.w*.09,mid=(p,q)=>(p.r+q.l)/2;
   const used=new Set;
-  for(const [f,t,label,,kind] of T){const p=box(f),q=box(t),same=Math.abs(p.l-q.l)<5,inner=same&&used.has(p.l),x0=inner?p.r-p.w*.07:p.l+p.w*.07,y0=y(p,.3);let P;if(same)used.add(p.l);
+  for(const [f,t,label,,kind] of T){const p=box(f),q=box(t),same=Math.abs(p.l-q.l)<5,inner=same&&used.has(p.l),x0=inner?p.r-p.w*.07:p.l+p.w*.07,y0=y(p,.3);let P,right=inner;if(same)used.add(p.l);
     if(inner){const m=p.r+5;P=[[x0,y0],[m,y0],[m,y(q,.3)],[inR(q),y(q,.3)]]}
+    else if(same&&p.r>B.width*.7){const m=p.r+7,xr=p.r-p.w*.07;P=[[xr,y0],[m,y0],[m,y(q,.42)],[q.r-q.w*.13,y(q,.42)]];right=true}
     else if(same){const m=p.l-7;P=[[x0,y0],[m,y0],[m,y(q,.42)],[inL(q),y(q,.42)]]}                       // same column: the outer margin
     else if(Math.abs(p.t-q.t)<5&&Math.abs(mid(q,p)-(p.l+q.r)/2)<1&&p.l-q.r<40)P=[[x0,y0],[inR(q),y0]]                 // next door: straight across
     else if(Math.abs(p.t-q.t)<5){const g=p.l-5,h=q.r+5,low=panels.find(k=>k.r.id===f).el.getBoundingClientRect().bottom-B.top+5;P=[[x0,y0],[g,y0],[g,low],[h,low],[h,y(q,.6)],[inR(q),y(q,.6)]]} // across the centre: under it
+    else if(p.l-q.r>40){const g=p.l-5,h=q.r+5,up=q.t<p.t,row=panels.filter(k=>Math.abs(box(k.r.id).t-(up?q.t:p.t))<5),low=Math.max(...row.map(k=>k.el.getBoundingClientRect().bottom))-B.top+5;P=[[x0,y0],[g,y0],[g,low],[h,low],[h,y(q,.6)],[inR(q),y(q,.6)]]}
     else{const m=(p.l+q.r)/2;P=[[x0,y0],[m,y0],[m,y(q,.3)],[inR(q),y(q,.3)]]}
     const d=round(P),[x1,y1]=P[P.length-1],e=Math.sign(x1-P[P.length-2][0]);
-    svg.insertAdjacentHTML('beforeend',`<g class="${kind||''}"><path class="halo" d="${d}"/><path class="th" pathLength="1" d="${d}"/><path class="hd" d="M${x1-e*9} ${y1-6}L${x1} ${y1}L${x1-e*9} ${y1+6}"/><circle cx="${x0}" cy="${y0}" r="4"/><text x="${inner?x0-12:x0+12}" y="${y0+5}" text-anchor="${inner?'end':'start'}">${label}</text></g>`)}}
+    svg.insertAdjacentHTML('beforeend',`<g class="${kind||''}"><path class="halo" d="${d}"/><path class="th" pathLength="1" d="${d}"/><path class="hd" d="M${x1-e*9} ${y1-6}L${x1} ${y1}L${x1-e*9} ${y1+6}"/><circle cx="${P[0][0]}" cy="${y0}" r="4"/><text x="${P[0][0]+(right?-12:12)}" y="${y0+5}" text-anchor="${right?'end':'start'}">${label}</text></g>`)}}
 let mwKey='';
 function updateMeanwhile(){const L=linksAt(state.y);const key=L.map(l=>l[2]).join('|')||'auto'+Math.floor(astro(state.y)/(stepFor(state.y)*5));
   if(key===mwKey)return;mwKey=key;state.mwIdx=0;showMw();clearInterval(mwTimer);if(L.length>1)mwTimer=setInterval(()=>{state.mwIdx++;showMw(true)},7000)}
@@ -2129,7 +2291,7 @@ function updateAlive(){const y=state.y,ul=$('alive');const all=PEOPLE.filter(p=>
 function hourIn(tz){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
   const g=t=>+(p.find(x=>x.type===t)||{value:0}).value;return g('hour')%24+g('minute')/60}catch(e){return 15}}
 function skyFor(h){const e=Math.sin((h-6)/12*Math.PI),day=smooth(-.2,.2,e);return{h,e,day,tw:clamp(1-Math.abs(e)/.3,0,1),nb:Math.round((1-day)*4)/4}}
-function refreshSkies(){for(const p of panels){p.sky=skyFor(state.live?hourIn(p.r.tz):17.3);p.dirty=true}}
+function refreshSkies(){for(const p of panels){p.sky=skyFor(state.live?hourIn(p.r.tz):+(p.pl?.hour??17.3));p.dirty=true}}
 function makeStars(W,H,seed){const r=rngOf(seed),a=[];for(let i=0;i<46;i++)a.push([r()*W,r()*H*.55,r()*1.1+.3,r()*TAU]);return a}
 function drawSky(c,W,H,pal,sky,stars,t,smog){const u=H/100,{day,tw,e,h}=sky;
   const top=mix(mix('#080c24',pal.skyTop,day),'#4a4880',tw*.5),bot=mix(mix('#18204a',pal.skyBot,day),'#f2a06c',tw*.75);
@@ -2248,7 +2410,7 @@ drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.close()});
 drawer.addEventListener('close',()=>{if(drawerP)drawerP.el.focus()});
 
 /* ---- take me somewhere: glide along the river to the next landmark year ---- */
-const TOUR=[1969,1347,1492,-480].filter(y=>YEARS[y]).concat(LANDMARKS.filter(y=>![1969,1347,1492,-480].includes(y)));
+const ORDER=[1969,1347,1776,-480,1914,1492],TOUR=ORDER.filter(y=>YEARS[y]).concat(LANDMARKS.filter(y=>!ORDER.includes(y)));
 const seen=new Set;
 function takeMe(){stopPlay();if(landmark(state.y))seen.add(state.y);
   let next=TOUR.find(y=>!seen.has(y));if(next===undefined){seen.clear();next=TOUR.find(y=>y!==state.y)}seen.add(next);
