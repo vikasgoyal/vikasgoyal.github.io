@@ -63,7 +63,7 @@ Pages are HTML. Most also have a Markdown twin at the same path ending in .md (a
 
 Interactive experiments with time, light and place: https://vikasgoyal.github.io/showcase/
 
-- [Meanwhile](https://vikasgoyal.github.io/showcase/history/): what was happening everywhere in the world, in any year of the last 12,000, in illustrated scenes
+- [Meanwhile](https://vikasgoyal.github.io/showcase/history/) ([Markdown](https://vikasgoyal.github.io/showcase/history/index.md)): what was happening everywhere in the world, in any year of the last 12,000, in illustrated scenes; the Markdown has the full timeline by region (eras, events, people) and sourced accounts of landmark years such as 480 BCE, 1347, 1492 and 1969
 - [Mother Road](https://vikasgoyal.github.io/showcase/route-66.html): ride Route 66 from Chicago to Santa Monica in real time and real weather, with 48 stops
 - [Dawn Line](https://vikasgoyal.github.io/showcase/dawn-line.html): a live globe showing where the sun is rising right now
 - [Seasons Dot Art](https://vikasgoyal.github.io/showcase/dot-art/): ten seasonal color-by-dot pictures
